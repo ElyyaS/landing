@@ -1,5 +1,4 @@
 import { BrandHeader } from "@/components/BrandHeader";
-import CityMap from "@/components/city-map/CityMap";
 import { QuickLinksPanel } from "@/components/quick-links/QuickLinksPanel";
 
 export default function Home() {
@@ -18,7 +17,6 @@ export default function Home() {
             بعثت.
           </p>
         </div>
-        <CityMap />
         <div className="brand-footer">
           <span>بعثت · در کنار هم</span>
           <span className="footer-line" />
