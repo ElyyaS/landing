@@ -1,0 +1,15 @@
+.cityMap{position:relative;width:100%;height:100%;min-height:0;min-width:0;overflow:hidden;background:#06121d;isolation:isolate}
+.cityMap *{box-sizing:border-box}
+.cityMapViewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+.cityMapViewport:active{cursor:grabbing}
+.cityMapViewport canvas{display:block;width:100%;height:100%}
+.cityMapControls{position:absolute;z-index:2;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:grid;gap:7px}
+.cityMapControls button{width:38px;height:38px;border:1px solid #3b6a78;border-radius:11px;background:rgba(8,27,40,.88);color:#c7f7f2;font:600 22px/1 sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.cityMapControls button:hover,.cityMapControls button:focus-visible{background:#174353;outline:2px solid #6be6d8;outline-offset:1px}
+.cityMapTooltip{position:absolute;z-index:2;pointer-events:none;transform:translate(-50%,-115%);border:1px solid #4d9c9f;border-radius:9px;background:rgba(5,23,34,.95);color:#ecfffd;padding:7px 11px;font:13px/1.6 sans-serif;white-space:nowrap;box-shadow:0 5px 24px #0009}
+.cityMapSr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.cityMap{min-height:0}.cityMapControls button{width:42px;height:42px}}
+
+.cityMapViewport{overscroll-behavior:contain;user-select:none}
+.cityMapControls{direction:ltr}
+.cityMapControls button{touch-action:manipulation}
