@@ -1,12 +1,12 @@
 import { Sparkles } from "lucide-react";
-export function BrandHeader() {
+export function Header() {
   return (
-    <div className="brand-header">
+    <div className="header">
       <div className="brand-symbol" aria-label="جایگاه موقت نشان مجموعه">
         <Sparkles size={25} strokeWidth={1.6} />
       </div>
-      <div>
-        <strong className="brand-name">مجموعه بعثت</strong>
+      <div className="bg-red-500">
+        <strong className="brand-name">سامانه‌های مجموعه بعثت</strong>
         <span className="brand-caption">درگاه یکپارچه سامانه‌ها</span>
       </div>
     </div>

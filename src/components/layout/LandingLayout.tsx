@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { QuickLinksPanel } from "@/components/quick-links/QuickLinksPanel";
+import { QuickLinksPanel } from "@/components/links/LinksPanel";
 
 type LandingLayoutProps = {
   children?: ReactNode;
