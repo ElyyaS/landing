@@ -1,12 +1,12 @@
 import { portalSystems } from "@/data/systems";
-import { QuickLinkCard } from "./LinkCard";
+import { LinkCard } from "./LinkCard";
 
-export function QuickLinksPanel() {
+export function LinksPanel() {
   return (
-    <section className="quick-section" aria-labelledby="systems-heading">
-      <nav className="systems-grid" aria-label="سامانه‌های مجموعه بعثت">
+    <section className="m-auto w-full max-w-[690px]" aria-labelledby="systems-heading">
+      <nav className="mt-6 grid w-full grid-cols-1 gap-3 min-[761px]:mt-8 min-[761px]:gap-3.5" aria-label="سامانه‌های مجموعه بعثت">
         {portalSystems.map((system, index) => (
-          <QuickLinkCard key={system.id} system={system} index={index} />
+          <LinkCard key={system.id} system={system} index={index} />
         ))}
       </nav>
     </section>

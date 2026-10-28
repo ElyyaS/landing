@@ -53,11 +53,11 @@ type Cluster = {
   branches: Branch[];
 };
 
-const MAX_ZOOM = 6;
+const MAX_ZOOM = 10;
 const CLUSTER_PX = 36;
 const DRAG_THRESHOLD = 5;
 const INITIAL_VIEW: View = {
-  zoom: 1,
+  zoom: 1.7,
   cx: WORLD.width / 2,
   cy: WORLD.height / 2,
 };
@@ -66,6 +66,7 @@ const faNum = (n: number) => n.toLocaleString("fa-IR");
 const clamp = (v: number, min: number, max: number) =>
   Math.min(max, Math.max(min, v));
 const baseScale = (s: Size) => Math.min(s.w / WORLD.width, s.h / WORLD.height);
+
 function clampView(v: View, s: Size): View {
   const zoom = clamp(v.zoom, 1, MAX_ZOOM);
   const k = baseScale(s) * zoom;
@@ -93,6 +94,7 @@ function clusterLabel(list: Branch[]) {
     const nums = list.map((b) => b.number!).sort((a, b) => a - b);
     return `شعبه ${nums.map(faNum).join("،")}`;
   }
+
   return `${faNum(list.length)} شعبه`;
 }
 
@@ -112,6 +114,9 @@ export default function BranchMap({
   const [view, setView] = useState<View>(INITIAL_VIEW);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedClusterId, setExpandedClusterId] = useState<string | null>(
+    null,
+  );
 
   const viewRef = useRef(view);
   const sizeRef = useRef(size);
@@ -124,45 +129,56 @@ export default function BranchMap({
     setView(v);
   }, []);
 
-  const stopAnimation = () => {
+  const stopAnimation = useCallback(() => {
     if (animRef.current != null) cancelAnimationFrame(animRef.current);
     animRef.current = null;
-  };
+  }, []);
+
+  useEffect(() => () => stopAnimation(), [stopAnimation]);
 
   const animateTo = useCallback(
     (target: View, duration = 650) => {
       stopAnimation();
+
       const from = viewRef.current;
       const to = clampView(target, sizeRef.current);
       const start = performance.now();
+
       const step = (now: number) => {
         const t = Math.min(1, (now - start) / duration);
         const e = 1 - Math.pow(1 - t, 3);
+
         commit({
           zoom: from.zoom + (to.zoom - from.zoom) * e,
           cx: from.cx + (to.cx - from.cx) * e,
           cy: from.cy + (to.cy - from.cy) * e,
         });
+
         animRef.current = t < 1 ? requestAnimationFrame(step) : null;
       };
+
       animRef.current = requestAnimationFrame(step);
     },
-    [commit],
+    [commit, stopAnimation],
   );
 
   const zoomAt = useCallback(
     (mx: number, my: number, nextZoom: number) => {
       const s = sizeRef.current;
       const v = viewRef.current;
-      const k = baseScale(s) * v.zoom;
-      const wx = v.cx + (mx - s.w / 2) / k;
-      const wy = v.cy + (my - s.h / 2) / k;
+      const scale = baseScale(s) * v.zoom;
+
+      if (scale <= 0) return;
+
+      const wx = v.cx + (mx - s.w / 2) / scale;
+      const wy = v.cy + (my - s.h / 2) / scale;
       const zoom = clamp(nextZoom, 1, MAX_ZOOM);
-      const k2 = baseScale(s) * zoom;
+      const nextScale = baseScale(s) * zoom;
+
       commit({
         zoom,
-        cx: wx - (mx - s.w / 2) / k2,
-        cy: wy - (my - s.h / 2) / k2,
+        cx: wx - (mx - s.w / 2) / nextScale,
+        cy: wy - (my - s.h / 2) / nextScale,
       });
     },
     [commit],
@@ -171,13 +187,17 @@ export default function BranchMap({
   useEffect(() => {
     const el = viewportRef.current;
     if (!el) return;
+
     const ro = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      const s = { w: width, h: height };
-      sizeRef.current = s;
-      setSize(s);
+      const nextSize = {
+        w: entry.contentRect.width,
+        h: entry.contentRect.height,
+      };
+      sizeRef.current = nextSize;
+      setSize(nextSize);
       commit(viewRef.current);
     });
+
     ro.observe(el);
     return () => ro.disconnect();
   }, [commit]);
@@ -185,33 +205,42 @@ export default function BranchMap({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !size.w || !size.h) return;
+
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cw = Math.round(size.w * dpr);
     const ch = Math.round(size.h * dpr);
+
     if (canvas.width !== cw || canvas.height !== ch) {
       canvas.width = cw;
       canvas.height = ch;
     }
+
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const k = baseScale(size) * view.zoom;
+
+    const scale = baseScale(size) * view.zoom;
     const frame = requestAnimationFrame(() =>
       drawMap(ctx, layers, {
         width: size.w,
         height: size.h,
         dpr,
-        k,
-        tx: size.w / 2 - view.cx * k,
-        ty: size.h / 2 - view.cy * k,
+        k: scale,
+        tx: size.w / 2 - view.cx * scale,
+        ty: size.h / 2 - view.cy * scale,
         zoom: view.zoom,
       }),
     );
+
     return () => cancelAnimationFrame(frame);
   }, [size, view, layers]);
 
   useEffect(() => {
     let alive = true;
-    loadRoadLayers().then((l) => alive && setLayers(l));
+
+    loadRoadLayers().then((result) => {
+      if (alive) setLayers(result);
+    });
+
     return () => {
       alive = false;
     };
@@ -220,10 +249,13 @@ export default function BranchMap({
   useEffect(() => {
     const el = viewportRef.current;
     if (!el) return;
+
     const onWheel = (e: WheelEvent) => {
       if ((e.target as Element).closest("[data-map-ui]")) return;
+
       e.preventDefault();
       stopAnimation();
+
       const rect = el.getBoundingClientRect();
       zoomAt(
         e.clientX - rect.left,
@@ -231,22 +263,32 @@ export default function BranchMap({
         viewRef.current.zoom * Math.exp(-e.deltaY * 0.0015),
       );
     };
+
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [zoomAt]);
+  }, [zoomAt, stopAnimation]);
 
   const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const gesture = useRef({ startX: 0, startY: 0, moved: false, pinchDist: 0 });
+  const gesture = useRef({
+    startX: 0,
+    startY: 0,
+    moved: false,
+    pinchDist: 0,
+  });
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if ((e.target as Element).closest("[data-map-ui]")) return;
+
     stopAnimation();
+
     const rect = e.currentTarget.getBoundingClientRect();
     pointers.current.set(e.pointerId, {
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     });
+
     const g = gesture.current;
+
     if (pointers.current.size === 1) {
       g.startX = e.clientX;
       g.startY = e.clientY;
@@ -261,6 +303,7 @@ export default function BranchMap({
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const prev = pointers.current.get(e.pointerId);
     if (!prev) return;
+
     const rect = e.currentTarget.getBoundingClientRect();
     const cur = { x: e.clientX - rect.left, y: e.clientY - rect.top };
     const g = gesture.current;
@@ -276,47 +319,77 @@ export default function BranchMap({
     if (pointers.current.size === 2) {
       const other = [...pointers.current.entries()].find(
         ([id]) => id !== e.pointerId,
-      )![1];
+      )?.[1];
+
+      if (!other) return;
+
       const dist = Math.hypot(cur.x - other.x, cur.y - other.y);
-      const midPrev = { x: (prev.x + other.x) / 2, y: (prev.y + other.y) / 2 };
-      const mid = { x: (cur.x + other.x) / 2, y: (cur.y + other.y) / 2 };
-      if (g.pinchDist > 0)
+      const midPrev = {
+        x: (prev.x + other.x) / 2,
+        y: (prev.y + other.y) / 2,
+      };
+      const mid = {
+        x: (cur.x + other.x) / 2,
+        y: (cur.y + other.y) / 2,
+      };
+
+      if (g.pinchDist > 0) {
         zoomAt(mid.x, mid.y, viewRef.current.zoom * (dist / g.pinchDist));
+      }
+
       g.pinchDist = dist;
-      const k = baseScale(sizeRef.current) * viewRef.current.zoom;
+
+      const scale = baseScale(sizeRef.current) * viewRef.current.zoom;
       const v = viewRef.current;
-      commit({
-        ...v,
-        cx: v.cx - (mid.x - midPrev.x) / k,
-        cy: v.cy - (mid.y - midPrev.y) / k,
-      });
+
+      if (scale > 0) {
+        commit({
+          ...v,
+          cx: v.cx - (mid.x - midPrev.x) / scale,
+          cy: v.cy - (mid.y - midPrev.y) / scale,
+        });
+      }
     } else if (g.moved) {
-      const k = baseScale(sizeRef.current) * viewRef.current.zoom;
+      const scale = baseScale(sizeRef.current) * viewRef.current.zoom;
+      if (scale <= 0) return;
+
       const v = viewRef.current;
+
       commit({
         ...v,
-        cx: v.cx - (cur.x - prev.x) / k,
-        cy: v.cy - (cur.y - prev.y) / k,
+        cx: v.cx - (cur.x - prev.x) / scale,
+        cy: v.cy - (cur.y - prev.y) / scale,
       });
     }
+
     pointers.current.set(e.pointerId, cur);
   };
 
   const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!pointers.current.delete(e.pointerId)) return;
+
     if (gesture.current.moved) {
       suppressClickRef.current = true;
-      setTimeout(() => (suppressClickRef.current = false), 0);
+      setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 0);
     }
-    if (pointers.current.size === 0) gesture.current.moved = false;
+
+    if (pointers.current.size === 0) {
+      gesture.current.moved = false;
+      gesture.current.pinchDist = 0;
+    }
   };
 
   useEffect(() => {
     if (!menuOpen) return;
+
     const close = (e: PointerEvent) => {
-      if (!(e.target as Element).closest(`.bm-locationWrap`))
+      if (!(e.target as Element).closest(".bm-locationWrap")) {
         setMenuOpen(false);
+      }
     };
+
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, [menuOpen]);
@@ -324,63 +397,143 @@ export default function BranchMap({
   const k = baseScale(size) * view.zoom;
   const tx = size.w / 2 - view.cx * k;
   const ty = size.h / 2 - view.cy * k;
+
   const toScreen = (lat: number, lng: number) => {
     const p = project(lat, lng);
     return { x: p.x * k + tx, y: p.y * k + ty };
   };
+
   const placed = useMemo(
-    () => branches.map((b) => ({ b, ...project(b.lat, b.lng) })),
+    () =>
+      branches.map((branch) => ({
+        b: branch,
+        ...project(branch.lat, branch.lng),
+      })),
     [branches],
   );
 
   const clusters = useMemo<Cluster[]>(() => {
-    if (!size.w) return [];
-    const pts = placed.map((p) => ({
+    if (!size.w || !size.h) return [];
+
+    const points = placed.map((p) => ({
       ...p,
       sx: p.x * k + tx,
       sy: p.y * k + ty,
     }));
-    const used = new Set<string>();
-    const out: Cluster[] = [];
-    for (const p of pts) {
-      if (used.has(p.b.id)) continue;
-      const group = pts.filter(
-        (q) =>
-          !used.has(q.b.id) &&
-          Math.hypot(q.sx - p.sx, q.sy - p.sy) < CLUSTER_PX,
-      );
-      group.forEach((q) => used.add(q.b.id));
-      out.push({
-        id: group.map((q) => q.b.id).join("-"),
-        x: group.reduce((s, q) => s + q.sx, 0) / group.length,
-        y: group.reduce((s, q) => s + q.sy, 0) / group.length,
-        wx: group.reduce((s, q) => s + q.x, 0) / group.length,
-        wy: group.reduce((s, q) => s + q.y, 0) / group.length,
-        branches: group.map((q) => q.b),
-      });
-    }
-    return out;
-  }, [placed, k, tx, ty, size.w]);
 
-  const handleBranchClick = (e: ReactMouseEvent, branch: Branch) => {
-    if (suppressClickRef.current || onBranchClick?.(branch) === false)
+    const groups: (typeof points)[] = [];
+    const used = new Set<string>();
+
+    for (const point of points) {
+      if (used.has(point.b.id)) continue;
+
+      const group = [point];
+      used.add(point.b.id);
+
+      for (let i = 0; i < group.length; i++) {
+        const current = group[i];
+
+        for (const candidate of points) {
+          if (used.has(candidate.b.id)) continue;
+
+          if (
+            Math.hypot(candidate.sx - current.sx, candidate.sy - current.sy) <
+            CLUSTER_PX
+          ) {
+            group.push(candidate);
+            used.add(candidate.b.id);
+          }
+        }
+      }
+
+      groups.push(group);
+    }
+
+    return groups.flatMap((group) => {
+      const branchesInGroup = group.map((p) => p.b);
+      const id = branchesInGroup.map((b) => b.id).join("-");
+
+      if (expandedClusterId === id && group.length > 1) {
+        const centerX = group.reduce((sum, p) => sum + p.sx, 0) / group.length;
+        const centerY = group.reduce((sum, p) => sum + p.sy, 0) / group.length;
+        const radius = Math.max(32, group.length * 10);
+
+        return group.map((point, index) => {
+          const angle = -Math.PI / 2 + (2 * Math.PI * index) / group.length;
+
+          return {
+            id: `${id}-${point.b.id}`,
+            x: centerX + Math.cos(angle) * radius,
+            y: centerY + Math.sin(angle) * radius,
+            wx: point.x,
+            wy: point.y,
+            branches: [point.b],
+          };
+        });
+      }
+
+      return [
+        {
+          id,
+          x: group.reduce((sum, p) => sum + p.sx, 0) / group.length,
+          y: group.reduce((sum, p) => sum + p.sy, 0) / group.length,
+          wx: group.reduce((sum, p) => sum + p.x, 0) / group.length,
+          wy: group.reduce((sum, p) => sum + p.y, 0) / group.length,
+          branches: branchesInGroup,
+        },
+      ];
+    });
+  }, [placed, k, tx, ty, size.w, size.h, expandedClusterId]);
+
+  const handleBranchClick = (
+    e: ReactMouseEvent<HTMLAnchorElement>,
+    branch: Branch,
+  ) => {
+    if (suppressClickRef.current || onBranchClick?.(branch) === false) {
       e.preventDefault();
+    }
   };
 
-  const zoomToCluster = (c: Cluster) => {
+  const zoomToCluster = (cluster: Cluster) => {
     if (suppressClickRef.current) return;
+
+    if (cluster.branches.length > 1 && viewRef.current.zoom >= MAX_ZOOM - 0.1) {
+      setExpandedClusterId((current) =>
+        current === cluster.id ? null : cluster.id,
+      );
+      return;
+    }
+
+    setExpandedClusterId(null);
+
+    const points = cluster.branches.map((branch) =>
+      project(branch.lat, branch.lng),
+    );
+
+    const minX = Math.min(...points.map((p) => p.x));
+    const maxX = Math.max(...points.map((p) => p.x));
+    const minY = Math.min(...points.map((p) => p.y));
+    const maxY = Math.max(...points.map((p) => p.y));
+
     animateTo({
-      zoom: Math.min(MAX_ZOOM, viewRef.current.zoom * 2.5),
-      cx: c.wx,
-      cy: c.wy,
+      zoom: Math.min(MAX_ZOOM, Math.max(viewRef.current.zoom * 2, 4)),
+      cx: (minX + maxX) / 2,
+      cy: (minY + maxY) / 2,
     });
   };
 
-  const flyToBranch = (b: Branch) => {
-    setActiveId(b.id);
+  const flyToBranch = (branch: Branch) => {
+    setActiveId(branch.id);
     setMenuOpen(false);
-    const p = project(b.lat, b.lng);
-    animateTo({ zoom: Math.max(viewRef.current.zoom, 3), cx: p.x, cy: p.y });
+    setExpandedClusterId(null);
+
+    const p = project(branch.lat, branch.lng);
+
+    animateTo({
+      zoom: Math.max(viewRef.current.zoom, 4),
+      cx: p.x,
+      cy: p.y,
+    });
   };
 
   const zoomBy = (factor: number) => {
@@ -408,37 +561,41 @@ export default function BranchMap({
         <canvas ref={canvasRef} className="bm-canvas" aria-hidden />
 
         <div className="bm-overlay">
-          {landmarks.map((l) => {
-            const p = toScreen(l.lat, l.lng);
+          {landmarks.map((landmark) => {
+            const p = toScreen(landmark.lat, landmark.lng);
+
             return (
               <div
-                key={l.id}
-                className={`bm-landmark bm-lm_${l.kind}`}
+                key={landmark.id}
+                className={`bm-landmark bm-lm_${landmark.kind}`}
                 style={{ transform: `translate(${p.x}px, ${p.y}px)` }}
               >
-                <LandmarkGlyph landmark={l} />
+                <LandmarkGlyph landmark={landmark} />
               </div>
             );
           })}
 
-          {clusters.map((c) => {
-            if (c.branches.length === 1) {
-              const b = c.branches[0];
+          {clusters.map((cluster) => {
+            if (cluster.branches.length === 1) {
+              const branch = cluster.branches[0];
+
               return (
                 <a
-                  key={c.id}
-                  href={googleMapsUrl(b)}
+                  key={cluster.id}
+                  href={googleMapsUrl(branch)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`bm-pin ${activeId === b.id ? "bm-active" : ""}`}
-                  style={{ transform: `translate(${c.x}px, ${c.y}px)` }}
-                  onClick={(e) => handleBranchClick(e, b)}
+                  className={`bm-pin ${activeId === branch.id ? "bm-active" : ""}`}
+                  style={{
+                    transform: `translate(${cluster.x}px, ${cluster.y}px)`,
+                  }}
+                  onClick={(e) => handleBranchClick(e, branch)}
                   draggable={false}
-                  aria-label={`${b.name} در گوگل مپ`}
+                  aria-label={`${branch.name} در گوگل مپ`}
                 >
                   <span className="bm-pulse" />
                   <PinIcon className="bm-pinIcon" />
-                  <span className="bm-pinLabel">{b.name}</span>
+                  <span className="bm-pinLabel">{branch.name}</span>
                   <span className="bm-tooltip">
                     مسیریابی در گوگل مپ
                     <ExternalIcon />
@@ -446,21 +603,26 @@ export default function BranchMap({
                 </a>
               );
             }
+
             return (
               <button
-                key={c.id}
+                key={cluster.id}
                 type="button"
                 className="bm-cluster"
-                style={{ transform: `translate(${c.x}px, ${c.y}px)` }}
-                onClick={() => zoomToCluster(c)}
-                aria-label={`${clusterLabel(c.branches)} — برای دیدن جزئیات زوم کنید`}
+                style={{
+                  transform: `translate(${cluster.x}px, ${cluster.y}px)`,
+                }}
+                onClick={() => zoomToCluster(cluster)}
+                aria-label={`${clusterLabel(cluster.branches)} — برای دیدن جزئیات زوم کنید`}
               >
                 <span className="bm-clusterRing" />
-                <PinIcon className={`bm-pinIcon bm-clusterPinBack`} />
-                <PinIcon className={`bm-pinIcon bm-clusterPinFront`} />
-                <span className="bm-badge">{faNum(c.branches.length)}</span>
+                <PinIcon className="bm-pinIcon bm-clusterPinBack" />
+                <PinIcon className="bm-pinIcon bm-clusterPinFront" />
+                <span className="bm-badge">
+                  {faNum(cluster.branches.length)}
+                </span>
                 <span className="bm-clusterLabel">
-                  {clusterLabel(c.branches)}
+                  {clusterLabel(cluster.branches)}
                 </span>
               </button>
             );
@@ -489,11 +651,13 @@ export default function BranchMap({
               <MinusIcon />
             </button>
           </div>
+
           <button
             type="button"
             className="bm-locateBtn"
             onClick={() => {
               setActiveId(null);
+              setExpandedClusterId(null);
               animateTo(INITIAL_VIEW);
             }}
             aria-label="نمایش کل نقشه"
@@ -528,24 +692,25 @@ export default function BranchMap({
         <div className="bm-locationWrap" data-map-ui>
           {menuOpen && (
             <ul className="bm-menu" role="listbox">
-              {branches.map((b) => (
-                <li key={b.id}>
+              {branches.map((branch) => (
+                <li key={branch.id}>
                   <button
                     type="button"
-                    onClick={() => flyToBranch(b)}
-                    className={activeId === b.id ? "bm-menuActive" : ""}
+                    onClick={() => flyToBranch(branch)}
+                    className={activeId === branch.id ? "bm-menuActive" : ""}
                   >
                     <LocationIcon />
-                    {b.name}
+                    {branch.name}
                   </button>
                 </li>
               ))}
             </ul>
           )}
+
           <button
             type="button"
             className="bm-location"
-            onClick={() => setMenuOpen((o) => !o)}
+            onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
           >
             <LocationIcon />
@@ -558,13 +723,13 @@ export default function BranchMap({
   );
 }
 
-function LandmarkGlyph({ landmark: l }: { landmark: Landmark }) {
-  switch (l.kind) {
+function LandmarkGlyph({ landmark }: { landmark: Landmark }) {
+  switch (landmark.kind) {
     case "city":
       return (
         <>
-          <strong>{l.label}</strong>
-          {l.sublabel && <small>{l.sublabel}</small>}
+          <strong>{landmark.label}</strong>
+          {landmark.sublabel && <small>{landmark.sublabel}</small>}
         </>
       );
     case "dot":
@@ -575,12 +740,13 @@ function LandmarkGlyph({ landmark: l }: { landmark: Landmark }) {
         park: TreeIcon,
         haram: HaramIcon,
         building: BuildingIcon,
-      }[l.kind];
+      }[landmark.kind];
+
       return (
         <>
           <Icon />
-          {l.label && <span>{l.label}</span>}
-          {l.sublabel && <span>{l.sublabel}</span>}
+          {landmark.label && <span>{landmark.label}</span>}
+          {landmark.sublabel && <span>{landmark.sublabel}</span>}
         </>
       );
     }

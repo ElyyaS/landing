@@ -1,10 +1,10 @@
 import { Header } from "@/components/Header";
 import BranchMap from "@/components/map/BranchMap";
-import { QuickLinksPanel } from "@/components/links/LinksPanel";
+import { LinksPanel } from "@/components/links/LinksPanel";
 
 export default function Home() {
   return (
-    <main className="landing">
+    <main className="grid min-h-svh grid-cols-1 min-[761px]:grid-cols-2">
       <section className="map-panel" aria-label="نقشه شعب مجموعه">
         <BranchMap
           title="شعب مجموعه بعثت"
@@ -12,10 +12,9 @@ export default function Home() {
         />
       </section>
 
-      <section className="links-panel">
+      <section className="flex min-w-0 flex-col px-[clamp(24px,4.3vw,80px)] pt-[42px] pb-[32px]">
         <Header />
-
-        <QuickLinksPanel />
+        <LinksPanel />
       </section>
     </main>
   );
