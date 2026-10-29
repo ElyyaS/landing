@@ -53,8 +53,8 @@ type Cluster = {
   branches: Branch[];
 };
 
-const MAX_ZOOM = 10;
-const CLUSTER_PX = 36;
+const MAX_ZOOM = 40;
+const CLUSTER_PX = 28;
 const DRAG_THRESHOLD = 5;
 const INITIAL_VIEW: View = {
   zoom: 1.7,
@@ -277,8 +277,9 @@ export default function BranchMap({
   });
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if ((e.target as Element).closest("[data-map-ui]")) return;
-
+    if ((e.target as Element).closest("[data-map-ui], .bm-branchMarker")) {
+      return;
+    }
     stopAnimation();
 
     const rect = e.currentTarget.getBoundingClientRect();
@@ -516,7 +517,7 @@ export default function BranchMap({
     const maxY = Math.max(...points.map((p) => p.y));
 
     animateTo({
-      zoom: Math.min(MAX_ZOOM, Math.max(viewRef.current.zoom * 2, 4)),
+      zoom: Math.min(MAX_ZOOM, Math.max(viewRef.current.zoom * 2.5, 6)),
       cx: (minX + maxX) / 2,
       cy: (minY + maxY) / 2,
     });
@@ -616,8 +617,25 @@ export default function BranchMap({
                 aria-label={`${clusterLabel(cluster.branches)} — برای دیدن جزئیات زوم کنید`}
               >
                 <span className="bm-clusterRing" />
-                <PinIcon className="bm-pinIcon bm-clusterPinBack" />
-                <PinIcon className="bm-pinIcon bm-clusterPinFront" />
+                {cluster.branches.slice(0, 4).map((branch, index, array) => {
+                  const offset = index - (array.length - 1) / 2;
+
+                  return (
+                    <span
+                      key={branch.id}
+                      className="bm-clusterPinLayer"
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        transform: `translate(${offset * 9}px, ${-index * 5}px)`,
+                        zIndex: index + 1,
+                        pointerEvents: "none",
+                      }}
+                    >
+                      <PinIcon className="bm-pinIcon" />
+                    </span>
+                  );
+                })}
                 <span className="bm-badge">
                   {faNum(cluster.branches.length)}
                 </span>

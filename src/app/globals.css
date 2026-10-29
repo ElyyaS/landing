@@ -1,8 +1,47 @@
+
 @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Vazirmatn", Tahoma, sans-serif;
+
+  --color-background: #f8faf9;
+  --color-surface: #ffffff;
+  --color-surface-hover: #fcfefd;
+  --color-surface-muted: #e5f5f2;
+
+  --color-brand: #167d78;
+  --color-brand-hover: #126a66;
+  --color-brand-soft: #e5f5f2;
+
+  --color-foreground: #1b2d38;
+  --color-muted: #64748b;
+
+  --color-border: #e2e8e5;
+  --color-border-hover: #b8dcd5;
+
+  --color-focus: #167d78;
+}
+
+:root {
+  color-scheme: light;
+
+  --background: #f8faf9;
+  --surface: #ffffff;
+  --surface-hover: #fcfefd;
+  --surface-muted: #e5f5f2;
+
+  --brand: #167d78;
+  --brand-hover: #126a66;
+  --brand-soft: #e5f5f2;
+
+  --foreground: #1b2d38;
+  --muted: #64748b;
+
+  --border: #e2e8e5;
+  --border-hover: #b8dcd5;
+
+  --focus: #167d78;
 }
 
 html {
@@ -10,6 +49,39 @@ html {
   scroll-padding-top: 28px;
 }
 
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--brand-soft);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.bm-root {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
 }
