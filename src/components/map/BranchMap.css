@@ -1,751 +1,1027 @@
 .bm-root {
+
   --bm-accent: #2ee6c5;
+
   --bm-cyan: #5fd6ec;
+
   --bm-text: #cfe6ee;
+
   --bm-muted: #7f9aa6;
+
   --bm-panel: rgba(8, 22, 32, 0.78);
+
   --bm-border: rgba(120, 200, 230, 0.16);
 
   display: flex;
+
   flex-direction: column;
+
   width: 100%;
+
   height: 100%;
+
   min-height: 360px;
+
   overflow: hidden;
+
   background: #040b11;
+
   color: var(--bm-text);
+
   font-family: var(--font-vazirmatn, Vazirmatn), Tahoma, sans-serif;
+
   user-select: none;
+
   isolation: isolate;
+
 }
 
 .bm-viewport {
+
   position: relative;
+
   flex: 1;
+
   min-height: 0;
+
   overflow: hidden;
+
   touch-action: none;
+
   cursor: grab;
+
 }
 
 .bm-viewport:active {
+
   cursor: grabbing;
+
 }
 
 .bm-root button {
+
   font: inherit;
+
   color: inherit;
+
 }
 
 .bm-canvas {
+
   position: absolute;
+
   inset: 0;
+
   width: 100%;
+
   height: 100%;
+
   display: block;
+
 }
 
 .bm-overlay {
+
   position: absolute;
+
   inset: 0;
+
 }
 
 /* ---------- landmarks ---------- */
+
 .bm-landmark {
+
   position: absolute;
+
   top: 0;
+
   left: 0;
+
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
+
   gap: 4px;
+
   translate: -50% -50%;
+
   color: #8fb3c0;
+
   font-size: 11px;
+
   line-height: 1.5;
+
   text-align: center;
+
   white-space: nowrap;
+
   pointer-events: none;
+
 }
 
 .bm-lm_city strong {
+
   font-size: 30px;
+
   font-weight: 600;
+
   color: var(--bm-cyan);
+
   letter-spacing: 1px;
+
   text-shadow: 0 0 18px rgba(95, 214, 236, 0.45);
+
 }
 
 .bm-lm_city small {
+
   font-size: 15px;
+
   color: var(--bm-muted);
+
   font-family: system-ui, sans-serif;
+
   letter-spacing: 0.5px;
+
 }
 
 .bm-lm_haram {
+
   color: #9fb9c6;
+
   font-size: 11.5px;
+
   gap: 2px;
+
 }
 
 .bm-lm_haram svg {
+
   margin-bottom: 6px;
+
 }
 
 .bm-lm_haram span {
+
   color: #7fd7e6;
+
 }
 
 .bm-lm_park svg {
+
   color: #2ec7a8;
+
 }
 
 .bm-lm_building {
+
   color: #5c7f8f;
+
 }
 
 .bm-lm_dot i {
+
   width: 5px;
+
   height: 5px;
+
   border-radius: 50%;
+
   background: var(--bm-accent);
+
   box-shadow: 0 0 8px var(--bm-accent);
-}
 
-/* ---------- pins ---------- */
-.bm-pin,
-.bm-cluster {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-decoration: none;
-  color: var(--bm-text);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.bm-pinIcon {
-  position: absolute;
-  left: -14px;
-  top: -36px;
-  filter: drop-shadow(0 0 7px rgba(46, 230, 197, 0.55));
-  transition:
-    transform 0.2s ease,
-    filter 0.2s ease;
-  transform-origin: 50% 100%;
-}
-
-.bm-pinLabel,
-.bm-clusterLabel {
-  position: absolute;
-  top: 4px;
-  left: 0;
-  translate: -50% 0;
-  white-space: nowrap;
-  font-size: 12px;
-  color: var(--bm-text);
-  text-shadow:
-    0 1px 6px #000,
-    0 0 2px #000;
-}
-
-.bm-pin:hover .bm-pinIcon,
-.bm-pin:focus-visible .bm-pinIcon {
-  transform: scale(1.18) translateY(-2px);
-  filter: drop-shadow(0 0 12px rgba(46, 230, 197, 0.9));
-}
-
-.bm-pin:focus-visible {
-  outline: none;
-}
-
-.bm-pin:focus-visible .bm-pinLabel {
-  outline: 1px solid var(--bm-accent);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.bm-tooltip {
-  position: absolute;
-  bottom: 46px;
-  left: 0;
-  translate: -50% 4px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: var(--bm-panel);
-  border: 1px solid var(--bm-border);
-  backdrop-filter: blur(8px);
-  font-size: 11px;
-  white-space: nowrap;
-  color: #e4f6fb;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.18s ease,
-    translate 0.18s ease;
-}
-
-.bm-tooltip svg {
-  color: var(--bm-accent);
-}
-
-.bm-pin:hover .bm-tooltip,
-.bm-pin:focus-visible .bm-tooltip {
-  opacity: 1;
-  translate: -50% 0;
-}
-
-.bm-pulse {
-  position: absolute;
-  left: -14px;
-  top: -14px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid var(--bm-accent);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.bm-active .bm-pulse {
-  animation: bm-pulse 1.6s ease-out infinite;
-}
-
-.bm-active .bm-pinLabel {
-  color: var(--bm-accent);
-}
-
-@keyframes bm-pulse {
-  from {
-    transform: scale(0.4);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-
-/* ---------- cluster ---------- */
-.bm-clusterRing {
-  position: absolute;
-  left: -38px;
-  top: -52px;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(46, 230, 197, 0.6);
-  background: radial-gradient(circle, rgba(46, 230, 197, 0.1), transparent 70%);
-  animation: bm-spin 18s linear infinite;
-}
-
-@keyframes bm-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.bm-clusterPinBack {
-  translate: -10px 2px;
-  opacity: 0.85;
-}
-
-.bm-clusterPinFront {
-  translate: 8px 0;
-}
-
-.bm-cluster:hover .bm-pinIcon {
-  filter: drop-shadow(0 0 12px rgba(46, 230, 197, 0.9));
-}
-
-.bm-badge {
-  position: absolute;
-  left: 14px;
-  top: -10px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  font-weight: 600;
-  color: #04201c;
-  background: var(--bm-accent);
-  box-shadow: 0 0 10px rgba(46, 230, 197, 0.7);
-}
-
-.bm-clusterLabel {
-  top: -64px;
-  left: 30px;
-  translate: 0 0;
 }
 
 /* ---------- chrome ---------- */
+
 .bm-header {
+
   position: relative;
+
   z-index: 1;
+
   flex: none;
+
   height: 66px;
+
   display: flex;
+
   align-items: center;
+
   gap: 10px;
+
   padding: 0 40px;
+
   font-size: 19px;
+
   font-weight: 600;
+
   color: #eef7fa;
+
   background: #050d14;
+
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
   pointer-events: none;
+
 }
 
 .bm-logo {
+
   color: #e8f4f8;
+
 }
 
 .bm-compass {
+
   position: absolute;
+
   top: 24px;
+
   right: 28px;
+
   width: 44px;
+
   height: 44px;
+
   border-radius: 50%;
+
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
+
   justify-content: center;
+
   font:
+
     600 10px/1 system-ui,
+
     sans-serif;
+
   color: #dbeef4;
+
   background: var(--bm-panel);
+
   border: 1px solid var(--bm-border);
+
 }
 
 .bm-compass svg {
+
   color: var(--bm-cyan);
+
   width: 13px;
+
   height: 13px;
+
 }
 
 .bm-controls {
+
   position: absolute;
+
   right: 28px;
+
   bottom: 140px;
+
   display: flex;
+
   flex-direction: column;
+
   gap: 18px;
+
 }
 
 .bm-zoomGroup,
+
 .bm-locateBtn {
+
   border-radius: 10px;
+
   background: var(--bm-panel);
+
   border: 1px solid var(--bm-border);
+
   backdrop-filter: blur(8px);
+
 }
 
 .bm-zoomGroup {
+
   display: flex;
+
   flex-direction: column;
+
 }
 
 .bm-zoomGroup button,
+
 .bm-locateBtn {
+
   width: 36px;
+
   height: 34px;
+
   display: grid;
+
   place-items: center;
+
   border: 0;
+
   background: none;
+
   cursor: pointer;
+
   color: #dbeef4;
+
   transition:
+
     color 0.15s,
+
     background 0.15s;
+
 }
 
 .bm-zoomGroup button + button {
+
   border-top: 1px solid var(--bm-border);
+
 }
 
 .bm-locateBtn {
+
   height: 36px;
+
   border: 1px solid var(--bm-border);
+
 }
 
 .bm-zoomGroup button:hover,
+
 .bm-locateBtn:hover {
+
   color: var(--bm-accent);
+
   background: rgba(46, 230, 197, 0.08);
+
 }
 
 .bm-legend {
+
   position: absolute;
+
   right: 28px;
+
   bottom: 60px;
+
   display: flex;
+
   align-items: center;
+
   gap: 22px;
+
   padding: 10px 18px;
+
   border-radius: 14px;
+
   font-size: 11px;
+
   color: var(--bm-text);
+
   background: var(--bm-panel);
+
   border: 1px solid var(--bm-border);
+
   backdrop-filter: blur(8px);
+
 }
 
 .bm-legend span {
+
   display: flex;
+
   align-items: center;
+
   gap: 8px;
+
 }
 
 .bm-legendPin {
+
   width: 13px;
+
   height: 17px;
+
   filter: drop-shadow(0 0 4px rgba(46, 230, 197, 0.6));
+
 }
 
 .bm-legendRing {
+
   width: 16px;
+
   height: 16px;
+
   border-radius: 50%;
+
   border: 1.5px dashed var(--bm-accent);
+
 }
 
 .bm-locationWrap {
+
   position: absolute;
+
   left: 26px;
+
   bottom: 52px;
+
 }
 
 .bm-location {
+
   display: flex;
+
   align-items: center;
+
   gap: 10px;
+
   padding: 9px 14px;
+
   border-radius: 10px;
+
   font-size: 12px;
+
   cursor: pointer;
+
   background: var(--bm-panel);
+
   border: 1px solid var(--bm-border);
+
   backdrop-filter: blur(8px);
+
 }
 
 .bm-location:hover {
+
   border-color: rgba(46, 230, 197, 0.4);
+
 }
 
 .bm-location svg {
+
   transition: transform 0.2s;
+
 }
 
 .bm-chevronOpen {
+
   transform: rotate(180deg);
+
 }
 
 .bm-menu {
+
   position: absolute;
+
   bottom: calc(100% + 8px);
+
   left: 0;
+
   right: 0;
+
   max-height: 260px;
+
   overflow-y: auto;
+
   margin: 0;
+
   padding: 6px;
+
   list-style: none;
+
   border-radius: 12px;
+
   background: rgba(8, 22, 32, 0.95);
+
   border: 1px solid var(--bm-border);
+
   backdrop-filter: blur(10px);
+
   scrollbar-width: thin;
+
   scrollbar-color: rgba(120, 200, 230, 0.25) transparent;
+
 }
 
 .bm-menu button {
+
   width: 100%;
+
   display: flex;
+
   align-items: center;
+
   gap: 8px;
+
   padding: 7px 10px;
+
   border: 0;
+
   border-radius: 8px;
+
   background: none;
+
   font-size: 12px;
+
   cursor: pointer;
+
   text-align: right;
+
 }
 
 .bm-menu button svg {
+
   color: var(--bm-accent);
+
 }
 
 .bm-menu button:hover,
+
 .bm-menuActive {
+
   background: rgba(46, 230, 197, 0.1) !important;
+
 }
 
 .bm-attribution {
+
   position: absolute;
+
   left: 28px;
+
   bottom: 18px;
+
   font-size: 10px;
+
   color: rgba(160, 190, 200, 0.55);
+
   text-decoration: none;
+
 }
 
 .bm-attribution:hover {
+
   color: var(--bm-text);
+
 }
 
 @media (max-width: 640px) {
+
   .bm-attribution {
+
     left: 16px;
+
     bottom: 20px;
+
   }
 
   .bm-header {
+
     padding: 0 18px;
+
     font-size: 16px;
+
   }
+
   .bm-compass,
+
   .bm-controls,
+
   .bm-legend {
+
     right: 16px;
+
   }
+
   .bm-compass {
+
     top: 16px;
+
   }
+
   .bm-legend {
+
     bottom: 16px;
+
     gap: 14px;
+
     padding: 8px 12px;
+
   }
+
   .bm-controls {
+
     bottom: 80px;
+
   }
+
   .bm-locationWrap {
+
     left: 16px;
+
     bottom: auto;
+
     top: 16px;
+
   }
+
   .bm-menu {
+
     bottom: auto;
+
     top: calc(100% + 8px);
+
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .bm-clusterRing,
+
   .bm-active .bm-pulse {
+
     animation: none;
+
   }
+
 }
 
-/* ==========================================
-   Branch markers — neon / location pin
-   ========================================== */
+/* Branch markers — neon / location pin */
 
 .bm-branchMarker {
+
   position: absolute;
+
   z-index: 5;
 
   display: grid;
+
   place-items: center;
 
   width: 34px;
+
   height: 34px;
+
   padding: 0;
 
   border: 0;
+
   border-radius: 50%;
+
   background: transparent;
 
   transform: translate(-50%, -50%);
+
   cursor: pointer;
 
   -webkit-tap-highlight-color: transparent;
+
   transition: filter 180ms ease;
+
 }
 
 .bm-branchMarker--active {
+
   z-index: 10;
+
 }
 
 .bm-branchMarker:focus-visible {
+
   outline: 2px solid #eafffb;
+
   outline-offset: 3px;
+
 }
 
 /* Neon dot */
 
 .bm-neonHalo {
+
   position: absolute;
 
   width: 28px;
+
   height: 28px;
+
   border-radius: 50%;
 
   background: radial-gradient(
+
     circle,
+
     rgba(46, 230, 197, 0.32) 0%,
+
     rgba(46, 230, 197, 0.12) 40%,
+
     transparent 75%
+
   );
 
   box-shadow:
+
     0 0 15px rgba(46, 230, 197, 0.55),
+
     0 0 30px rgba(46, 230, 197, 0.2);
 
   animation: bm-neonBreath 2.5s ease-in-out infinite;
+
   pointer-events: none;
+
 }
 
 .bm-neonCore {
+
   position: relative;
 
   width: 9px;
+
   height: 9px;
+
   border-radius: 50%;
 
   background: #baffef;
+
   border: 1px solid #ffffff;
 
   box-shadow:
+
     0 0 5px #ffffff,
+
     0 0 10px #2ee6c5,
+
     0 0 20px rgba(46, 230, 197, 0.95),
+
     0 0 35px rgba(46, 230, 197, 0.5);
 
   pointer-events: none;
+
 }
 
 .bm-branchMarker:hover .bm-neonCore,
+
 .bm-branchMarker--active .bm-neonCore {
+
   transform: scale(1.4);
+
   background: #ffffff;
+
 }
 
 .bm-branchMarker--active .bm-neonHalo {
+
   background: radial-gradient(
+
     circle,
+
     rgba(255, 255, 255, 0.55),
+
     rgba(46, 230, 197, 0.2) 45%,
+
     transparent 75%
+
   );
 
   box-shadow:
+
     0 0 18px rgba(46, 230, 197, 0.9),
+
     0 0 40px rgba(46, 230, 197, 0.45);
+
 }
 
 /* Location pin at high zoom */
 
 .bm-branchMarkerIcon {
+
   width: 30px;
+
   height: 38px;
 
   color: #2ee6c5;
 
   filter: drop-shadow(0 0 6px rgba(46, 230, 197, 0.7))
+
     drop-shadow(0 0 12px rgba(46, 230, 197, 0.3));
 
   transition:
+
     transform 180ms ease,
+
     filter 180ms ease;
+
 }
 
 .bm-branchMarker--pin:hover .bm-branchMarkerIcon,
+
 .bm-branchMarker--active .bm-branchMarkerIcon {
+
   transform: scale(1.15) translateY(-2px);
+
   filter: drop-shadow(0 0 14px rgba(46, 230, 197, 1));
+
 }
 
 /* Tooltip */
 
 .bm-branchMarkerTooltip {
+
   position: absolute;
+
   bottom: calc(100% + 7px);
+
   left: 50%;
 
   width: max-content;
+
   max-width: 200px;
 
   padding: 6px 10px;
 
   border: 1px solid rgba(46, 230, 197, 0.3);
+
   border-radius: 9px;
 
   background: rgba(5, 18, 25, 0.94);
+
   color: #eafffb;
 
   font-size: 11px;
+
   line-height: 1.7;
+
   text-align: center;
 
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 
   opacity: 0;
+
   visibility: hidden;
 
   transform: translate(-50%, 5px);
+
   transition:
+
     opacity 160ms ease,
+
     transform 160ms ease,
+
     visibility 160ms ease;
 
   pointer-events: none;
+
 }
 
 .bm-branchMarker:hover .bm-branchMarkerTooltip,
+
 .bm-branchMarker:focus-visible .bm-branchMarkerTooltip,
+
 .bm-branchMarker--active .bm-branchMarkerTooltip {
+
   opacity: 1;
+
   visibility: visible;
+
   transform: translate(-50%, 0);
+
 }
 
 @keyframes bm-neonBreath {
+
   0%,
+
   100% {
+
     opacity: 0.65;
+
     transform: scale(0.85);
+
   }
 
   50% {
+
     opacity: 1;
+
     transform: scale(1.2);
+
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .bm-neonHalo {
+
     animation: none;
+
   }
 
   .bm-branchMarker,
+
   .bm-branchMarkerIcon,
+
   .bm-branchMarkerTooltip {
+
     transition: none;
+
   }
+
 }
 
 .bm-overlay {
+
   pointer-events: none;
+
 }
 
 .bm-branchMarker {
+
   pointer-events: auto;
+
+}
+
+/* Connect displaced visual markers to their real geographic position. */
+
+.bm-markerConnector {
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  overflow: visible;
+
+  pointer-events: none;
+
+}
+
+.bm-markerConnector line {
+
+  stroke: rgba(46, 230, 197, 0.38);
+
+  stroke-width: 1;
+
+  stroke-dasharray: 3 4;
+
+}
+
+.bm-branchMarker--pin .bm-branchMarkerIcon {
+
+  display: block;
+
+}
+
+.bm-branchMarker--neon .bm-neonCore {
+
+  transition: transform 180ms ease;
+
+}
+
+/* Compact neon dots; a larger invisible hit area remains accessible. */
+.bm-branchMarker--neon {
+  width: 24px;
+  height: 24px;
+}
+.bm-branchMarker--neon .bm-neonHalo {
+  width: 15px;
+  height: 15px;
+  box-shadow: 0 0 7px rgba(46,230,197,.45), 0 0 14px rgba(46,230,197,.16);
+}
+.bm-branchMarker--neon .bm-neonCore {
+  width: 5px;
+  height: 5px;
+  border: 0;
+  box-shadow: 0 0 3px #fff, 0 0 7px #2ee6c5, 0 0 12px rgba(46,230,197,.7);
+}
+.bm-branchMarker--neon:hover .bm-neonCore,
+.bm-branchMarker--neon.bm-branchMarker--active .bm-neonCore {
+  transform: scale(1.35);
+}
+.bm-markerConnector line {
+  stroke: rgba(46,230,197,.2);
+  stroke-width: .7;
+  stroke-dasharray: 2 3;
 }

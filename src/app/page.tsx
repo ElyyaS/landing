@@ -22,7 +22,6 @@ export default function Home() {
           min-[761px]:grid-cols-2
         "
       >
-        {/* نیمه اطلاعات / لینک‌ها */}
         <section
           className="
             flex min-w-0 flex-col gap-8
