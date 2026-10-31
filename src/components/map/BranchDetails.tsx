@@ -1,9 +1,8 @@
-"use client";
-
 import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
 
 import type { Branch } from "./types";
 import { googleMapsUrl } from "./data";
+import { Header } from "../Header";
 
 type BranchDetailsProps = {
   branch: Branch;
@@ -12,60 +11,63 @@ type BranchDetailsProps = {
 
 export function BranchDetails({ branch, onBack }: BranchDetailsProps) {
   return (
-    <div
+    <section
       dir="rtl"
-      className="
-        flex h-full min-h-[400px] w-full flex-col
-        rounded-2xl border border-emerald-400/15
-        bg-[#07131b] p-6 text-slate-100
-        sm:p-8
-      "
+      className="m-auto flex w-full max-w-[690px] flex-col"
+      aria-label={`اطلاعات ${branch.name}`}
     >
       <button
         type="button"
         onClick={onBack}
         className="
-          mb-10 inline-flex w-fit items-center gap-2
-          rounded-xl border border-white/10
-          px-4 py-2 text-sm text-slate-300
+          mb-6 inline-flex w-fit items-center gap-2
+          rounded-lg px-3 py-2
+          text-sm text-slate-500
           transition-colors
-          hover:border-emerald-400/30
-          hover:text-emerald-300
+          hover:bg-slate-100 hover:text-slate-800
         "
       >
         <ArrowRight size={17} />
         بازگشت به لینک‌ها
       </button>
 
-      <div className="flex flex-col gap-6">
-        <div
-          className="
-            flex h-16 w-16 items-center justify-center
-            rounded-2xl border border-emerald-400/20
-            bg-emerald-400/10
-            shadow-[0_0_35px_rgba(46,230,197,0.12)]
-          "
-        >
-          <MapPin size={30} className="text-emerald-300" strokeWidth={1.7} />
+      <div
+        className="
+          flex flex-col gap-6
+          rounded-2xl border border-slate-200
+          bg-white p-5 shadow-sm
+          sm:p-7
+        "
+      >
+        <div className="flex items-center gap-4">
+          <div
+            className="
+              flex size-14 shrink-0 items-center justify-center
+              rounded-xl bg-emerald-50
+              text-emerald-600
+            "
+          >
+            <MapPin size={27} strokeWidth={1.7} />
+          </div>
+
+          <div className="min-w-0">
+            <p className="mb-1 text-sm text-emerald-600">معرفی شعبه</p>
+
+            <h2 className="text-xl font-bold leading-relaxed text-slate-800 sm:text-2xl">
+              {branch.name}
+            </h2>
+
+            {branch.number != null && (
+              <p className="mt-1 text-sm text-slate-500">
+                شعبه شماره {branch.number.toLocaleString("fa-IR")}
+              </p>
+            )}
+          </div>
         </div>
 
-        <div>
-          <p className="mb-2 text-sm text-emerald-300">معرفی شعبه</p>
+        <div className="h-px w-full bg-slate-100" />
 
-          <h2 className="text-2xl font-bold leading-relaxed sm:text-3xl">
-            {branch.name}
-          </h2>
-
-          {branch.number != null && (
-            <p className="mt-3 text-sm text-slate-400">
-              شعبه شماره {branch.number.toLocaleString("fa-IR")}
-            </p>
-          )}
-        </div>
-
-        <div className="h-px w-full bg-white/10" />
-
-        <p className="leading-8 text-slate-300">
+        <p className="text-sm leading-8 text-slate-600 sm:text-base">
           اطلاعات و مشخصات این شعبه را می‌توانید در این بخش مشاهده کنید. برای
           دریافت مسیر دسترسی، از دکمه مسیریابی استفاده کنید.
         </p>
@@ -75,17 +77,19 @@ export function BranchDetails({ branch, onBack }: BranchDetailsProps) {
           target="_blank"
           rel="noopener noreferrer"
           className="
-            inline-flex w-fit items-center gap-3
-            rounded-xl bg-emerald-400
-            px-5 py-3 font-medium text-[#041712]
-            transition-colors hover:bg-emerald-300
+            inline-flex w-fit items-center justify-center gap-2.5
+            rounded-xl bg-emerald-600
+            px-5 py-3
+            text-sm font-medium text-white
+            transition-colors
+            hover:bg-emerald-700
           "
         >
           <MapPin size={18} />
           مسیریابی شعبه
-          <ExternalLink size={16} />
+          <ExternalLink size={15} />
         </a>
       </div>
-    </div>
+    </section>
   );
 }

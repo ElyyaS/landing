@@ -2,9 +2,9 @@ import { Headset, Info, MessageCircle } from "lucide-react";
 import Image from "next/image";
 
 const links = [
-  { label: "پشتیبانی", href: "#support", icon: Headset },
-  { label: "تماس با ما", href: "#contact", icon: MessageCircle },
-  { label: "درباره ما", href: "#about", icon: Info },
+  { label: "پشتیبانی", href: "/support", icon: Headset },
+  { label: "تماس با ما", href: "/contact-us", icon: MessageCircle },
+  { label: "درباره ما", href: "/about-us", icon: Info },
 ];
 
 export function Header() {
