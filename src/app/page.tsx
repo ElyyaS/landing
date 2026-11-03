@@ -6,7 +6,7 @@ import { Header } from "@/components/Header";
 import Hero from "@/components/Hero";
 import { BranchDetails } from "@/components/map/BranchDetails";
 import { LinksPanel } from "@/components/links/LinksPanel";
-import { SystemsIntroduction } from "@/components/systems-Introduction/SystemsIntroductions";
+import { SystemsIntroductions } from "@/components/systems-Introduction/SystemsIntroductions";
 
 import type { Branch } from "@/components/map/types";
 import BranchMap from "@/components/map";
@@ -18,9 +18,11 @@ export default function Home() {
     <main className="flex min-h-svh w-full min-w-0 flex-col">
       <div
         className="
-          grid w-full min-w-0 grid-cols-1
+          grid h-svh w-full min-w-0 grid-cols-1
+          grid-rows-[350px_minmax(0,1fr)]
           min-[761px]:h-svh
           min-[761px]:grid-cols-[1fr_1fr]
+          min-[761px]:grid-rows-1
         "
       >
         <section
@@ -45,21 +47,25 @@ export default function Home() {
 
         <section
           className="
-            flex min-w-0 flex-col gap-8
-            px-6 py-10
-            md:px-12 xl:px-20
+            flex min-h-0 min-w-0 flex-col overflow-hidden
+            px-6 py-5
+            min-[761px]:gap-8
+            min-[761px]:px-12 min-[761px]:py-10
+            xl:px-20
           "
         >
           <div className="hidden min-[761px]:block">
             <Header />
           </div>
 
-          <LinksPanel />
+          <div className="flex min-h-0 flex-1 flex-col justify-center overflow-hidden">
+            <LinksPanel />
+          </div>
         </section>
       </div>
 
       <section className="w-full min-w-0">
-        <SystemsIntroduction />
+        <SystemsIntroductions />
       </section>
 
       <section

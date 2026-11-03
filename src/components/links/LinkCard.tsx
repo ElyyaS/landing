@@ -22,12 +22,12 @@ export function LinkCard({ system, index }: LinkCardProps) {
   const hasLink = Boolean(system.href && system.href !== "#");
 
   const cardClassName =
-    "group relative flex w-full min-w-0 flex-nowrap items-center gap-2 overflow-hidden rounded-2xl border border-white/80 bg-white/75 p-3 shadow-[0_4px_18px_rgba(27,45,56,0.045)] backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-border-hover hover:bg-white/90 hover:shadow-[0_12px_30px_rgba(22,125,120,0.10)] motion-reduce:transform-none motion-reduce:transition-none min-[761px]:gap-[clamp(14px,2vw,24px)] min-[761px]:rounded-[24px] min-[761px]:p-[clamp(16px,2.2vw,24px)]";
+    "group relative flex w-full min-w-0 flex-nowrap items-center gap-[clamp(6px,0.8dvh,8px)] overflow-hidden rounded-2xl border border-white/80 bg-white/75 p-[clamp(5px,1.1dvh,12px)] shadow-[0_4px_18px_rgba(27,45,56,0.045)] backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-border-hover hover:bg-white/90 hover:shadow-[0_12px_30px_rgba(22,125,120,0.10)] motion-reduce:transform-none motion-reduce:transition-none min-[761px]:gap-[clamp(14px,2vw,24px)] min-[761px]:rounded-[24px] min-[761px]:p-[clamp(16px,2.2vw,24px)]";
 
   const content = (
     <>
       <div
-        className={`grid size-11 shrink-0 place-items-center rounded-xl border transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3 motion-reduce:transition-none min-[761px]:size-[60px] min-[761px]:rounded-[18px] ${iconStyles[index % iconStyles.length]}`}
+        className={`grid size-[clamp(30px,5dvh,44px)] shrink-0 place-items-center rounded-xl border transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3 motion-reduce:transition-none min-[761px]:size-[60px] min-[761px]:rounded-[18px] ${iconStyles[index % iconStyles.length]}`}
         aria-hidden="true"
       >
         <Icon size={23} strokeWidth={1.8} className="min-[761px]:hidden" />
@@ -40,7 +40,7 @@ export function LinkCard({ system, index }: LinkCardProps) {
 
       <div className="min-w-0 flex-1">
         <h3
-          className="m-0 line-clamp-1 text-sm leading-7 font-bold text-foreground min-[761px]:text-[clamp(15px,1.25vw,18px)]"
+          className="m-0 line-clamp-1 text-[clamp(11px,1.6dvh,14px)] leading-tight font-bold text-foreground min-[761px]:text-[clamp(15px,1.25vw,18px)]"
           id={`system-title-${system.id}`}
         >
           {system.title}
@@ -64,12 +64,12 @@ export function LinkCard({ system, index }: LinkCardProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`ورود به ${system.title} در زبانه جدید`}
-          className="flex min-w-0 flex-1 flex-nowrap items-center gap-2 text-start no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus min-[761px]:gap-[clamp(14px,2vw,24px)]"
+          className="flex min-w-0 flex-1 flex-nowrap items-center gap-[clamp(6px,0.8dvh,8px)] text-start no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus min-[761px]:gap-[clamp(14px,2vw,24px)]"
         >
           {content}
         </a>
       ) : (
-        <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-2 min-[761px]:gap-[clamp(14px,2vw,24px)]">
+        <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-[clamp(6px,0.8dvh,8px)] min-[761px]:gap-[clamp(14px,2vw,24px)]">
           {content}
         </div>
       )}
