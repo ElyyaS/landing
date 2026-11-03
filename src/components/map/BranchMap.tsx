@@ -54,7 +54,7 @@ const PIN_ZOOM_THRESHOLD = 25;
 const DRAG_THRESHOLD = 5;
 
 const INITIAL_VIEW: View = {
-  zoom: 1.7,
+  zoom: 2.5,
 
   cx: WORLD.width / 2,
 
@@ -521,7 +521,6 @@ export default function BranchMap({
       const group = [i];
       visited.add(i);
 
-      // Group only genuinely close screen positions.
       for (let cursor = 0; cursor < group.length; cursor++) {
         const current = points[group[cursor]];
         for (let j = 0; j < points.length; j++) {
@@ -546,8 +545,6 @@ export default function BranchMap({
 
       group.forEach((index, position) => {
         const point = points[index];
-        // One dot remains at its coordinate. Multiple dots form a tight
-        // rosette, never drifting farther than 15px from their group center.
         const radius =
           count === 1 ? 0 : Math.min(15, count <= 4 ? 8 : 11) * separation;
         const angle = -Math.PI / 2 + (2 * Math.PI * position) / count;

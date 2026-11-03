@@ -82,14 +82,6 @@ export function SystemIntroductionCard({
         >
           <Icon size={28} strokeWidth={1.7} />
         </div>
-
-        <span
-          className="select-none text-[42px] leading-none font-black tracking-tighter opacity-[0.13] transition-opacity duration-300 group-hover:opacity-30 sm:text-[50px]"
-          style={{ color: theme.accent }}
-          aria-hidden="true"
-        >
-          {number}
-        </span>
       </div>
 
       <div className="relative mt-6 flex-1">
@@ -113,8 +105,6 @@ export function SystemIntroductionCard({
       </div>
 
       <div className="relative mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
-        <span className="text-xs font-medium text-muted">جزئیات سامانه</span>
-
         <a
           href={hasLink ? system.href : "#systems-introduction"}
           target={hasLink ? "_blank" : undefined}

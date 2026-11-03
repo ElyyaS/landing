@@ -2,7 +2,6 @@ import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
 
 import type { Branch } from "./types";
 import { googleMapsUrl } from "./data";
-import { Header } from "../Header";
 
 type BranchDetailsProps = {
   branch: Branch;
@@ -13,32 +12,27 @@ export function BranchDetails({ branch, onBack }: BranchDetailsProps) {
   return (
     <section
       dir="rtl"
-      className="m-auto flex w-full max-w-[690px] flex-col"
+      className="relative flex h-screen min-h-[500px] w-full min-w-0 flex-col p-5 sm:p-8"
       aria-label={`اطلاعات ${branch.name}`}
     >
       <button
         type="button"
         onClick={onBack}
         className="
-          mb-6 inline-flex w-fit items-center gap-2
-          rounded-lg px-3 py-2
+          absolute left-5 top-5 z-10
+          inline-flex items-center gap-2
+          rounded-lg px-8 py-6
           text-sm text-slate-500
           transition-colors
           hover:bg-slate-100 hover:text-slate-800
+          sm:left-8 sm:top-8
         "
       >
+        بازگشت
         <ArrowRight size={17} />
-        بازگشت به لینک‌ها
       </button>
 
-      <div
-        className="
-          flex flex-col gap-6
-          rounded-2xl border border-slate-200
-          bg-white p-5 shadow-sm
-          sm:p-7
-        "
-      >
+      <div className="flex w-full flex-1 flex-col gap-6 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
         <div className="flex items-center gap-4">
           <div
             className="

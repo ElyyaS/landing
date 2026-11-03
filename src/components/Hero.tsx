@@ -29,6 +29,8 @@ export default function Hero({
         draggable={false}
         className="pointer-events-none select-none object-cover object-center"
       />
+
+      <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/40 min-[761px]:hidden" />
     </div>
   );
 }

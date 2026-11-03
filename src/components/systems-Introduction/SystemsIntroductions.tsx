@@ -17,11 +17,6 @@ export function SystemsIntroduction() {
 
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white/80 px-3 py-1.5 text-xs font-semibold text-brand shadow-sm">
-              <Sparkles size={14} aria-hidden="true" />
-              راهنمای خدمات مجموعه
-            </div>
-
             <h2
               id="systems-introduction-heading"
               className="text-2xl leading-relaxed font-black tracking-tight text-foreground sm:text-3xl lg:text-4xl"
@@ -37,16 +32,6 @@ export function SystemsIntroduction() {
           </div>
 
           <div className="flex shrink-0 items-center gap-3 self-start rounded-2xl border border-border/70 bg-white/75 px-4 py-3 sm:self-auto">
-            <div className="grid size-10 place-items-center rounded-xl bg-brand-soft text-brand">
-              <Info size={20} aria-hidden="true" />
-            </div>
-
-            <div>
-              <span className="block text-xl font-black tabular-nums text-foreground">
-                {String(portalSystems.length).padStart(2, "0")}
-              </span>
-              <span className="text-xs text-muted">سامانه قابل معرفی</span>
-            </div>
           </div>
         </div>
       </div>
