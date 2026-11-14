@@ -1,0 +1,123 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  gap: 24px;
+  padding: 24px 16px 32px;
+  transition: grid-template-columns 500ms ease-in-out;
+}
+
+.mapShell,
+.detailsShell {
+  min-width: 0;
+}
+
+.mapShell {
+  width: 100%;
+  height: clamp(400px, 58svh, 540px);
+  min-height: 400px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: #040b11;
+  box-shadow: 0 16px 42px var(--shadow-color);
+}
+
+.detailsShell {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .section {
+    padding-inline: 24px;
+  }
+
+  .mapShell {
+    height: clamp(480px, 64svh, 620px);
+    min-height: 480px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+    height: 100svh;
+    min-height: 500px;
+    gap: 0;
+    padding: var(--site-header-offset) 0 0;
+  }
+
+  .section.withDetails {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .mapShell {
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .detailsShell {
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    gap: 16px;
+    padding: 20px 12px 28px;
+  }
+
+  .mapShell,
+  .detailsShell {
+    border-radius: 20px;
+  }
+
+  .detailsShell {
+    min-height: 0;
+  }
+
+  .mapShell :global(.bm-root) {
+    min-height: 0;
+  }
+
+  .mapShell :global(.bm-header) {
+    height: 56px;
+  }
+
+  .mapShell :global(.bm-compass) {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mapShell :global(.bm-controls) {
+    gap: 10px;
+  }
+
+  .mapShell :global(.bm-zoomGroup button),
+  .mapShell :global(.bm-locateBtn) {
+    width: 34px;
+  }
+
+  .mapShell :global(.bm-location) {
+    max-width: calc(100% - 84px);
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .mapShell :global(.bm-legend) {
+    max-width: calc(100% - 32px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

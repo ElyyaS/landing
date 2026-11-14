@@ -1,0 +1,15 @@
+services:
+  web:
+    build:
+      context: .
+      target: runner
+    ports:
+      - "3000:3000"
+    init: true
+    restart: unless-stopped
+  test:
+    profiles: [test]
+    build:
+      context: .
+      target: smoke
+    init: true

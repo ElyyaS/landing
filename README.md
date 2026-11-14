@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Besat landing
 
-## Getting Started
+Next.js 16 / React 19 landing page. Static content stays in Server Components;
+only the header drawer and branch map require client-side state.
 
-First, run the development server:
+## Local development
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `NEXT_PUBLIC_SITE_URL` to the public deployment URL in production so
+canonical URLs, Open Graph metadata, JSON-LD, sitemap, and robots.txt use the
+correct origin. It defaults to `https://besat-r.com`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint -- --max-warnings=0
+npm run typecheck
+npm run build
+```
 
-## Learn More
+With a production server running on port 3000:
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+npm run test:smoke
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Set `SMOKE_ORIGIN` to test a different origin. Smoke checks cover the single
+landing page, RTL markup, section anchors, referenced JS/CSS assets, public
+images, and the Next.js image optimizer. They do not replace browser
+interaction or screenshot comparisons.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```text
+src/
+├─ app/                         # Next.js routes and global metadata
+├─ components/
+│  ├─ common/                   # reusable header, navigation, links, theme, media
+│  ├─ sections/
+│  │  ├─ home/                 # hero, systems, info sections, home navigation
+│  │  ├─ systems/              # system introduction cards and previews
+│  │  └─ branches/             # map, branch details, data and map assets
+│  └─ seo/                     # structured-data helpers
+├─ data/                        # shared application data
+├─ lib/                         # site and theme utilities
+└─ types/                       # shared TypeScript contracts
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Docker
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Requires Docker with the Compose plugin and BuildKit. From the project root:
+
+```sh
+npm run test:docker
+```
+
+This builds the checks stage (strict lint and TypeScript), the production
+build, and the standalone runtime, then starts the server in a disposable
+container and runs smoke checks. A failure exits nonzero.
+
+```sh
+docker compose up --build -d web
+docker compose ps
+docker compose logs web
+docker compose down
+```
+
+The site is available at http://localhost:3000. The runtime runs as an unprivileged
+user and contains standalone server dependencies, static files, and public
+assets. Development dependencies and source are kept in build stages.
+
+The Google Fonts stylesheet remains external to preserve the existing font.
+All public content is composed on the single landing page; header links scroll
+to sections on that page.

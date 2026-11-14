@@ -43,3 +43,6 @@ next-env.d.ts
 # Mashhad map generation cache
 .mashhad-tile-cache/
 
+
+# Local visual verification
+/.qa/
