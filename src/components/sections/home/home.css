@@ -28,6 +28,14 @@
   pointer-events: none;
 }
 
+.home-hero-parallax-zone {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
 .home-hero-orbit {
   position: absolute;
   top: 50%;
@@ -53,44 +61,52 @@
   animation-delay: 260ms;
 }
 
-.home-hero-glide {
+.home-hero-element {
   position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 38px;
-  padding: 8px 12px;
-  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--surface-border));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface-overlay) 78%, transparent);
-  color: var(--brand);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: -0.1px;
-  box-shadow: 0 12px 28px color-mix(in srgb, var(--brand) 10%, var(--shadow-color));
-  opacity: 0;
-  backdrop-filter: blur(12px);
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.94;
+  filter: drop-shadow(0 18px 28px color-mix(in srgb, var(--brand) 12%, transparent));
+  will-change: transform;
 }
 
-.home-hero-glide--systems {
-  top: 26%;
-  left: 13%;
-  animation: home-hero-glide-systems 1200ms cubic-bezier(0.16, 0.8, 0.28, 1) 180ms both;
+.home-hero-element-entry {
+  position: absolute;
+  inset: 0;
+  display: block;
+  will-change: transform, opacity;
+  animation-duration: 1100ms;
+  animation-timing-function: cubic-bezier(0.16, 0.8, 0.28, 1);
+  animation-delay: 120ms;
+  animation-fill-mode: both;
 }
 
-.home-hero-glide--learning {
-  top: 69%;
-  right: 13%;
-  animation: home-hero-glide-learning 1300ms cubic-bezier(0.16, 0.8, 0.28, 1) 320ms both;
+.home-hero-element--diamond {
+  top: 13%;
+  left: 11%;
+  width: clamp(92px, 12vw, 170px);
+  aspect-ratio: 1;
+  transform: translate3d(var(--hero-pointer-x, 0px), var(--hero-pointer-y, 0px), 0)
+    rotate(-8deg);
 }
 
-.home-hero-glide--spark {
-  top: 18%;
-  right: 18%;
-  min-width: 38px;
-  justify-content: center;
-  padding-inline: 10px;
-  animation: home-hero-glide-spark 1150ms cubic-bezier(0.16, 0.8, 0.28, 1) 420ms both;
+.home-hero-element--medallion {
+  right: 8%;
+  bottom: 12%;
+  width: clamp(84px, 11vw, 155px);
+  aspect-ratio: 1;
+  opacity: 0.82;
+  transform: translate3d(var(--hero-pointer-x, 0px), var(--hero-pointer-y, 0px), 0)
+    rotate(7deg);
+}
+
+.home-hero-element--diamond .home-hero-element-entry {
+  animation-name: home-hero-element-in-diamond;
+}
+
+.home-hero-element--medallion .home-hero-element-entry {
+  animation-name: home-hero-element-in-medallion;
 }
 
 @keyframes home-hero-orbit-in {
@@ -105,39 +121,27 @@
   }
 }
 
-@keyframes home-hero-glide-systems {
+@keyframes home-hero-element-in-diamond {
   from {
     opacity: 0;
-    transform: translate(-170px, -110px) scale(0.55) rotate(-12deg);
+    transform: translate3d(-230px, -170px, 0) scale(0.3) rotate(-28deg);
   }
 
   to {
-    opacity: 0.92;
-    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
 }
 
-@keyframes home-hero-glide-learning {
+@keyframes home-hero-element-in-medallion {
   from {
     opacity: 0;
-    transform: translate(160px, 120px) scale(0.52) rotate(12deg);
+    transform: translate3d(230px, 180px, 0) scale(0.28) rotate(28deg);
   }
 
   to {
-    opacity: 0.92;
-    transform: translate(0, 0) scale(1) rotate(0deg);
-  }
-}
-
-@keyframes home-hero-glide-spark {
-  from {
-    opacity: 0;
-    transform: translate(140px, -120px) scale(0.35) rotate(24deg);
-  }
-
-  to {
-    opacity: 0.82;
-    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
 }
 
@@ -276,14 +280,19 @@
   justify-content: center;
   overflow: hidden;
   padding: clamp(28px, 4vw, 72px) var(--home-gutter);
-  /* Temporary layout guide: remove after checking the content rail width. */
-  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  background: transparent;
 }
 
 .home-systems-content > * {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+}
+
+.home-systems-content > .sr-only {
+  width: 1px;
+  max-width: 1px;
+  min-width: 1px;
 }
 
 .home-systems-header-slot {
@@ -296,7 +305,9 @@
 }
 
 .home-systems-header {
+  box-sizing: border-box;
   width: calc(100% - clamp(20px, 3vw, 40px));
+  max-width: 520px;
   margin-inline: auto;
   padding: 0;
   border: 0;
@@ -312,9 +323,81 @@
     visibility 0s linear 320ms;
 }
 
+.home-systems-header.theme-header-compact {
+  gap: 8px;
+  padding: 4px 6px 5px;
+  padding-inline: 0;
+}
+
+.home-systems-header.theme-header-compact .theme-logo-shell {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+
 .home-systems-header.theme-header-compact .theme-header-brand-copy strong {
-  font-size: clamp(14px, 1.35vw, 19px);
+  font-size: clamp(16px, 1.55vw, 22px);
   line-height: 1.5;
+}
+
+.home-page .home-systems-header .theme-systems-menu-button {
+  --menu-accent: var(--brand);
+  position: relative;
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, var(--menu-accent) 20%);
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--menu-accent) 9%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--surface) 97%, var(--menu-accent) 3%),
+      var(--surface)
+    );
+  color: var(--foreground);
+  box-shadow:
+    0 10px 24px color-mix(in srgb, var(--shadow-color) 66%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 80%, transparent);
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.75, 0.3, 1),
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
+}
+
+.home-page .home-systems-header .theme-systems-menu-button:hover,
+.home-page .home-systems-header .theme-systems-menu-button:focus-visible {
+  border-color: color-mix(in srgb, var(--border-hover) 66%, var(--menu-accent) 34%);
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--menu-accent) 13%, transparent),
+      transparent 68%
+    ),
+    var(--surface-hover);
+  color: var(--menu-accent);
+  box-shadow:
+    0 14px 28px color-mix(in srgb, var(--shadow-color) 70%, transparent),
+    0 7px 18px color-mix(in srgb, var(--menu-accent) 8%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 84%, transparent);
+  transform: translateY(-2px);
+}
+
+.home-page .home-systems-header .theme-systems-menu-button:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.home-page .home-systems-header .theme-systems-menu-button .theme-menu-icon {
+  color: currentColor;
+  transition: transform 220ms ease;
+}
+
+.home-page .home-systems-header .theme-systems-menu-button:hover .theme-menu-icon,
+.home-page .home-systems-header .theme-systems-menu-button:focus-visible .theme-menu-icon {
+  transform: scale(1.06);
 }
 
 .home-systems-header-slot.is-active .home-systems-header {
@@ -328,7 +411,7 @@
 
 .home-systems-content .theme-links-panel {
   width: calc(100% - clamp(20px, 3vw, 40px));
-  max-width: none;
+  max-width: 520px;
   margin-inline: auto;
 }
 
@@ -346,6 +429,10 @@
     width: calc(100% - clamp(32px, 4vw, 56px));
   }
 
+  .home-systems-header {
+    width: calc(100% - clamp(32px, 4vw, 56px));
+  }
+
   .home-systems-content .theme-link-card {
     min-height: clamp(86px, 9svh, 108px);
   }
@@ -357,6 +444,7 @@
   .home-systems-content .theme-link-card p {
     font-size: clamp(9px, 1.4dvh, 14px);
   }
+
 }
 
 .home-section-heading {
@@ -446,26 +534,35 @@
 }
 
 @media (max-width: 1023px) {
-  .home-site-header {
-    right: auto;
-    left: 50%;
+  .home-page > .home-site-header {
+    right: var(--site-gutter);
+    left: var(--site-gutter);
     box-sizing: border-box;
-    width: calc(100% - (var(--site-gutter) * 2));
-    max-width: calc(100% - (var(--site-gutter) * 2));
+    width: auto;
+    max-width: none;
     min-width: 0;
-    transform: translateX(-50%);
+    margin: 0;
+    overflow-x: clip;
+    transform: none;
   }
 
-  .home-site-header.is-systems-collapsed {
-    transform: translate(-50%, -22px) scale(0.92);
+  .home-page > .home-site-header.is-systems-collapsed {
+    transform: translateY(-22px) scale(0.92);
   }
 
   .home-site-header .theme-header-brand {
-    flex: 1 1 auto;
+    width: 0;
+    flex: 1 1 0%;
     min-width: 0;
   }
 
+  .home-site-header .theme-header-brand-copy {
+    min-width: 0;
+    overflow: hidden;
+  }
+
   .home-site-header > nav {
+    flex: 0 0 auto;
     min-width: 0;
   }
 
@@ -486,6 +583,8 @@
 @media (min-width: 1024px) {
   .home-systems-layout {
     position: relative;
+    width: 100vw;
+    margin-inline: calc((100% - 100vw) / 2);
   }
 
   .home-systems-content {
@@ -537,28 +636,16 @@
     width: 68vw;
   }
 
-  .home-hero-glide {
-    min-height: 32px;
-    padding: 6px 9px;
-    gap: 5px;
-    font-size: 8px;
-  }
-
-  .home-hero-glide--systems {
-    top: 24%;
+  .home-hero-element--diamond {
+    top: 16%;
     left: 3%;
+    width: 24vw;
   }
 
-  .home-hero-glide--learning {
-    top: 70%;
+  .home-hero-element--medallion {
+    bottom: 19%;
     right: 3%;
-  }
-
-  .home-hero-glide--spark {
-    top: 17%;
-    right: 8%;
-    min-width: 32px;
-    padding-inline: 7px;
+    width: 22vw;
   }
 
   .home-hero-header {
@@ -574,11 +661,12 @@
   }
 
   .home-systems-header {
-    width: calc(100% - 20px);
+    width: 100%;
+    margin-inline: 0;
   }
 
   .home-systems-header.theme-header-compact .theme-header-brand-copy strong {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .home-hero-scroll {
@@ -602,11 +690,26 @@
   }
 
   .home-systems-visual {
-    min-height: 280px;
+    display: none;
   }
 
   .home-systems-content {
+    align-items: center;
+    min-height: 100svh;
     padding: 28px var(--home-gutter) 34px;
+  }
+
+  .home-systems-content .theme-links-panel {
+    width: min(100%, 420px);
+  }
+
+  .home-systems-content .theme-links-grid {
+    justify-items: center;
+  }
+
+  .home-systems-content .theme-link-card {
+    width: 100%;
+    max-width: 420px;
   }
 
   .home-section-heading {
@@ -618,7 +721,7 @@
 @media (prefers-reduced-motion: reduce) {
   .home-hero-scroll,
   .home-hero-orbit,
-  .home-hero-glide,
+  .home-hero-element-entry,
   .home-site-header,
   .home-systems-header,
   .home-systems-visual img {
@@ -637,8 +740,4 @@
     transform: translate(-50%, -50%);
   }
 
-  .home-hero-glide {
-    opacity: 0.82;
-    transform: none;
-  }
 }

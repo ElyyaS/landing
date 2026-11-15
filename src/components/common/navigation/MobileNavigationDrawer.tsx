@@ -1,7 +1,7 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 
 export type MobileNavigationItem = {
@@ -27,9 +27,29 @@ export function MobileNavigationDrawer({
   const drawerRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const [isRendered, setIsRendered] = useState(open);
+  const [isClosing, setIsClosing] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
+    if (open) {
+      setIsRendered(true);
+      setIsClosing(false);
+      return;
+    }
+
+    if (!isRendered) return;
+
+    setIsClosing(true);
+    const closeTimer = window.setTimeout(() => {
+      setIsRendered(false);
+      setIsClosing(false);
+    }, 320);
+
+    return () => window.clearTimeout(closeTimer);
+  }, [isRendered, open]);
+
+  useEffect(() => {
+    if (!isRendered) return;
 
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
@@ -78,12 +98,15 @@ export function MobileNavigationDrawer({
       document.documentElement.style.overflowX = previousDocumentOverflowX;
       previousFocusRef.current?.focus();
     };
-  }, [onClose, open]);
+  }, [isRendered, onClose]);
 
-  if (!open || typeof document === "undefined") return null;
+  if (!isRendered || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="theme-mobile-drawer" role="presentation">
+    <div
+      className={`theme-mobile-drawer${isClosing ? " is-closing" : ""}`}
+      role="presentation"
+    >
       <button
         type="button"
         className="theme-mobile-drawer-scrim"

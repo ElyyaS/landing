@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import {
   BookOpenCheck,
@@ -29,7 +29,7 @@ type HeaderProps = {
 export function Header({ className = "", compact = false }: HeaderProps) {
   const [open, setOpen] = useState(false);
 
-  const closeDrawer = () => setOpen(false);
+  const closeDrawer = useCallback(() => setOpen(false), []);
 
   return (
     <header className={`theme-header ${compact ? "theme-header-compact" : ""} relative flex w-full min-w-0 items-start justify-between gap-3 border-b-0 border-border/70 pb-5 sm:items-center sm:border-b sm:pb-7 ${className}`}>
@@ -48,11 +48,11 @@ export function Header({ className = "", compact = false }: HeaderProps) {
         </div>
 
         <div className="theme-header-brand-copy min-w-0">
-          <strong className="block text-l leading-6 font-bold tracking-tight max-sm:drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] sm:text-lg sm:leading-7 max-sm:text-white">
+          <strong className="block text-l leading-6 font-bold tracking-tight sm:text-lg sm:leading-7 max-sm:text-white">
             سامانه‌های مجموعه بعثت
           </strong>
 
-          <span className="mt-0.5 block text-[10px] leading-5 max-sm:drop-shadow-[0_1px_5px_rgba(0,0,0,0.8)] sm:text-xs max-sm:text-white">
+          <span className="mt-0.5 block text-[10px] leading-5 sm:text-xs max-sm:text-white">
             درگاه یکپارچه سامانه‌ها
           </span>
         </div>
@@ -80,12 +80,12 @@ export function Header({ className = "", compact = false }: HeaderProps) {
           </a>
         ))}
 
-        <ThemeToggle className="header-desktop-toggle" />
+        {!compact && <ThemeToggle className="header-desktop-toggle" />}
 
         <div className="header-mobile-actions">
           <button
             type="button"
-            className="theme-menu-button flex size-10 cursor-pointer items-center justify-center rounded-2xl bg-white ring-1 ring-gray-400 xl:hidden"
+            className={`theme-menu-button flex size-10 cursor-pointer items-center justify-center rounded-2xl xl:hidden ${compact ? "theme-systems-menu-button" : "bg-white ring-1 ring-gray-400"}`}
             onClick={() => setOpen(true)}
             aria-label="باز کردن منوی راهنما"
             aria-expanded={open}
@@ -98,7 +98,7 @@ export function Header({ className = "", compact = false }: HeaderProps) {
             />
           </button>
 
-          <ThemeToggle className="header-mobile-toggle" />
+          {!compact && <ThemeToggle className="header-mobile-toggle" />}
         </div>
 
         <MobileNavigationDrawer

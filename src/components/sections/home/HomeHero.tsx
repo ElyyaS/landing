@@ -1,5 +1,6 @@
-import { ArrowDown, BookOpenCheck, LayoutGrid, Sparkles } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import Hero from "@/components/common/media/Hero";
+import { HeroDecorations } from "./HeroDecorations";
 import "./home.css";
 
 export function HomeHero() {
@@ -12,24 +13,7 @@ export function HomeHero() {
     >
       <Hero className="home-hero-media" />
 
-      <div className="home-hero-atmosphere" aria-hidden="true">
-        <span className="home-hero-orbit home-hero-orbit--outer" />
-        <span className="home-hero-orbit home-hero-orbit--inner" />
-
-        <span className="home-hero-glide home-hero-glide--systems">
-          <LayoutGrid size={18} strokeWidth={1.7} />
-          <span>سامانه‌ها</span>
-        </span>
-
-        <span className="home-hero-glide home-hero-glide--learning">
-          <BookOpenCheck size={17} strokeWidth={1.7} />
-          <span>یادگیری</span>
-        </span>
-
-        <span className="home-hero-glide home-hero-glide--spark">
-          <Sparkles size={18} strokeWidth={1.7} />
-        </span>
-      </div>
+      <HeroDecorations />
 
       <h1 id="home-hero-heading" className="sr-only">
         سامانه‌های مجموعه بعثت

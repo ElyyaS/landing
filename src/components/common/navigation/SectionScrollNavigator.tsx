@@ -17,9 +17,17 @@ function getTargetTop(element: HTMLElement) {
   );
 }
 
+function getScrollMarginTop(element: HTMLElement) {
+  const scrollMarginTop = Number.parseFloat(
+    window.getComputedStyle(element).scrollMarginTop,
+  );
+
+  return Number.isFinite(scrollMarginTop) ? scrollMarginTop : 0;
+}
+
 function scrollToElement(element: HTMLElement) {
   window.scrollTo({
-    top: getTargetTop(element),
+    top: Math.max(0, getTargetTop(element) - getScrollMarginTop(element)),
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "auto"
       : "smooth",

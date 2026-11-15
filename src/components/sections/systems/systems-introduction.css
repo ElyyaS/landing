@@ -236,6 +236,7 @@
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   min-height: clamp(326px, 38svh, 460px);
   overflow: hidden;
+  scroll-margin-top: var(--site-header-offset);
   border-color: color-mix(in srgb, var(--si-accent) 20%, var(--border));
   border-radius: 28px;
   background:
@@ -444,6 +445,220 @@
     radial-gradient(ellipse at 50% 45%, #ffffff15, transparent 65%),
     var(--si-tint);
   box-shadow: inset 0 1px 0 #ffffff16;
+}
+
+@media (min-width: 1024px) {
+  .home-page .si-card-list {
+    gap: clamp(20px, 2.2vw, 32px);
+  }
+
+  .home-page .si-card {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    min-height: clamp(320px, 39svh, 460px);
+    border-radius: 28px;
+    border-color: color-mix(in srgb, var(--si-accent) 17%, var(--border));
+    background:
+      radial-gradient(
+        circle at 8% 100%,
+        color-mix(in srgb, var(--si-accent) 7%, transparent),
+        transparent 36%
+      ),
+      linear-gradient(
+        132deg,
+        color-mix(in srgb, var(--surface) 98%, var(--si-accent) 2%),
+        var(--surface)
+      );
+    box-shadow:
+      0 14px 32px color-mix(in srgb, var(--shadow-color) 66%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--surface) 80%, transparent);
+  }
+
+  .home-page .si-card::before {
+    right: 7%;
+    width: 46%;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--si-accent) 76%, transparent),
+      transparent
+    );
+    opacity: 0.55;
+  }
+
+  .home-page .si-card::after {
+    top: auto;
+    right: -130px;
+    bottom: -150px;
+    left: auto;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--si-accent) 8%, transparent),
+      transparent 70%
+    );
+    opacity: 0.58;
+  }
+
+  .home-page .si-card-copy {
+    padding: clamp(26px, 3vw, 44px) clamp(26px, 3.2vw, 48px);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 98%, var(--si-accent) 2%),
+      color-mix(in srgb, var(--surface) 100%, transparent)
+    );
+    border-left: 1px solid color-mix(in srgb, var(--si-accent) 12%, var(--border));
+  }
+
+  .home-page .si-card-copy::before {
+    position: absolute;
+    top: 28px;
+    bottom: 28px;
+    left: 0;
+    width: 2px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--si-accent) 35%, transparent),
+      transparent
+    );
+    content: "";
+    opacity: 0.7;
+  }
+
+  .home-page .si-card-eyebrow {
+    padding-bottom: 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--si-accent) 12%, var(--border));
+  }
+
+  .home-page .si-card-description {
+    max-width: 520px;
+    margin-top: 24px;
+  }
+
+  .home-page .si-card-description h3 {
+    font-size: clamp(24px, 2.2vw, 34px);
+    letter-spacing: -0.8px;
+    line-height: 1.5;
+  }
+
+  .home-page .si-card-description p {
+    max-width: 510px;
+    margin-top: 10px;
+    font-size: clamp(13px, 1.05vw, 15px);
+    line-height: 1.9;
+  }
+
+  .home-page .si-feature-list {
+    gap: 8px;
+    margin: 18px 0 22px;
+  }
+
+  .home-page .si-feature-list li {
+    padding: 6px 10px;
+    border-color: color-mix(in srgb, var(--si-accent) 17%, var(--border));
+    background: color-mix(in srgb, var(--si-accent) 6%, var(--surface));
+    font-size: 11px;
+  }
+
+  .home-page .si-card-footer {
+    padding-top: 18px;
+    border-top-color: color-mix(in srgb, var(--si-accent) 17%, var(--border));
+  }
+
+  .home-page .si-card-action {
+    position: relative;
+    min-height: 48px;
+    gap: 10px;
+    padding-inline: 9px;
+    border-radius: 14px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--si-accent) 82%, var(--surface)),
+      var(--si-accent)
+    );
+    box-shadow:
+      0 12px 24px color-mix(in srgb, var(--si-accent) 18%, transparent),
+      inset 0 1px 0 #ffffff3b;
+    transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+  }
+
+  .home-page .si-card-action:hover {
+    filter: saturate(1.05);
+    transform: translateY(-2px);
+  }
+
+  .home-page .si-card-action > span {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #ffffff32;
+  }
+
+  .home-page .si-artwork {
+    position: relative;
+    margin: 12px 12px 12px 0;
+    border-radius: 22px;
+    background:
+      radial-gradient(
+        ellipse at 50% 42%,
+        color-mix(in srgb, var(--surface) 54%, transparent),
+        transparent 66%
+      ),
+      var(--si-tint);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--surface) 78%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--si-accent) 5%, transparent);
+  }
+
+  .home-page .si-artwork::before {
+    position: absolute;
+    z-index: 0;
+    inset: 12px;
+    border: 1px solid color-mix(in srgb, var(--si-accent) 10%, transparent);
+    border-radius: 17px;
+    content: "";
+    pointer-events: none;
+  }
+
+  .home-page .si-art-grid {
+    opacity: 0.34;
+    transition: opacity 300ms ease, transform 500ms ease;
+  }
+
+  .home-page .si-card:hover .si-art-grid,
+  .home-page .si-card:focus-within .si-art-grid {
+    opacity: 0.52;
+    transform: scale(1.035);
+  }
+
+  .home-page .si-browser {
+    width: 74%;
+    max-width: 420px;
+    border-radius: 14px;
+    box-shadow:
+      0 22px 40px -18px color-mix(in srgb, var(--si-accent) 28%, transparent),
+      0 4px 12px color-mix(in srgb, var(--shadow-color) 68%, transparent);
+  }
+
+  .home-page .si-card:hover .si-browser,
+  .home-page .si-card:focus-within .si-browser {
+    transform: perspective(1000px) rotateY(0) rotateZ(0) translateY(-5px)
+      scale(1.015);
+  }
+
+  .home-page .si-floating-icon {
+    top: 52px;
+    right: 9%;
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    box-shadow:
+      0 12px 22px -8px color-mix(in srgb, var(--si-accent) 34%, transparent),
+      inset 0 1px 1px #ffffff4d;
+  }
 }
 
 @media (max-width: 700px) {

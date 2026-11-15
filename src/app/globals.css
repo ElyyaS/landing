@@ -257,7 +257,7 @@ body {
   align-items: center;
   justify-content: flex-start;
   gap: 12px;
-  padding: 6px 8px 7px;
+  padding: 6px 0 7px;
   border-color: var(--surface-border);
   border-radius: 18px;
   background: var(--surface-overlay);
@@ -334,7 +334,8 @@ body {
   background: color-mix(in srgb, #061117 54%, transparent);
   cursor: pointer;
   backdrop-filter: blur(4px);
-  animation: mobile-drawer-fade-in 180ms ease-out both;
+  transition: opacity 280ms ease;
+  animation: mobile-drawer-fade-in 260ms ease-out both;
 }
 
 .theme-mobile-drawer-panel {
@@ -353,7 +354,20 @@ body {
   background: var(--surface);
   color: var(--foreground);
   box-shadow: 0 -20px 60px var(--shadow-color);
-  animation: mobile-drawer-slide-up 240ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  will-change: transform, opacity;
+  transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1), opacity 260ms ease;
+  animation: mobile-drawer-slide-up 320ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
+}
+
+.theme-mobile-drawer.is-closing .theme-mobile-drawer-scrim {
+  animation: none;
+  opacity: 0;
+}
+
+.theme-mobile-drawer.is-closing .theme-mobile-drawer-panel {
+  animation: none;
+  opacity: 0.98;
+  transform: translateY(100%);
 }
 
 .theme-mobile-drawer-panel > nav {
@@ -435,6 +449,19 @@ body {
     scroll-snap-type: none;
   }
 
+  .theme-mobile-drawer-scrim,
+  .theme-mobile-drawer-panel {
+    animation: none;
+    transition: none;
+  }
+
+  .theme-mobile-drawer.is-closing .theme-mobile-drawer-scrim {
+    opacity: 0;
+  }
+
+  .theme-mobile-drawer.is-closing .theme-mobile-drawer-panel {
+    transform: translateY(100%);
+  }
 }
 
 @media (max-width: 1279px) {
