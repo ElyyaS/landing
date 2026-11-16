@@ -3,6 +3,10 @@
 import { useCallback, useEffect, useRef } from "react";
 
 const sectionSelector = "[data-scroll-section]";
+const keyboardIgnoredSelector =
+  'input, textarea, select, [contenteditable="true"], .theme-mobile-drawer-panel';
+const wheelIgnoredSelector =
+  'input, textarea, select, [contenteditable="true"], .bm-root, .theme-mobile-drawer-panel';
 
 function getSections() {
   return Array.from(
@@ -25,9 +29,13 @@ function getScrollMarginTop(element: HTMLElement) {
   return Number.isFinite(scrollMarginTop) ? scrollMarginTop : 0;
 }
 
+function getSectionTop(element: HTMLElement) {
+  return Math.max(0, getTargetTop(element) - getScrollMarginTop(element));
+}
+
 function scrollToElement(element: HTMLElement) {
   window.scrollTo({
-    top: Math.max(0, getTargetTop(element) - getScrollMarginTop(element)),
+    top: getSectionTop(element),
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "auto"
       : "smooth",
@@ -35,11 +43,11 @@ function scrollToElement(element: HTMLElement) {
 }
 
 function getActiveIndex(sections: HTMLElement[]) {
-  const probe = window.scrollY + 24;
+  const scrollPosition = window.scrollY + 1;
   let activeIndex = 0;
 
   sections.forEach((section, index) => {
-    if (section.getBoundingClientRect().top + window.scrollY <= probe) {
+    if (getSectionTop(section) <= scrollPosition) {
       activeIndex = index;
     }
   });
@@ -48,23 +56,15 @@ function getActiveIndex(sections: HTMLElement[]) {
 }
 
 function shouldIgnoreKeyboard(event: KeyboardEvent) {
-  const target = event.target as HTMLElement | null;
+  const target = event.target;
 
-  return Boolean(
-    target?.closest(
-      "input, textarea, select, [contenteditable=\"true\"], .bm-root, .theme-mobile-drawer-panel",
-    ),
-  );
+  return target instanceof Element && target.closest(keyboardIgnoredSelector) !== null;
 }
 
 function shouldIgnoreWheel(event: WheelEvent) {
-  const target = event.target as HTMLElement | null;
+  const target = event.target;
 
-  return Boolean(
-    target?.closest(
-      "input, textarea, select, [contenteditable=\"true\"], .bm-root, .theme-mobile-drawer-panel",
-    ),
-  );
+  return target instanceof Element && target.closest(wheelIgnoredSelector) !== null;
 }
 
 export function SectionScrollNavigator() {
@@ -72,6 +72,15 @@ export function SectionScrollNavigator() {
   const keyboardUnlockTimerRef = useRef<number | null>(null);
   const wheelLockRef = useRef(false);
   const wheelUnlockTimerRef = useRef<number | null>(null);
+
+  const releaseKeyboardLock = useCallback(() => {
+    keyboardLockRef.current = false;
+
+    if (keyboardUnlockTimerRef.current) {
+      window.clearTimeout(keyboardUnlockTimerRef.current);
+      keyboardUnlockTimerRef.current = null;
+    }
+  }, []);
 
   const scrollToIndex = useCallback((index: number) => {
     const sections = getSections();
@@ -125,7 +134,7 @@ export function SectionScrollNavigator() {
 
       if (!currentSection) return;
 
-      const currentTop = getTargetTop(currentSection);
+      const currentTop = getSectionTop(currentSection);
       const currentBottom = Math.max(
         currentTop,
         currentTop + currentSection.offsetHeight - window.innerHeight,
@@ -195,18 +204,20 @@ export function SectionScrollNavigator() {
       }
 
       keyboardUnlockTimerRef.current = window.setTimeout(() => {
-        keyboardLockRef.current = false;
-      }, 700);
+        releaseKeyboardLock();
+      }, 1400);
     };
 
     document.addEventListener("click", handleInternalAnchorClick);
     window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("scrollend", releaseKeyboardLock);
 
     return () => {
       document.removeEventListener("click", handleInternalAnchorClick);
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("scrollend", releaseKeyboardLock);
 
       if (keyboardUnlockTimerRef.current) {
         window.clearTimeout(keyboardUnlockTimerRef.current);
@@ -216,7 +227,7 @@ export function SectionScrollNavigator() {
         window.clearTimeout(wheelUnlockTimerRef.current);
       }
     };
-  }, [scrollToIndex]);
+  }, [releaseKeyboardLock, scrollToIndex]);
 
   return null;
 }

@@ -9,7 +9,6 @@ const presentations = [
     accent: "#4169e1",
     category: "ارتباط با مجموعه",
     label: "اطلاع‌رسانی و خدمات",
-    tags: ["اخبار مجموعه", "خدمات و اطلاع‌رسانی"],
     kind: "portal",
     previewImage: "/images/besat.PNG",
   },
@@ -17,7 +16,6 @@ const presentations = [
     accent: "#079669",
     category: "ابزارهای آموزشی",
     label: "ابزارهای شما، یک‌جا",
-    tags: ["ابزارهای درس‌افزار", "دسترسی یکپارچه"],
     kind: "tools",
     previewImage: "/images/darsafzar.PNG",
   },
@@ -25,7 +23,6 @@ const presentations = [
     accent: "#8b4cdb",
     category: "یادگیری و آموزش",
     label: "مسیر یادگیری شما",
-    tags: ["دوره‌های آموزشی", "منابع یادگیری"],
     kind: "courses",
     previewImage: "/images/lms.PNG",
   },
@@ -33,21 +30,18 @@ const presentations = [
     accent: "#d98216",
     category: "رسانه و محتوا",
     label: "دنیایی از محتوا",
-    tags: ["محتوای مجموعه", "دسترسی به منابع"],
     kind: "media",
   },
   {
     accent: "#db4967",
     category: "ارزیابی و عملکرد",
     label: "نگاهی به مسیر پیشرفت",
-    tags: ["کارنامه‌ها", "گزارش عملکرد"],
     kind: "report",
   },
   {
     accent: "#168a9b",
     category: "دیدگاه و مشارکت",
     label: "دیدگاه شما ارزشمند است",
-    tags: ["ثبت پیشنهادها", "ارزیابی و بازخورد"],
     kind: "feedback",
   },
 ] as const;
@@ -271,14 +265,6 @@ export function SystemIntroductionCard({
           <h3 id={`system-intro-title-${system.id}`}>{system.title}</h3>
           <p>{system.description}</p>
         </div>
-        <ul className="si-feature-list" aria-label={`امکانات ${system.title}`}>
-          {presentation.tags.map((tag) => (
-            <li key={tag}>
-              <span />
-              {tag}
-            </li>
-          ))}
-        </ul>
         <div className="si-card-footer">
           <a
             href={hasLink ? system.href : "#systems-introduction"}
