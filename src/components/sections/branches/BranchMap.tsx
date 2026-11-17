@@ -14,11 +14,9 @@ import type { Branch, Landmark } from "./types";
 
 import {
   BuildingIcon,
-  ChevronIcon,
   CompassIcon,
   HaramIcon,
   LocateIcon,
-  LocationIcon,
   LogoIcon,
   MinusIcon,
   MountainIcon,
@@ -34,8 +32,6 @@ export type BranchMapProps = {
 
   title?: string | null;
 
-  locationLabel?: string;
-
   onBranchClick?: (branch: Branch) => void | boolean;
 
   className?: string;
@@ -47,9 +43,24 @@ type View = { zoom: number; cx: number; cy: number };
 
 type Size = { w: number; h: number };
 
+type MapPoint = {
+  branch: Branch;
+  actualX: number;
+  actualY: number;
+};
+
+type BranchGroup = {
+  key: string;
+  points: MapPoint[];
+  centerX: number;
+  centerY: number;
+};
+
 const MAX_ZOOM = 40;
 
-const PIN_ZOOM_THRESHOLD = 25;
+const MAX_CLUSTER_RADIUS = 28;
+
+const MIN_CLUSTER_RADIUS = 8;
 
 const DRAG_THRESHOLD = 5;
 
@@ -92,14 +103,45 @@ function clampView(v: View, s: Size): View {
   };
 }
 
+function getResponsiveInitialView(size: Size, branches: Branch[]): View {
+  if (!size.w || !size.h || size.w > 768 || !branches.length) {
+    return clampView(INITIAL_VIEW, size);
+  }
+
+  const points = branches.map((branch) => project(branch.lat, branch.lng));
+  const minX = Math.min(...points.map((point) => point.x));
+  const maxX = Math.max(...points.map((point) => point.x));
+  const minY = Math.min(...points.map((point) => point.y));
+  const maxY = Math.max(...points.map((point) => point.y));
+  const spanX = Math.max(maxX - minX, 80);
+  const spanY = Math.max(maxY - minY, 80);
+  const paddingX = clamp(size.w * 0.12, 28, 64);
+  const paddingY = clamp(size.h * 0.12, 48, 86);
+  const fitZoom =
+    Math.min(
+      (size.w - paddingX * 2) / spanX,
+      (size.h - paddingY * 2) / spanY,
+    ) / baseScale(size);
+  // Keep every branch inside the mobile frame while using the available space
+  // more efficiently so nearby branches remain visually distinguishable.
+  const compactBoost = size.w <= 430 ? 1.12 : 1.06;
+
+  return clampView(
+    {
+      zoom: fitZoom * compactBoost,
+      cx: (minX + maxX) / 2,
+      cy: (minY + maxY) / 2,
+    },
+    size,
+  );
+}
+
 export default function BranchMap({
   branches = DEFAULT_BRANCHES,
 
   landmarks = DEFAULT_LANDMARKS,
 
-  title = "مجموعه بعثت",
-
-  locationLabel = "مشهد، استان خراسان رضوی",
+  title = "شعب مجموعه بعثت",
 
   onBranchClick,
 
@@ -119,7 +161,9 @@ export default function BranchMap({
 
   const [activeId, setActiveId] = useState<string | null>(null);
 
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedClusterKey, setExpandedClusterKey] = useState<string | null>(
+    null,
+  );
 
   const viewRef = useRef(view);
 
@@ -137,6 +181,10 @@ export default function BranchMap({
       return;
     }
 
+    if (v.zoom !== previous.zoom) {
+      setExpandedClusterKey(null);
+    }
+
     viewRef.current = v;
 
     setView(v);
@@ -151,7 +199,7 @@ export default function BranchMap({
   useEffect(() => () => stopAnimation(), [stopAnimation]);
 
   const animateTo = useCallback(
-    (target: View, duration = 650) => {
+    (target: View, duration = 820) => {
       stopAnimation();
 
       const from = viewRef.current;
@@ -163,7 +211,10 @@ export default function BranchMap({
       const step = (now: number) => {
         const t = Math.min(1, (now - start) / duration);
 
-        const e = 1 - Math.pow(1 - t, 3);
+        const e =
+          t < 0.5
+            ? 4 * t * t * t
+            : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
         commit({
           zoom: from.zoom + (to.zoom - from.zoom) * e,
@@ -228,17 +279,25 @@ export default function BranchMap({
         return;
       }
 
+      const wasUnmeasured = !sizeRef.current.w && !sizeRef.current.h;
+
       sizeRef.current = nextSize;
 
       setSize(nextSize);
 
-      commit(viewRef.current);
+      if (wasUnmeasured) {
+        const initialView = getResponsiveInitialView(nextSize, branches);
+        viewRef.current = initialView;
+        setView(initialView);
+      } else {
+        commit(viewRef.current);
+      }
     });
 
     ro.observe(el);
 
     return () => ro.disconnect();
-  }, [commit]);
+  }, [branches, commit]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -286,13 +345,39 @@ export default function BranchMap({
 
   useEffect(() => {
     let alive = true;
+    const viewport = viewportRef.current;
 
-    loadRoadLayers().then((result) => {
-      if (alive) setLayers(result);
-    });
+    if (!viewport) return;
+
+    const load = () => {
+      loadRoadLayers().then((result) => {
+        if (alive) setLayers(result);
+      });
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      load();
+
+      return () => {
+        alive = false;
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+
+        observer.disconnect();
+        load();
+      },
+      { rootMargin: "600px 0px" },
+    );
+
+    observer.observe(viewport);
 
     return () => {
       alive = false;
+      observer.disconnect();
     };
   }, []);
 
@@ -340,6 +425,8 @@ export default function BranchMap({
     if ((e.target as Element).closest("[data-map-ui], .bm-branchMarker")) {
       return;
     }
+
+    setExpandedClusterKey(null);
 
     stopAnimation();
 
@@ -465,20 +552,6 @@ export default function BranchMap({
     }
   };
 
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    const close = (e: PointerEvent) => {
-      if (!(e.target as Element).closest(".bm-locationWrap")) {
-        setMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", close);
-
-    return () => document.removeEventListener("pointerdown", close);
-  }, [menuOpen]);
-
   const k = baseScale(size) * view.zoom;
 
   const tx = size.w / 2 - view.cx * k;
@@ -492,38 +565,31 @@ export default function BranchMap({
   };
 
   const placed = useMemo(
-    () =>
-      branches.map((branch) => ({
-        b: branch,
-
-        ...project(branch.lat, branch.lng),
-      })),
+    () => branches.map((branch) => ({ branch, ...project(branch.lat, branch.lng) })),
 
     [branches],
   );
 
-  const markers = useMemo(() => {
-    const points = placed.map((point) => ({
-      branch: point.b,
+  const branchGroups = useMemo<BranchGroup[]>(() => {
+    const points: MapPoint[] = placed.map((point) => ({
+      branch: point.branch,
       actualX: point.x * k + tx,
       actualY: point.y * k + ty,
     }));
-    const visited = new Set<number>();
-    const result: Array<{
-      branch: Branch;
-      x: number;
-      y: number;
-      actualX: number;
-      actualY: number;
-    }> = [];
 
-    const separation = clamp(
-      (PIN_ZOOM_THRESHOLD - view.zoom) /
-        (PIN_ZOOM_THRESHOLD - INITIAL_VIEW.zoom),
-      0,
-      1,
+    const visited = new Set<number>();
+    const result: BranchGroup[] = [];
+    const proximity = clamp(
+      MAX_CLUSTER_RADIUS - (view.zoom - INITIAL_VIEW.zoom) * 0.9,
+      MIN_CLUSTER_RADIUS,
+      MAX_CLUSTER_RADIUS,
     );
-    const proximity = 12 * separation;
+    const responsiveProximity =
+      size.w <= 430
+        ? Math.min(proximity, 5)
+        : size.w <= 768
+          ? Math.min(proximity, 8)
+          : proximity;
 
     for (let i = 0; i < points.length; i++) {
       if (visited.has(i)) continue;
@@ -538,7 +604,7 @@ export default function BranchMap({
             Math.hypot(
               current.actualX - points[j].actualX,
               current.actualY - points[j].actualY,
-            ) <= proximity
+            ) <= responsiveProximity
           ) {
             visited.add(j);
             group.push(j);
@@ -552,35 +618,38 @@ export default function BranchMap({
       const centerY =
         group.reduce((sum, index) => sum + points[index].actualY, 0) / count;
 
-      group.forEach((index, position) => {
-        const point = points[index];
-        const radius =
-          count === 1 ? 0 : Math.min(15, count <= 4 ? 8 : 11) * separation;
-        const angle = -Math.PI / 2 + (2 * Math.PI * position) / count;
-        const targetX = centerX + Math.cos(angle) * radius;
-        const targetY = centerY + Math.sin(angle) * radius;
-        // Preserve each point's real geographic anchor and cap displacement.
-        const dx = targetX - point.actualX;
-        const dy = targetY - point.actualY;
-        const distance = Math.hypot(dx, dy);
-        const maxOffset = 15 * separation;
-        const factor = distance > 0 ? Math.min(1, maxOffset / distance) : 1;
-
-        result.push({
-          ...point,
-          x: point.actualX + dx * factor,
-          y: point.actualY + dy * factor,
-        });
+      result.push({
+        key: group.map((index) => points[index].branch.id).join("-"),
+        points: group.map((index) => points[index]),
+        centerX,
+        centerY,
       });
     }
 
     return result;
-  }, [placed, k, tx, ty, view.zoom]);
+  }, [placed, k, tx, ty, view.zoom, size.w]);
+
+  const spiderfyRadius = (count: number) => clamp(34 + count * 4, 34, 54);
+
+  const getSpiderfyPosition = (
+    group: BranchGroup,
+    position: number,
+  ) => {
+    const radius = spiderfyRadius(group.points.length);
+    const angle = -Math.PI / 2 + (2 * Math.PI * position) / group.points.length;
+    const centerX = clamp(group.centerX, 42, Math.max(42, size.w - 42));
+    const centerY = clamp(group.centerY, 42, Math.max(42, size.h - 42));
+
+    return {
+      x: clamp(centerX + Math.cos(angle) * radius, 28, Math.max(28, size.w - 28)),
+      y: clamp(centerY + Math.sin(angle) * radius, 28, Math.max(28, size.h - 28)),
+    };
+  };
+
+  const formatCount = (count: number) => count.toLocaleString("fa-IR");
 
   const selectBranch = (branch: Branch) => {
     setActiveId(branch.id);
-
-    setMenuOpen(false);
 
     onBranchClick?.(branch);
   };
@@ -591,7 +660,7 @@ export default function BranchMap({
     const p = project(branch.lat, branch.lng);
 
     animateTo({
-      zoom: Math.max(viewRef.current.zoom, 4),
+      zoom: Math.max(viewRef.current.zoom, 12),
 
       cx: p.x,
 
@@ -612,6 +681,25 @@ export default function BranchMap({
           <LogoIcon className="bm-logo" />
 
           <h2>{title}</h2>
+
+          <div className="bm-locationWrap" data-map-ui>
+            <select
+              className="bm-location"
+              value={activeId ?? ""}
+              aria-label="انتخاب شعبه روی نقشه"
+              onChange={(event) => {
+                const branch = branches.find((item) => item.id === event.target.value);
+                if (branch) flyToBranch(branch);
+              }}
+            >
+              <option value="">انتخاب شعبه</option>
+              {branches.map((branch) => (
+                <option key={branch.id} value={branch.id}>
+                  {branch.name}
+                </option>
+              ))}
+            </select>
+          </div>
         </header>
       )}
 
@@ -640,48 +728,114 @@ export default function BranchMap({
             );
           })}
 
-          <svg className="bm-markerConnector" aria-hidden="true">
-            {markers.map(({ branch, x, y, actualX, actualY }) =>
-              Math.hypot(x - actualX, y - actualY) > 5 ? (
-                <line key={branch.id} x1={actualX} y1={actualY} x2={x} y2={y} />
-              ) : null,
-            )}
+          <svg
+            className="bm-markerConnector"
+            viewBox={`0 0 ${Math.max(size.w, 1)} ${Math.max(size.h, 1)}`}
+            aria-hidden="true"
+          >
+            {branchGroups.map((group) => {
+              if (
+                group.points.length < 2 ||
+                expandedClusterKey !== group.key
+              ) {
+                return null;
+              }
+
+              return group.points.map((point, index) => {
+                const position = getSpiderfyPosition(group, index);
+
+                return (
+                  <line
+                    key={point.branch.id}
+                    x1={point.actualX}
+                    y1={point.actualY}
+                    x2={position.x}
+                    y2={position.y}
+                  />
+                );
+              });
+            })}
           </svg>
 
-          {markers.map(({ branch, x, y }) => {
-            const isPin = view.zoom >= PIN_ZOOM_THRESHOLD;
+          {branchGroups.map((group) => {
+            const isCluster = group.points.length > 1;
+            const isExpanded = expandedClusterKey === group.key;
 
-            const isActive = activeId === branch.id;
-
-            return (
-              <div key={branch.id}>
+            if (isCluster && !isExpanded) {
+              return (
                 <button
+                  key={group.key}
                   type="button"
                   data-map-ui
-                  className={`bm-branchMarker ${isPin ? "bm-branchMarker--pin" : "bm-branchMarker--neon"} ${isActive ? "bm-branchMarker--active" : ""}`}
-                  style={{ left: x, top: y }}
+                  className="bm-clusterMarker"
+                  style={{ left: group.centerX, top: group.centerY }}
                   onClick={(event) => {
                     event.stopPropagation();
 
                     if (suppressClickRef.current) return;
 
-                    selectBranch(branch);
+                    setExpandedClusterKey(group.key);
                   }}
-                  aria-label={`مشاهده اطلاعات ${branch.name}`}
-                  title={branch.name}
+                  aria-label={`نمایش ${formatCount(group.points.length)} شعبه نزدیک به هم`}
+                  title="نمایش شعبه‌های نزدیک به هم"
                 >
-                  {isPin ? (
-                    <PinIcon className="bm-branchMarkerIcon" />
-                  ) : (
-                    <>
-                      <span className="bm-neonHalo" />
-
-                      <span className="bm-neonCore" />
-                    </>
-                  )}
-
-                  <span className="bm-branchMarkerTooltip">{branch.name}</span>
+                  <span className="bm-clusterMarker-ring" aria-hidden="true" />
+                  <strong>{formatCount(group.points.length)}</strong>
+                  <small>شعبه</small>
                 </button>
+              );
+            }
+
+            return (
+              <div key={group.key}>
+                {isCluster && isExpanded && (
+                  <button
+                    type="button"
+                    data-map-ui
+                    className="bm-clusterMarker bm-clusterMarker--expanded"
+                    style={{ left: group.centerX, top: group.centerY }}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setExpandedClusterKey(null);
+                    }}
+                    aria-label="بستن نمایش شعبه‌های نزدیک"
+                    title="بستن نمایش گروه"
+                  >
+                    <strong>{formatCount(group.points.length)}</strong>
+                    <small>بستن</small>
+                  </button>
+                )}
+
+                {group.points.map((point, index) => {
+                  const position = isCluster
+                    ? getSpiderfyPosition(group, index)
+                    : { x: point.actualX, y: point.actualY };
+                  const isActive = activeId === point.branch.id;
+
+                  return (
+                    <button
+                      key={point.branch.id}
+                      type="button"
+                      data-map-ui
+                      className={`bm-branchMarker bm-branchMarker--pin ${isActive ? "bm-branchMarker--active" : ""} ${isCluster ? "bm-branchMarker--clusterMember" : ""}`}
+                      style={{ left: position.x, top: position.y }}
+                      onClick={(event) => {
+                        event.stopPropagation();
+
+                        if (suppressClickRef.current) return;
+
+                        flyToBranch(point.branch);
+                      }}
+                      aria-label={`مشاهده اطلاعات ${point.branch.name}`}
+                      title={point.branch.name}
+                    >
+                      <PinIcon className="bm-branchMarkerIcon" />
+                      <span className="bm-branchMarkerTooltip">
+                        {point.branch.name}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             );
           })}
@@ -717,8 +871,9 @@ export default function BranchMap({
             className="bm-locateBtn"
             onClick={() => {
               setActiveId(null);
+              setExpandedClusterKey(null);
 
-              animateTo(INITIAL_VIEW);
+              animateTo(getResponsiveInitialView(sizeRef.current, branches));
             }}
             aria-label="نمایش کل نقشه"
             title="نمایش کل نقشه"
@@ -746,42 +901,10 @@ export default function BranchMap({
 
           <span>
             <i className="bm-legendRing" />
-            نقاط نزدیک به هم
+            گروه شعب نزدیک
           </span>
         </div>
 
-        <div className="bm-locationWrap" data-map-ui>
-          {menuOpen && (
-            <ul className="bm-menu" role="listbox">
-              {branches.map((branch) => (
-                <li key={branch.id}>
-                  <button
-                    type="button"
-                    onClick={() => flyToBranch(branch)}
-                    className={activeId === branch.id ? "bm-menuActive" : ""}
-                  >
-                    <LocationIcon />
-
-                    {branch.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <button
-            type="button"
-            className="bm-location"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-          >
-            <LocationIcon />
-
-            <span>{locationLabel}</span>
-
-            <ChevronIcon className={menuOpen ? "bm-chevronOpen" : ""} />
-          </button>
-        </div>
       </div>
     </div>
   );

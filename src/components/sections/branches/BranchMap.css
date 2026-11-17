@@ -220,21 +220,21 @@
 
   font-weight: 600;
 
-  color: #eef7fa;
+  color: var(--foreground);
 
-  background: #050d14;
+  background: var(--background);
 
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px var(--shadow-color);
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border);
 
-  pointer-events: none;
+  pointer-events: auto;
 
 }
 
 .bm-logo {
 
-  color: #e8f4f8;
+  color: var(--brand);
 
 }
 
@@ -438,127 +438,61 @@
 
 .bm-locationWrap {
 
-  position: absolute;
+  position: static;
 
-  left: 26px;
+  flex: 0 0 auto;
 
-  bottom: 52px;
+  width: min(132px, 34vw);
 
 }
 
 .bm-location {
 
-  display: flex;
+  display: block;
 
-  align-items: center;
+  width: 100%;
 
-  gap: 10px;
+  appearance: auto;
 
-  padding: 9px 14px;
+  text-align: right;
 
-  border-radius: 10px;
+  min-height: 34px;
 
-  font-size: 12px;
+  padding: 6px 10px;
+
+  border-radius: 9px;
+
+  font-size: 11px;
 
   cursor: pointer;
 
-  background: var(--bm-panel);
+  color: var(--foreground);
 
-  border: 1px solid var(--bm-border);
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  background: var(--background);
+
+  border: 1px solid var(--border);
 
   backdrop-filter: blur(8px);
 
 }
 
+.bm-location option {
+
+  background: var(--surface);
+
+  color: var(--foreground);
+
+}
+
 .bm-location:hover {
 
-  border-color: rgba(46, 230, 197, 0.4);
-
-}
-
-.bm-location svg {
-
-  transition: transform 0.2s;
-
-}
-
-.bm-chevronOpen {
-
-  transform: rotate(180deg);
-
-}
-
-.bm-menu {
-
-  position: absolute;
-
-  bottom: calc(100% + 8px);
-
-  left: 0;
-
-  right: 0;
-
-  max-height: 260px;
-
-  overflow-y: auto;
-
-  margin: 0;
-
-  padding: 6px;
-
-  list-style: none;
-
-  border-radius: 12px;
-
-  background: rgba(8, 22, 32, 0.95);
-
-  border: 1px solid var(--bm-border);
-
-  backdrop-filter: blur(10px);
-
-  scrollbar-width: thin;
-
-  scrollbar-color: rgba(120, 200, 230, 0.25) transparent;
-
-}
-
-.bm-menu button {
-
-  width: 100%;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 8px;
-
-  padding: 7px 10px;
-
-  border: 0;
-
-  border-radius: 8px;
-
-  background: none;
-
-  font-size: 12px;
-
-  cursor: pointer;
-
-  text-align: right;
-
-}
-
-.bm-menu button svg {
-
-  color: var(--bm-accent);
-
-}
-
-.bm-menu button:hover,
-
-.bm-menuActive {
-
-  background: rgba(46, 230, 197, 0.1) !important;
+  border-color: var(--brand);
 
 }
 
@@ -600,6 +534,8 @@
 
     font-size: 16px;
 
+    gap: 7px;
+
   }
 
   .bm-compass,
@@ -634,24 +570,6 @@
 
   }
 
-  .bm-locationWrap {
-
-    left: 16px;
-
-    bottom: auto;
-
-    top: 16px;
-
-  }
-
-  .bm-menu {
-
-    bottom: auto;
-
-    top: calc(100% + 8px);
-
-  }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -666,362 +584,214 @@
 
 }
 
-/* Branch markers — neon / location pin */
+/* Professional branch markers and controlled cluster spiderfy. */
+
+.bm-overlay {
+  pointer-events: none;
+}
+
+.bm-branchMarker,
+.bm-clusterMarker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  pointer-events: auto;
+}
 
 .bm-branchMarker {
-
-  position: absolute;
-
   z-index: 5;
-
   display: grid;
-
+  width: 38px;
+  height: 44px;
   place-items: center;
-
-  width: 34px;
-
-  height: 34px;
-
   padding: 0;
-
   border: 0;
-
-  border-radius: 50%;
-
   background: transparent;
+  transition: filter 180ms ease, transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
+}
 
-  transform: translate(-50%, -50%);
-
-  cursor: pointer;
-
-  -webkit-tap-highlight-color: transparent;
-
-  transition: filter 180ms ease;
-
+.bm-branchMarker--clusterMember {
+  z-index: 7;
 }
 
 .bm-branchMarker--active {
-
   z-index: 10;
-
 }
 
-.bm-branchMarker:focus-visible {
-
+.bm-branchMarker:focus-visible,
+.bm-clusterMarker:focus-visible {
   outline: 2px solid #eafffb;
-
-  outline-offset: 3px;
-
+  outline-offset: 4px;
 }
-
-/* Neon dot */
-
-.bm-neonHalo {
-
-  position: absolute;
-
-  width: 28px;
-
-  height: 28px;
-
-  border-radius: 50%;
-
-  background: radial-gradient(
-
-    circle,
-
-    rgba(46, 230, 197, 0.32) 0%,
-
-    rgba(46, 230, 197, 0.12) 40%,
-
-    transparent 75%
-
-  );
-
-  box-shadow:
-
-    0 0 15px rgba(46, 230, 197, 0.55),
-
-    0 0 30px rgba(46, 230, 197, 0.2);
-
-  animation: bm-neonBreath 2.5s ease-in-out infinite;
-
-  pointer-events: none;
-
-}
-
-.bm-neonCore {
-
-  position: relative;
-
-  width: 9px;
-
-  height: 9px;
-
-  border-radius: 50%;
-
-  background: #baffef;
-
-  border: 1px solid #ffffff;
-
-  box-shadow:
-
-    0 0 5px #ffffff,
-
-    0 0 10px #2ee6c5,
-
-    0 0 20px rgba(46, 230, 197, 0.95),
-
-    0 0 35px rgba(46, 230, 197, 0.5);
-
-  pointer-events: none;
-
-}
-
-.bm-branchMarker:hover .bm-neonCore,
-
-.bm-branchMarker--active .bm-neonCore {
-
-  transform: scale(1.4);
-
-  background: #ffffff;
-
-}
-
-.bm-branchMarker--active .bm-neonHalo {
-
-  background: radial-gradient(
-
-    circle,
-
-    rgba(255, 255, 255, 0.55),
-
-    rgba(46, 230, 197, 0.2) 45%,
-
-    transparent 75%
-
-  );
-
-  box-shadow:
-
-    0 0 18px rgba(46, 230, 197, 0.9),
-
-    0 0 40px rgba(46, 230, 197, 0.45);
-
-}
-
-/* Location pin at high zoom */
 
 .bm-branchMarkerIcon {
-
-  width: 30px;
-
-  height: 38px;
-
+  display: block;
+  width: clamp(24px, 2.4vw, 31px);
+  height: clamp(31px, 3.2vw, 38px);
   color: #2ee6c5;
-
-  filter: drop-shadow(0 0 6px rgba(46, 230, 197, 0.7))
-
-    drop-shadow(0 0 12px rgba(46, 230, 197, 0.3));
-
-  transition:
-
-    transform 180ms ease,
-
-    filter 180ms ease;
-
+  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.38));
+  transition: transform 180ms ease, filter 180ms ease;
 }
 
-.bm-branchMarker--pin:hover .bm-branchMarkerIcon,
+.bm-branchMarker:hover .bm-branchMarkerIcon,
+.bm-branchMarker:focus-visible .bm-branchMarkerIcon {
+
+  transform: translateY(-2px) scale(1.12);
+
+  filter: drop-shadow(0 7px 10px rgba(0, 0, 0, 0.42));
+
+}
 
 .bm-branchMarker--active .bm-branchMarkerIcon {
 
-  transform: scale(1.15) translateY(-2px);
+  color: #ffd166;
 
-  filter: drop-shadow(0 0 14px rgba(46, 230, 197, 1));
+  transform: translateY(-2px) scale(1.12);
+
+  filter: brightness(1.14) drop-shadow(0 7px 10px rgba(0, 0, 0, 0.42));
 
 }
 
-/* Tooltip */
+.bm-clusterMarker {
+  z-index: 6;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  align-content: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid rgba(143, 235, 221, 0.62);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.18), transparent 36%),
+    linear-gradient(145deg, rgba(17, 111, 110, 0.96), rgba(5, 48, 57, 0.98));
+  color: #f0fffc;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.32),
+    0 0 0 5px rgba(46, 230, 197, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1), box-shadow 180ms ease;
+}
+
+.bm-clusterMarker:hover,
+.bm-clusterMarker:focus-visible {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.38),
+    0 0 0 7px rgba(46, 230, 197, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.bm-clusterMarker-ring {
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(180, 255, 243, 0.54);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.bm-clusterMarker strong {
+  position: relative;
+  z-index: 1;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.bm-clusterMarker small {
+  position: relative;
+  z-index: 1;
+  margin-top: 2px;
+  color: rgba(226, 255, 250, 0.78);
+  font-size: 8px;
+  line-height: 1.2;
+}
+
+.bm-clusterMarker--expanded {
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  border-color: rgba(143, 235, 221, 0.35);
+  background: rgba(7, 34, 42, 0.82);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.bm-clusterMarker--expanded strong {
+  font-size: 12px;
+}
+
+.bm-clusterMarker--expanded small {
+  font-size: 7px;
+}
 
 .bm-branchMarkerTooltip {
-
   position: absolute;
-
   bottom: calc(100% + 7px);
-
   left: 50%;
-
   width: max-content;
-
   max-width: 200px;
-
   padding: 6px 10px;
-
   border: 1px solid rgba(46, 230, 197, 0.3);
-
   border-radius: 9px;
-
   background: rgba(5, 18, 25, 0.94);
-
   color: #eafffb;
-
   font-size: 11px;
-
   line-height: 1.7;
-
   text-align: center;
-
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-
   opacity: 0;
-
   visibility: hidden;
-
   transform: translate(-50%, 5px);
-
-  transition:
-
-    opacity 160ms ease,
-
-    transform 160ms ease,
-
-    visibility 160ms ease;
-
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
   pointer-events: none;
-
 }
 
 .bm-branchMarker:hover .bm-branchMarkerTooltip,
-
 .bm-branchMarker:focus-visible .bm-branchMarkerTooltip,
-
 .bm-branchMarker--active .bm-branchMarkerTooltip {
-
   opacity: 1;
-
   visibility: visible;
-
   transform: translate(-50%, 0);
-
 }
 
-@keyframes bm-neonBreath {
+.bm-markerConnector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
 
-  0%,
+.bm-markerConnector line {
+  stroke: rgba(120, 232, 216, 0.42);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
 
-  100% {
-
-    opacity: 0.65;
-
-    transform: scale(0.85);
-
+@media (max-width: 640px) {
+  .bm-clusterMarker {
+    width: 48px;
+    height: 48px;
   }
 
-  50% {
-
-    opacity: 1;
-
-    transform: scale(1.2);
-
+  .bm-clusterMarker strong {
+    font-size: 15px;
   }
 
+  .bm-branchMarkerTooltip {
+    max-width: 150px;
+    font-size: 10px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-  .bm-neonHalo {
-
-    animation: none;
-
-  }
-
   .bm-branchMarker,
-
   .bm-branchMarkerIcon,
-
+  .bm-clusterMarker,
   .bm-branchMarkerTooltip {
-
     transition: none;
-
   }
-
-}
-
-.bm-overlay {
-
-  pointer-events: none;
-
-}
-
-.bm-branchMarker {
-
-  pointer-events: auto;
-
-}
-
-/* Connect displaced visual markers to their real geographic position. */
-
-.bm-markerConnector {
-
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-
-  height: 100%;
-
-  overflow: visible;
-
-  pointer-events: none;
-
-}
-
-.bm-markerConnector line {
-
-  stroke: rgba(46, 230, 197, 0.38);
-
-  stroke-width: 1;
-
-  stroke-dasharray: 3 4;
-
-}
-
-.bm-branchMarker--pin .bm-branchMarkerIcon {
-
-  display: block;
-
-}
-
-.bm-branchMarker--neon .bm-neonCore {
-
-  transition: transform 180ms ease;
-
-}
-
-/* Compact neon dots; a larger invisible hit area remains accessible. */
-.bm-branchMarker--neon {
-  width: 24px;
-  height: 24px;
-}
-.bm-branchMarker--neon .bm-neonHalo {
-  width: 15px;
-  height: 15px;
-  box-shadow: 0 0 7px rgba(46,230,197,.45), 0 0 14px rgba(46,230,197,.16);
-}
-.bm-branchMarker--neon .bm-neonCore {
-  width: 5px;
-  height: 5px;
-  border: 0;
-  box-shadow: 0 0 3px #fff, 0 0 7px #2ee6c5, 0 0 12px rgba(46,230,197,.7);
-}
-.bm-branchMarker--neon:hover .bm-neonCore,
-.bm-branchMarker--neon.bm-branchMarker--active .bm-neonCore {
-  transform: scale(1.35);
-}
-.bm-markerConnector line {
-  stroke: rgba(46,230,197,.2);
-  stroke-width: .7;
-  stroke-dasharray: 2 3;
 }
