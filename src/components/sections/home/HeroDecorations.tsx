@@ -13,6 +13,7 @@ export function HeroDecorations() {
   const diamondRef = useRef<HTMLSpanElement>(null);
   const medallionRef = useRef<HTMLSpanElement>(null);
   const frameRef = useRef<number | null>(null);
+  const animateRef = useRef<() => void>(() => {});
   const targetRef = useRef<PointerPosition>({ x: 0, y: 0 });
   const currentRef = useRef<PointerPosition>({ x: 0, y: 0 });
 
@@ -46,7 +47,9 @@ export function HeroDecorations() {
       Math.abs(target.x - current.x) > 0.01 ||
       Math.abs(target.y - current.y) > 0.01
     ) {
-      frameRef.current = window.requestAnimationFrame(animate);
+      frameRef.current = window.requestAnimationFrame(() => {
+        animateRef.current();
+      });
     }
   }, []);
 
@@ -76,12 +79,16 @@ export function HeroDecorations() {
   }, [scheduleAnimation]);
 
   useEffect(() => {
+    animateRef.current = animate;
+
     return () => {
+      animateRef.current = () => {};
+
       if (frameRef.current !== null) {
         window.cancelAnimationFrame(frameRef.current);
       }
     };
-  }, []);
+  }, [animate]);
 
   return (
     <>
@@ -99,7 +106,8 @@ export function HeroDecorations() {
               darkSrc="/hero/element-diamond-dark.webp"
               alt=""
               fill
-              priority
+              loading="eager"
+              fetchPriority="low"
               sizes="(max-width: 767px) 24vw, 12vw"
               className="pointer-events-none object-contain"
             />
@@ -116,7 +124,8 @@ export function HeroDecorations() {
               darkSrc="/hero/element-medallion-dark.webp"
               alt=""
               fill
-              priority
+              loading="eager"
+              fetchPriority="low"
               sizes="(max-width: 767px) 22vw, 11vw"
               className="pointer-events-none object-contain"
             />

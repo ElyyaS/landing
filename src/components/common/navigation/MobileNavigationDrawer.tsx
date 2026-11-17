@@ -32,20 +32,28 @@ export function MobileNavigationDrawer({
 
   useEffect(() => {
     if (open) {
-      setIsRendered(true);
-      setIsClosing(false);
-      return;
+      const openTimer = window.setTimeout(() => {
+        setIsRendered(true);
+        setIsClosing(false);
+      }, 0);
+
+      return () => window.clearTimeout(openTimer);
     }
 
     if (!isRendered) return;
 
-    setIsClosing(true);
+    const closeFrame = window.requestAnimationFrame(() => {
+      setIsClosing(true);
+    });
     const closeTimer = window.setTimeout(() => {
       setIsRendered(false);
       setIsClosing(false);
     }, 320);
 
-    return () => window.clearTimeout(closeTimer);
+    return () => {
+      window.cancelAnimationFrame(closeFrame);
+      window.clearTimeout(closeTimer);
+    };
   }, [isRendered, open]);
 
   useEffect(() => {

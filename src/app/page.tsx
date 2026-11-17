@@ -1,10 +1,12 @@
 import { SectionScrollNavigator } from "@/components/common/navigation";
+import { Footer } from "@/components/common/footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BranchesSection } from "@/components/sections/branches";
 import {
+  CollaborationSection,
+  ContactSection,
   HomeHeader,
   HomeHero,
-  HomeInfoSection,
   HomeSystemsSection,
 } from "@/components/sections/home";
 import { SystemsIntroductions } from "@/components/sections/systems";
@@ -49,24 +51,14 @@ export default function Home() {
 
         <BranchesSection />
 
-        <HomeInfoSection
-          id="contact-us"
-          eyebrow="ارتباط با مجموعه"
-          title="تماس با ما"
-          description="برای ارتباط با مجموعه بعثت، اطلاعات و مسیرهای ارتباطی این بخش در همین صفحه تکمیل خواهد شد."
-          status="اطلاعات تماس در حال آماده‌سازی"
-        />
+        <ContactSection />
 
-        <HomeInfoSection
-          id="cooperation"
-          eyebrow="همراهی و توسعه"
-          title="همکاری با ما"
-          description="اگر ایده یا پیشنهادی برای توسعه خدمات آموزشی و سامانه‌های مجموعه دارید، جزئیات همکاری به‌زودی در همین بخش ارائه می‌شود."
-          status="مسیر همکاری به‌زودی فعال می‌شود"
-        />
+        <CollaborationSection />
 
         <SectionScrollNavigator />
       </main>
+
+      <Footer />
     </>
   );
 }

@@ -62,7 +62,6 @@ export function DesktopSystemsDropdown({
     >
       <div className="theme-desktop-systems-dropdown-heading">
         <strong>منوی اصلی سایت</strong>
-        <span className="theme-desktop-systems-dropdown-count">۵ بخش</span>
       </div>
 
       <div className="theme-desktop-systems-dropdown-list">

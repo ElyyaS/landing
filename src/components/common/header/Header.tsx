@@ -57,6 +57,8 @@ export function Header({ className = "", compact = false }: HeaderProps) {
   const closeDesktopMenu = useCallback(() => setDesktopOpen(false), []);
 
   useEffect(() => {
+    if (!compact) return;
+
     const mediaQuery = window.matchMedia("(min-width: 1280px)");
     const handleMediaChange = () => {
       setIsDesktop(mediaQuery.matches);
@@ -67,7 +69,7 @@ export function Header({ className = "", compact = false }: HeaderProps) {
     mediaQuery.addEventListener("change", handleMediaChange);
 
     return () => mediaQuery.removeEventListener("change", handleMediaChange);
-  }, []);
+  }, [compact]);
 
   const desktopSystemsOpen = compact && isDesktop && desktopOpen;
   const mobileNavigationOpen = open && !desktopSystemsOpen;

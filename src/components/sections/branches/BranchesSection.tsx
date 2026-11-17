@@ -14,20 +14,27 @@ export function BranchesSection() {
       id="about-us"
       data-scroll-section
       aria-labelledby="branches-heading"
-      className={[styles.section, selectedBranch ? styles.withDetails : ""]
-        .filter(Boolean)
-        .join(" ")}
+      className={[
+        "grid w-full min-w-0 grid-cols-1 gap-4 px-3 pt-5 pb-7 transition-[grid-template-columns] duration-500 ease-in-out min-[641px]:gap-6 min-[641px]:px-6 min-[641px]:pt-6 min-[641px]:pb-8 min-[1024px]:h-svh min-[1024px]:min-h-[500px] min-[1024px]:gap-0 min-[1024px]:px-0 min-[1024px]:pt-[var(--site-header-offset)] min-[1024px]:pb-0",
+        selectedBranch
+          ? "min-[1024px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+          : "min-[1024px]:grid-cols-[minmax(0,1fr)]",
+      ].join(" ")}
     >
       <h2 id="branches-heading" className="sr-only">
         شعب مجموعه بعثت در مشهد
       </h2>
 
-      <div className={styles.mapShell}>
+      <div
+        className={`${styles.mapShell} w-full min-w-0 min-h-[400px] h-[clamp(400px,58svh,540px)] overflow-hidden rounded-[20px] border border-border bg-[#040b11] shadow-[0_16px_42px_var(--shadow-color)] min-[641px]:h-[clamp(480px,64svh,620px)] min-[641px]:min-h-[480px] min-[641px]:rounded-3xl min-[1024px]:h-full min-[1024px]:min-h-0 min-[1024px]:rounded-none min-[1024px]:border-0 min-[1024px]:shadow-none`}
+      >
         <BranchMap onBranchClick={setSelectedBranch} />
       </div>
 
       {selectedBranch && (
-        <div className={styles.detailsShell}>
+        <div
+          className={`${styles.detailsShell} flex min-w-0 overflow-hidden rounded-[20px] border border-border bg-surface min-[641px]:rounded-3xl min-[1024px]:rounded-none min-[1024px]:border-0`}
+        >
           <BranchDetails
             key={selectedBranch.id}
             branch={selectedBranch}

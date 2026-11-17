@@ -61,7 +61,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const initialTheme = getInitialTheme();
-    applyTheme(initialTheme);
+    if (getThemeSnapshot() !== initialTheme) {
+      applyTheme(initialTheme);
+    }
   }, []);
 
   const toggleTheme = () => {
