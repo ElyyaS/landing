@@ -751,6 +751,20 @@
 }
 
 @media (min-width: 1024px) {
+  .home-systems-content {
+    overflow: visible;
+  }
+
+  .home-systems-header-slot {
+    position: relative;
+    z-index: 20;
+  }
+
+  .home-systems-header {
+    position: relative;
+    z-index: 21;
+  }
+
   .home-systems-layout {
     position: relative;
     width: 100vw;
