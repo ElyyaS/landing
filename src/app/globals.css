@@ -663,6 +663,12 @@ body {
   }
 }
 
+@media (max-width: 640px) {
+  .header-mobile-actions {
+    flex-direction: column;
+  }
+}
+
 @media (min-width: 761px) {
   .theme-links-grid {
     height: auto;

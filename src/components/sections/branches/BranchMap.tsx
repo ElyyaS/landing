@@ -58,6 +58,10 @@ type BranchGroup = {
 
 const MAX_ZOOM = 40;
 
+const BRANCH_FOCUS_ZOOM = 16;
+
+const MOBILE_BRANCH_FOCUS_ZOOM = 24;
+
 const MAX_CLUSTER_RADIUS = 28;
 
 const MIN_CLUSTER_RADIUS = 8;
@@ -659,8 +663,13 @@ export default function BranchMap({
 
     const p = project(branch.lat, branch.lng);
 
+    const focusZoom =
+      sizeRef.current.w <= 640
+        ? MOBILE_BRANCH_FOCUS_ZOOM
+        : BRANCH_FOCUS_ZOOM;
+
     animateTo({
-      zoom: Math.max(viewRef.current.zoom, 12),
+      zoom: Math.max(viewRef.current.zoom, focusZoom),
 
       cx: p.x,
 

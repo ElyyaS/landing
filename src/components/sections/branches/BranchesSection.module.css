@@ -1,10 +1,27 @@
 @media (max-width: 640px) {
+  .mobileSelected {
+    height: 100svh;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .mobileSelected .mapShell,
+  .mobileSelected .detailsShell,
+  .mobileSelected .detailsShell > * {
+    height: 100%;
+    min-height: 0;
+  }
+
   .mapShell :global(.bm-root) {
     min-height: 0;
   }
 
   .mapShell :global(.bm-header) {
     height: 56px;
+    background: var(--background);
+    border-bottom: 0;
+    box-shadow: none;
   }
 
   .mapShell :global(.bm-compass) {
@@ -22,10 +39,37 @@
   }
 
   .mapShell :global(.bm-location) {
-    max-width: calc(100% - 84px);
-    min-height: 32px;
-    padding: 5px 8px;
-    font-size: 10px;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    overflow: visible;
+    text-overflow: clip;
+    min-height: 36px;
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .mapShell :global(.bm-location:hover) {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .mapShell :global(.bm-location:focus-visible) {
+    border-color: transparent;
+    background: transparent;
+    outline: 2px solid color-mix(in srgb, var(--focus) 55%, transparent);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+
+  .mapShell :global(.bm-location option) {
+    background: var(--background);
+    color: var(--foreground);
   }
 
   .mapShell :global(.bm-legend) {

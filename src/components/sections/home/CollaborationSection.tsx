@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, ArrowUpLeft, Handshake, Send } from "lucide-react";
+import { AlertCircle, ArrowUpLeft, Handshake } from "lucide-react";
 import { FormEvent, useState } from "react";
 
 type FormValues = {
@@ -81,46 +81,46 @@ export function CollaborationSection() {
       data-scroll-section
       dir="rtl"
       aria-labelledby="cooperation-heading"
-      className="box-border grid min-h-svh w-full place-items-center border-t border-border/70 bg-background px-4 py-16 scroll-mt-0 sm:px-6 sm:py-20 lg:px-10 lg:py-24"
+      className="box-border grid min-h-svh w-full content-center place-items-center border-t border-border/70 bg-background px-4 pt-16 pb-16 scroll-mt-0 max-[640px]:px-3 max-[640px]:pt-5 max-[640px]:pb-5 sm:px-6 sm:pt-20 sm:pb-20 lg:px-10 lg:pt-24 lg:pb-24"
     >
-      <div className="mx-auto grid w-full max-w-[1180px] gap-10 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start lg:gap-16">
-        <div className="max-w-[430px]">
-          <div className="inline-flex text-brand" aria-hidden="true">
-            <Handshake className="size-16" strokeWidth={1.5} />
+      <div className="mx-auto grid w-full max-w-none gap-10 max-[640px]:gap-5 lg:grid-cols-[minmax(0,1.28fr)_minmax(0,0.72fr)] lg:items-start lg:gap-16">
+        <div className="max-w-[430px] max-[640px]:max-w-none lg:order-2">
+          <div className="inline-flex text-brand max-[640px]:size-12" aria-hidden="true">
+            <Handshake className="size-16 max-[640px]:size-12" strokeWidth={1.5} />
           </div>
 
           <h2
             id="cooperation-heading"
-            className="mt-4 max-w-[390px] text-[clamp(28px,4vw,48px)] font-extrabold leading-[1.45] tracking-[-1.4px] text-foreground"
+            className="mt-4 max-w-[390px] text-[clamp(28px,4vw,48px)] font-extrabold leading-[1.45] tracking-[-1.4px] text-foreground max-[640px]:mt-2 max-[640px]:text-[clamp(26px,8vw,36px)]"
           >
             همکاری با ما
           </h2>
 
-          <p className="mt-5 max-w-[390px] text-l leading-[2.15] text-muted">
+          <p className="mt-5 max-w-[390px] text-base leading-[2.15] text-muted max-[640px]:mt-3 max-[640px]:text-[13px] max-[640px]:leading-[1.9]">
             اگر زمینه‌ای برای همکاری مشترک می‌بینید، خوشحال می‌شویم پیشنهادتان
             را با ما در میان بگذارید.
           </p>
         </div>
 
         <form
-          className="rounded-[26px] border border-border bg-surface p-5 sm:p-7 lg:p-8"
+          className="relative w-full overflow-hidden rounded-[30px] border border-border/80 bg-surface/90 p-4 shadow-[0_24px_70px_var(--shadow-color)] backdrop-blur-xl max-[640px]:rounded-[24px] max-[640px]:p-3 sm:p-5 lg:order-1 lg:p-6"
           onSubmit={handleSubmit}
           noValidate
         >
-          <div className="mb-7 flex items-center justify-between gap-4 border-b border-border pb-5">
-            <div>
-              <h3 className="text-base font-bold text-foreground text-l">
+          <div className="relative mb-5 flex items-end justify-between gap-4 border-b border-border/70 pb-5 max-[640px]:mb-4 max-[640px]:pb-4">
+            <div className="min-w-0">
+              <h3 className="text-xl font-extrabold text-foreground sm:text-2xl">
                 درخواست همکاری
               </h3>
             </div>
-            <Send
-              className="shrink-0 text-brand"
-              size={21}
+            <Handshake
+              className="size-7 shrink-0 text-brand sm:size-9"
+              strokeWidth={1.5}
               aria-hidden="true"
             />
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2 max-[640px]:gap-4">
             <Field
               id="collaboration-name"
               label="نام و نام خانوادگی"

@@ -6,13 +6,7 @@ const line = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLin
 
 export const PinIcon = (p: P) => (
   <svg viewBox="0 0 28 36" width="28" height="36" {...p}>
-    <defs>
-      <linearGradient id="bm-pin" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#4ff5d6" />
-        <stop offset="1" stopColor="#12b394" />
-      </linearGradient>
-    </defs>
-    <path d="M14 1C7 1 1.5 6.4 1.5 13.3c0 9 10.6 19.6 11.6 20.6a1.3 1.3 0 0 0 1.8 0c1-1 11.6-11.6 11.6-20.6C26.5 6.4 21 1 14 1Z" fill="url(#bm-pin)" />
+    <path d="M14 1C7 1 1.5 6.4 1.5 13.3c0 9 10.6 19.6 11.6 20.6a1.3 1.3 0 0 0 1.8 0c1-1 11.6-11.6 11.6-20.6C26.5 6.4 21 1 14 1Z" fill="currentColor" />
     <circle cx="14" cy="13.2" r="5.6" fill="#063a33" />
     <circle cx="14" cy="13.2" r="2.4" fill="#d9fff7" />
   </svg>
