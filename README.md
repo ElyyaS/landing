@@ -39,14 +39,14 @@ interaction or screenshot comparisons.
 src/
 ├─ app/                         # Next.js routes and global metadata
 ├─ components/
-│  ├─ common/                   # reusable header, navigation, links, theme, media
+│  ├─ common/                   # reusable header, navigation, links, media
 │  ├─ sections/
 │  │  ├─ home/                 # hero, systems, info sections, home navigation
 │  │  ├─ systems/              # system introduction cards and previews
 │  │  └─ branches/             # map, branch details, data and map assets
 │  └─ seo/                     # structured-data helpers
 ├─ data/                        # shared application data
-├─ lib/                         # site and theme utilities
+├─ lib/                         # site utilities
 └─ types/                       # shared TypeScript contracts
 ```
 

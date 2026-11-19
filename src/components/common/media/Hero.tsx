@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ThemeImage } from "@/components/common/theme/ThemeImage";
+import Image from "next/image";
 
 export type HeroProps = {
   className?: string;
@@ -19,9 +19,8 @@ export default function Hero({
       className={`absolute inset-0 h-full w-full min-h-0 min-w-0 overflow-hidden ${className}`}
       style={style}
     >
-      <ThemeImage
-        lightSrc="/hero/besat-hero-light.webp"
-        darkSrc="/hero/besat-hero-dark.webp"
+      <Image
+        src="/hero/besat-hero-light.webp"
         alt=""
         fill
         priority={priority}

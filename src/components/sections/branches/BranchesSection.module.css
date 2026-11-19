@@ -15,6 +15,7 @@
 
   .mapShell :global(.bm-root) {
     min-height: 0;
+    border-radius: inherit;
   }
 
   .mapShell :global(.bm-header) {
@@ -41,11 +42,14 @@
   .mapShell :global(.bm-location) {
     width: 100%;
     max-width: 100%;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    backdrop-filter: none;
+    border: 1px solid color-mix(in srgb, var(--brand) 72%, #5feee1 28%);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--surface) 78%, var(--brand-soft) 22%);
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--brand) 12%, transparent),
+      0 0 18px color-mix(in srgb, var(--brand) 28%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(8px);
     overflow: visible;
     text-overflow: clip;
     min-height: 36px;
@@ -54,17 +58,23 @@
   }
 
   .mapShell :global(.bm-location:hover) {
-    border-color: transparent;
-    background: transparent;
-    box-shadow: none;
+    border-color: var(--brand-hover);
+    background: color-mix(in srgb, var(--surface) 68%, var(--brand-soft) 32%);
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent),
+      0 0 22px color-mix(in srgb, var(--brand) 38%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.72);
   }
 
   .mapShell :global(.bm-location:focus-visible) {
-    border-color: transparent;
-    background: transparent;
+    border-color: var(--brand-hover);
+    background: color-mix(in srgb, var(--surface) 68%, var(--brand-soft) 32%);
     outline: 2px solid color-mix(in srgb, var(--focus) 55%, transparent);
-    outline-offset: -2px;
-    box-shadow: none;
+    outline-offset: 2px;
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--brand) 16%, transparent),
+      0 0 24px color-mix(in srgb, var(--brand) 42%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.72);
   }
 
   .mapShell :global(.bm-location option) {

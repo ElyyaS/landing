@@ -58,8 +58,8 @@ try {
         /<h1[^>]*id="home-hero-heading"[^>]*>سامانه‌های مجموعه بعثت<\/h1>/,
       );
       assert.doesNotMatch(html, /home-hero-content/);
-      assert.match(html, /id="theme-initializer"/);
-      assert.match(html, /theme-toggle/);
+      assert.doesNotMatch(html, /theme-initializer/);
+      assert.doesNotMatch(html, /theme-toggle/);
     }
     const assets = [...html.matchAll(/(?:src|href)="([^"\s]+)"/g)]
       .map((match) => match[1].replaceAll("&amp;", "&"))
@@ -70,12 +70,9 @@ try {
   for (const asset of [
     "/logo/LOGO-BESAT.svg",
     "/hero/besat-hero-light.webp",
-    "/hero/besat-hero-dark.webp",
     "/hero/besat-premium-light.webp",
-    "/hero/besat-premium-dark.webp",
     "/images/besat.PNG",
     "/_next/image?url=%2Fhero%2Fbesat-premium-light.webp&w=1080&q=75",
-    "/_next/image?url=%2Fhero%2Fbesat-premium-dark.webp&w=1080&q=75",
     "/_next/image?url=%2Fimages%2Fbesat.PNG&w=640&q=75",
   ]) {
     await get(asset);

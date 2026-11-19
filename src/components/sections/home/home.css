@@ -1214,7 +1214,7 @@
 }
 
 @media (max-width: 767px) {
-  html:not([data-theme="dark"]) .home-systems-visual-shade {
+  .home-systems-visual-shade {
     display: block;
     background:
       linear-gradient(

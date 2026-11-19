@@ -174,19 +174,40 @@ function PreviewContent({ kind }: { kind: Presentation["kind"] }) {
   }
 }
 
+function ComingSoonArtwork() {
+  return (
+    <div className="si-coming-soon-art">
+      <div className="si-coming-soon-minimal" aria-hidden="true">
+        <span className="si-coming-soon-minimal-ring si-coming-soon-minimal-ring-one" />
+        <span className="si-coming-soon-minimal-ring si-coming-soon-minimal-ring-two" />
+        <span className="si-coming-soon-minimal-orb" />
+        <div className="si-coming-soon-minimal-word">به‌زودی</div>
+        <span className="si-coming-soon-minimal-spark si-coming-soon-minimal-spark-one" />
+        <span className="si-coming-soon-minimal-spark si-coming-soon-minimal-spark-two" />
+      </div>
+    </div>
+  );
+}
+
 function SystemArtwork({
   system,
   presentation,
+  isComingSoon,
 }: {
   system: PortalSystem;
   presentation: Presentation;
+  isComingSoon: boolean;
 }) {
   const Icon = system.icon;
   const previewImage =
     "previewImage" in presentation ? presentation.previewImage : undefined;
 
   return (
-    <div className="si-artwork" aria-hidden={previewImage ? undefined : true}>
+    <div className="si-artwork" aria-hidden={isComingSoon || !previewImage ? true : undefined}>
+      {isComingSoon ? (
+        <ComingSoonArtwork />
+      ) : (
+        <>
       <div className="si-art-grid" />
       <span className="si-art-orbit si-art-orbit-outer" />
       <span className="si-art-orbit si-art-orbit-inner" />
@@ -235,6 +256,8 @@ function SystemArtwork({
           <Sparkles size={12} />
         </span>
       </div>
+        </>
+      )}
     </div>
   );
 }
@@ -244,14 +267,15 @@ export function SystemIntroductionCard({
   index,
 }: SystemIntroductionCardProps) {
   const presentation = presentations[index % presentations.length];
-  const hasLink = Boolean(system.href && system.href !== "#");
+  const isComingSoon = system.status === "coming-soon";
+  const hasLink = !isComingSoon && Boolean(system.href && system.href !== "#");
 
   return (
     <article
       id={`system-intro-${system.id}`}
       aria-labelledby={`system-intro-title-${system.id}`}
       dir="rtl"
-      className="si-card"
+      className={`si-card${isComingSoon ? " si-card--coming-soon" : ""}`}
       style={{ "--si-accent": presentation.accent } as CSSProperties}
     >
       <div className="si-card-copy">
@@ -265,26 +289,32 @@ export function SystemIntroductionCard({
           <h3 id={`system-intro-title-${system.id}`}>{system.title}</h3>
           <p>{system.description}</p>
         </div>
-        <div className="si-card-footer">
-          <a
-            href={hasLink ? system.href : "#systems-introduction"}
-            target={hasLink ? "_blank" : undefined}
-            rel={hasLink ? "noopener noreferrer" : undefined}
-            aria-label={
-              hasLink
-                ? `ورود به ${system.title} در زبانه جدید`
-                : "بازگشت به ابتدای معرفی سامانه‌ها"
-            }
-            className="si-card-action"
-          >
-            {hasLink ? "ورود به سامانه" : "بازگشت به بالا"}
-            <span>
-              <ArrowUpLeft size={18} strokeWidth={1.7} />
-            </span>
-          </a>
-        </div>
+        {!isComingSoon && (
+          <div className="si-card-footer">
+            <a
+              href={hasLink ? system.href : "#systems-introduction"}
+              target={hasLink ? "_blank" : undefined}
+              rel={hasLink ? "noopener noreferrer" : undefined}
+              aria-label={
+                hasLink
+                  ? `ورود به ${system.title} در زبانه جدید`
+                  : "بازگشت به ابتدای معرفی سامانه‌ها"
+              }
+              className="si-card-action"
+            >
+              {hasLink ? "ورود به سامانه" : "بازگشت به بالا"}
+              <span>
+                <ArrowUpLeft size={18} strokeWidth={1.7} />
+              </span>
+            </a>
+          </div>
+        )}
       </div>
-      <SystemArtwork system={system} presentation={presentation} />
+      <SystemArtwork
+        system={system}
+        presentation={presentation}
+        isComingSoon={isComingSoon}
+      />
     </article>
   );
 }

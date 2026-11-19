@@ -64,21 +64,20 @@ type ContactCard = {
   detailClassName?: string;
   detailDir?: "ltr" | "rtl";
   dir?: "ltr" | "rtl";
-  mobileWide?: boolean;
+  valueKind?: "address" | "handle" | "phone" | "url";
 };
 
 const centralContacts: ContactCard[] = [
   {
     label: "نشانی مرکزی",
-    value: "مشهد، بلوار معلم",
-    detail: "معلم ۶۹، مجتمع آموزشی بعثت",
+    value: "مشهد، بلوار معلم، معلم ۶۹، مجتمع آموزشی بعثت",
     href: "#contact-branches",
     icon: MapPin,
     iconClassName: "bg-[#10b981]/12 text-[#059669]",
     accent: "#10b981",
+    valueKind: "address",
     valueClassName: "block break-words text-[12px] font-semibold leading-5 text-[#111827] max-[640px]:text-[11px] max-[640px]:leading-5",
     detailClassName: "mt-1 block break-words text-[12px] font-semibold leading-5 text-[#111827] max-[640px]:mt-0.5 max-[640px]:text-[11px] max-[640px]:leading-5",
-    mobileWide: true,
   },
   {
     label: "پاسخ‌گویی مرکزی",
@@ -87,6 +86,7 @@ const centralContacts: ContactCard[] = [
     icon: PhoneCall,
     iconClassName: "bg-[#0ea5e9]/12 text-[#0284c7]",
     accent: "#0ea5e9",
+    valueKind: "phone",
     valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
     dir: "ltr",
   },
@@ -97,6 +97,8 @@ const centralContacts: ContactCard[] = [
     icon: Globe2,
     iconClassName: "bg-[#8b5cf6]/12 text-[#7c3aed]",
     accent: "#8b5cf6",
+    valueKind: "url",
+    valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
     dir: "ltr",
   },
   {
@@ -106,6 +108,7 @@ const centralContacts: ContactCard[] = [
     icon: TelegramIcon,
     iconClassName: "bg-[#229ed9]/12 text-[#229ed9]",
     accent: "#229ed9",
+    valueKind: "handle",
     valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
     dir: "ltr",
   },
@@ -116,6 +119,7 @@ const centralContacts: ContactCard[] = [
     icon: EitaaIcon,
     iconClassName: "bg-[#ef6c35]/12 text-[#ef6c35]",
     accent: "#ef6c35",
+    valueKind: "handle",
     valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
     dir: "ltr",
   },
@@ -126,6 +130,7 @@ const centralContacts: ContactCard[] = [
     icon: BaleIcon,
     iconClassName: "bg-[#e85d3f]/12 text-[#e85d3f]",
     accent: "#e85d3f",
+    valueKind: "handle",
     valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
     dir: "ltr",
   },
@@ -136,22 +141,23 @@ const centralContacts: ContactCard[] = [
     icon: InstagramIcon,
     iconClassName: "bg-[#e4405f]/12 text-[#e4405f]",
     accent: "#e4405f",
+    valueKind: "handle",
     valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
     dir: "ltr",
   },
   {
     label: "ارتباط با پشتیبانی",
     value: "@besatcomputer_edu",
-    detail: "+98 993 231 1390",
+    detail: "+۹۸ ۹۹۳ ۲۳۱ ۱۳۹۰",
     href: "https://t.me/besatcomputer_edu",
     icon: UserRound,
     iconClassName: "bg-[#f59e0b]/12 text-[#d97706]",
     accent: "#f59e0b",
+    valueKind: "handle",
     valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
     detailClassName: "mt-1 block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:mt-0.5 max-[640px]:text-[11px] max-[640px]:leading-5",
     detailDir: "ltr",
     dir: "ltr",
-    mobileWide: true,
   },
 ];
 
@@ -166,44 +172,46 @@ export function ContactSection() {
       data-scroll-section
       dir="rtl"
       aria-labelledby="contact-heading"
-      className="box-border grid min-h-svh w-full content-center place-items-center border-t border-border/70 bg-background px-4 pt-16 pb-16 scroll-mt-0 max-[640px]:px-3 max-[640px]:pt-5 max-[640px]:pb-5 sm:px-6 sm:pt-20 sm:pb-20 lg:px-10 lg:pt-24 lg:pb-24"
+      className="box-border grid min-h-svh w-full content-center place-items-center border-t border-border/70 bg-background px-4 pt-16 pb-16 scroll-mt-0 max-[640px]:content-center max-[640px]:gap-5 max-[640px]:px-3 max-[640px]:pt-[var(--site-header-offset)] max-[640px]:pb-6 sm:px-6 sm:pt-20 sm:pb-20 lg:px-10 lg:pt-[clamp(7rem,9vw,9rem)] lg:pb-[clamp(2rem,3vw,3rem)]"
     >
       <div className="mx-auto grid w-full max-w-none gap-10 max-[640px]:gap-5 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start lg:gap-16">
         <div className="max-w-[430px] max-[640px]:max-w-none">
-          <div className="inline-flex text-brand max-[640px]:size-12" aria-hidden="true">
-            <PhoneCall className="size-16 max-[640px]:size-12" strokeWidth={1.5} />
-          </div>
+          <div className="max-[640px]:flex max-[640px]:min-w-0 max-[640px]:items-center max-[640px]:gap-2.5">
+            <div className="inline-flex shrink-0 text-brand" aria-hidden="true">
+              <PhoneCall className="size-16 max-[640px]:size-8" strokeWidth={1.5} />
+            </div>
 
           <h2
             id="contact-heading"
-            className="mt-4 max-w-[390px] text-[clamp(28px,4vw,48px)] font-extrabold leading-[1.45] tracking-[-1.4px] text-foreground max-[640px]:mt-2 max-[640px]:text-[clamp(26px,8vw,36px)]"
+            className="mt-4 min-w-0 max-w-[390px] text-[clamp(28px,4vw,48px)] font-extrabold leading-[1.45] tracking-[-1.4px] text-foreground max-[640px]:mt-0 max-[640px]:text-[clamp(24px,7vw,32px)] max-[640px]:leading-tight"
           >
             تماس با ما
           </h2>
+          </div>
 
-          <p className="mt-5 max-w-[390px] text-base leading-[2.15] text-muted max-[640px]:mt-3 max-[640px]:text-[13px] max-[640px]:leading-[1.9]">
+          <p className="mt-5 max-w-[390px] text-base leading-[2.15] text-muted max-[640px]:mt-2 max-[640px]:text-[12px] max-[640px]:leading-[1.8]">
             برای ارتباط با مرکز، روابط عمومی یا نزدیک‌ترین شعبه، مسیر مناسب
             خودتان را انتخاب کنید. همه راه‌های ارتباطی در یک نگاه پیش روی شماست.
           </p>
         </div>
 
         <div className="w-full">
-          <div className="relative w-full overflow-hidden rounded-[30px] border border-border/80 bg-surface/90 p-4 shadow-[0_24px_70px_var(--shadow-color)] backdrop-blur-xl sm:p-5 lg:p-6 max-[640px]:rounded-[24px] max-[640px]:p-3">
-            <div className="relative mb-5 flex items-end justify-between gap-4 border-b border-border/70 pb-5 max-[640px]:mb-4 max-[640px]:pb-4">
+          <div className="relative w-full overflow-hidden rounded-[30px] border border-border/80 bg-surface/90 p-4 shadow-[0_24px_70px_var(--shadow-color)] backdrop-blur-xl sm:p-5 lg:p-6 max-[640px]:rounded-[20px] max-[640px]:p-2.5">
+            <div className="relative mb-5 flex items-end justify-between gap-4 border-b border-border/70 pb-5 max-[640px]:mb-3 max-[640px]:pb-3">
               <div className="min-w-0">
-                <h3 className="text-xl font-extrabold text-foreground sm:text-2xl">
+                <h3 className="text-xl font-extrabold text-foreground max-[640px]:text-base sm:text-2xl">
                 راه‌های ارتباطی اصلی
                 </h3>
               </div>
 
               <PhoneCall
-                className="size-7 shrink-0 text-brand sm:size-9"
+                className="size-6 shrink-0 text-brand sm:size-9"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
             </div>
 
-            <div className="relative grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-3">
+            <div className="relative grid grid-cols-2 gap-2 sm:gap-3.5 lg:grid-cols-3">
               {centralContacts.map((contact) => {
                 const Icon = contact.icon;
                 const external = isExternalLink(contact.href);
@@ -214,33 +222,33 @@ export function ContactSection() {
                     href={contact.href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    className={`group relative isolate flex min-h-[150px] min-w-0 flex-col overflow-hidden rounded-[24px] border border-border/80 bg-background/72 p-4 no-underline shadow-[0_10px_28px_color-mix(in_srgb,var(--shadow-color)_45%,transparent)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:bg-surface hover:shadow-[0_20px_42px_var(--shadow-color)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus max-[640px]:min-h-[132px] max-[640px]:rounded-[19px] max-[640px]:p-3 sm:p-4.5 ${contact.mobileWide ? "max-[640px]:col-span-2" : ""}`}
+                    className="group relative isolate flex min-h-[150px] min-w-0 flex-col overflow-hidden rounded-[24px] border border-border/80 bg-background/72 p-4 no-underline shadow-[0_10px_28px_color-mix(in_srgb,var(--shadow-color)_45%,transparent)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:bg-surface hover:shadow-[0_20px_42px_var(--shadow-color)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus max-[640px]:min-h-[76px] max-[640px]:rounded-[14px] max-[640px]:p-2 sm:p-4.5"
                   >
                     <span className="relative flex min-w-0 items-center justify-between gap-2.5">
-                      <span className="flex min-w-0 items-center gap-2.5 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-1.5 sm:flex-row sm:items-center">
+                      <span className="flex min-w-0 items-center gap-2.5 max-[640px]:flex-row max-[640px]:items-center max-[640px]:gap-2 sm:flex-row sm:items-center">
                         <span
-                          className={`grid size-12 shrink-0 place-items-center rounded-[17px] transition-transform duration-200 group-hover:scale-110 max-[640px]:size-10 max-[640px]:rounded-[14px] ${contact.iconClassName ?? "bg-brand-soft text-brand"}`}
+                          className={`grid size-12 shrink-0 place-items-center rounded-[17px] transition-transform duration-200 group-hover:scale-110 max-[640px]:size-8 max-[640px]:rounded-[11px] ${contact.iconClassName ?? "bg-brand-soft text-brand"}`}
                         >
                           <Icon size={23} aria-hidden="true" />
                         </span>
-                        <span className="min-w-0 text-[12px] font-bold leading-6 text-muted sm:text-sm">
+                        <span className="min-w-0 text-[12px] font-bold leading-6 text-muted max-[640px]:text-[10px] max-[640px]:leading-4 sm:text-sm">
                           {contact.label}
                         </span>
                       </span>
 
                     </span>
 
-                    <span className="relative mt-auto min-w-0 pt-6 max-[640px]:pt-4">
+                    <span className="relative mt-auto min-w-0 pt-3 max-[640px]:mt-1 max-[640px]:pt-0">
                       <strong
                         dir={contact.dir}
-                        className={contact.valueClassName ?? "block break-words text-[clamp(13px,1.35vw,20px)] font-extrabold leading-6 text-foreground max-[640px]:text-[12px] max-[640px]:leading-5"}
+                        className={`contact-card-value contact-card-value--${contact.valueKind ?? "address"} ${contact.valueClassName ?? "block break-words text-[clamp(13px,1.35vw,20px)] font-extrabold leading-6 text-foreground max-[640px]:text-[12px] max-[640px]:leading-5"}`}
                       >
                         {contact.value}
                       </strong>
                       {contact.detail && (
                         <span
                           dir={contact.detailDir}
-                          className={contact.detailClassName ?? "mt-1 block break-words text-[10px] leading-5 text-muted max-[640px]:mt-0.5 max-[640px]:text-[9px] max-[640px]:leading-4"}
+                          className={`contact-card-detail ${contact.detailClassName ?? "mt-1 block break-words text-[10px] leading-5 text-muted max-[640px]:mt-0.5 max-[640px]:text-[9px] max-[640px]:leading-4"}`}
                         >
                           {contact.detail}
                         </span>

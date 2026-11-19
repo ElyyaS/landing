@@ -27,7 +27,7 @@ export function BranchesSection() {
       </h2>
 
       <div
-        className={`${styles.mapShell} w-full min-w-0 min-h-[400px] h-[clamp(400px,58svh,540px)] overflow-hidden rounded-[20px] border border-border bg-[#040b11] shadow-[0_16px_42px_var(--shadow-color)] max-[640px]:h-[calc(100svh-64px)] max-[640px]:min-h-0 max-[640px]:rounded-2xl min-[641px]:h-[clamp(480px,64svh,620px)] min-[641px]:min-h-[480px] min-[641px]:rounded-3xl min-[1024px]:h-full min-[1024px]:min-h-0 min-[1024px]:rounded-none min-[1024px]:border-0 min-[1024px]:shadow-none`}
+        className={`${styles.mapShell} w-full min-w-0 min-h-[400px] h-[clamp(400px,58svh,540px)] overflow-hidden rounded-[20px] border border-border bg-[#040b11] shadow-[0_16px_42px_var(--shadow-color)] max-[640px]:bg-[var(--background)] max-[640px]:h-[calc(100svh-64px)] max-[640px]:min-h-0 max-[640px]:rounded-2xl min-[641px]:h-[clamp(480px,64svh,620px)] min-[641px]:min-h-[480px] min-[641px]:rounded-3xl min-[1024px]:h-full min-[1024px]:min-h-0 min-[1024px]:rounded-none min-[1024px]:border-0 min-[1024px]:shadow-none`}
       >
         <BranchMap onBranchClick={setSelectedBranch} />
       </div>

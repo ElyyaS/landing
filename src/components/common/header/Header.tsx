@@ -11,7 +11,6 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { MobileNavigationDrawer } from "@/components/common/navigation/MobileNavigationDrawer";
-import { ThemeToggle } from "@/components/common/theme/ThemeToggle";
 import { DesktopSystemsDropdown } from "./DesktopSystemsDropdown";
 
 const links = [
@@ -132,8 +131,6 @@ export function Header({ className = "", compact = false }: HeaderProps) {
           </a>
         ))}
 
-        {!compact && <ThemeToggle className="header-desktop-toggle" />}
-
         <div className="header-mobile-actions">
           <div
             ref={compact ? systemsMenuContainerRef : undefined}
@@ -174,7 +171,6 @@ export function Header({ className = "", compact = false }: HeaderProps) {
             )}
           </div>
 
-          {!compact && <ThemeToggle className="header-mobile-toggle" />}
         </div>
 
         <MobileNavigationDrawer

@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { LinksPanel } from "@/components/common/links/LinksPanel";
-import { ThemeImage } from "@/components/common/theme/ThemeImage";
 import { HomeSystemsHeader } from "./HomeNavigation";
 import "./home.css";
 
@@ -14,9 +14,8 @@ export function HomeSystemsSection() {
     >
       <div className="home-systems-layout">
         <div className="home-systems-visual" aria-hidden="true">
-          <ThemeImage
-            lightSrc="/hero/besat-premium-light.webp"
-            darkSrc="/hero/besat-premium-dark.webp"
+          <Image
+            src="/hero/besat-premium-light.webp"
             alt=""
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"

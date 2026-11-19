@@ -2,7 +2,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ThemeProvider } from "@/components/common/theme/ThemeProvider";
 import {
   absoluteUrl,
   SITE_DESCRIPTION,
@@ -10,7 +9,6 @@ import {
   SITE_URL,
   SOCIAL_IMAGE,
 } from "@/lib/site";
-import { THEME_STORAGE_KEY } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -72,29 +70,13 @@ const websiteJsonLd = {
   inLanguage: "fa-IR",
 };
 
-const themeInitializer = `
-  (() => {
-    try {
-      const storedTheme = window.localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
-      const theme = storedTheme === "light" || storedTheme === "dark"
-        ? storedTheme
-        : window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
-      document.documentElement.dataset.theme = theme;
-    } catch {
-      document.documentElement.dataset.theme = "light";
-    }
-  })();
-`;
-
 export default function RootLayout({
   children,
 }: {
   children: ReactNode;
 }) {
   return (
-    <html lang="fa" dir="rtl" suppressHydrationWarning>
+    <html lang="fa" dir="rtl">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -104,19 +86,12 @@ export default function RootLayout({
         />
       </head>
       <body className="m-0 min-h-screen bg-background font-sans text-foreground">
-        <script
-          id="theme-initializer"
-          dangerouslySetInnerHTML={{ __html: themeInitializer }}
-        />
-
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />
 
-        <ThemeProvider>
-          <div className="site-shell min-h-screen w-full min-w-0">
-            {children}
-          </div>
-        </ThemeProvider>
+        <div className="site-shell min-h-screen w-full min-w-0">
+          {children}
+        </div>
       </body>
     </html>
   );

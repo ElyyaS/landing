@@ -107,112 +107,112 @@
 @media (max-width: 700px) { .si-section { padding: 56px 0 64px; } .si-section-heading { margin-bottom: 25px; } .si-section-heading h2 { margin-top: 12px; font-size: 26px; letter-spacing: -.8px; } .si-section-heading p { font-size: 11px; line-height: 2.2; } .si-card-list { gap: 20px; } .si-card { grid-template-columns: minmax(0, 1fr); border-radius: 21px; } .si-artwork { grid-row: 1; min-height: 250px; margin: 7px 7px 0; border-radius: 15px; } .si-card-copy { padding: 24px 23px; } .si-card-description { margin-top: 17px; } .si-card-description h3 { font-size: 23px; } .si-card-description p { margin-top: 6px; font-size: 12px; } .si-card-footer { padding-top: 17px; } .si-access-label { display: inline-flex; font-size: 8px; } .si-browser { max-width: 263px; width: 76%; } .si-browser-body { padding: 13px; } .si-browser-heading { margin-bottom: 12px; } .si-floating-icon { top: 32px; right: 20px; width: 55px; height: 55px; border-radius: 15px; } .si-floating-icon > svg { width: 26px; height: 26px; } .si-art-coordinate { inset: 15px 16px auto; font-size: 7px; } .si-art-caption { bottom: 13px; right: 16px; left: 16px; font-size: 7px; } .si-preview-banner { height: 48px; } .si-preview-columns > div { padding: 5px; } .si-preview-columns i { height: 8px; } .si-tools-preview > div { height: 48px; } .si-courses-preview { gap: 6px; } .si-courses-preview > div { padding: 5px; } .si-video { height: 84px; } .si-chart { height: 79px; } .si-feedback-message { margin-top: 12px; padding: 9px; } }
 @media (max-width: 360px) { .si-card-copy { padding: 17px 14px; } .si-card-description h3 { font-size: 20px; } .si-access-label { display: none; } .si-artwork { min-height: 190px; } }
 
-[data-theme="dark"] .si-section-heading h2,
-[data-theme="dark"] .si-card-description h3 { color: var(--foreground); }
-[data-theme="dark"] .si-section-heading h2 > span { color: var(--brand); }
-[data-theme="dark"] .si-section-heading p,
-[data-theme="dark"] .si-card-description p,
-[data-theme="dark"] .si-access-label { color: var(--muted); }
-[data-theme="dark"] .si-card {
-  --si-tint: color-mix(in srgb, var(--si-accent) 12%, var(--surface));
-  border-color: var(--border);
-  background: var(--surface);
-  box-shadow: 0 8px 22px var(--shadow-color);
-}
-[data-theme="dark"] .si-card:hover,
-[data-theme="dark"] .si-card:focus-within {
-  border-color: color-mix(in srgb, var(--si-accent) 52%, var(--border));
-  box-shadow: 0 16px 42px var(--shadow-color);
-}
-[data-theme="dark"] .si-card-footer { border-top-color: var(--border); }
-[data-theme="dark"] .si-artwork {
-  border-color: color-mix(in srgb, var(--si-accent) 20%, var(--border));
-  background: radial-gradient(ellipse at 50% 45%, #ffffff12, transparent 65%), var(--si-tint);
-}
-[data-theme="dark"] .si-browser {
-  border-color: var(--border);
-  background: #1b2d2b;
-}
-[data-theme="dark"] .si-browser-toolbar { border-bottom-color: var(--border); color: var(--muted); }
-[data-theme="dark"] .si-browser-address { background: #223a37; color: var(--muted); }
-[data-theme="dark"] .si-browser-heading > div > span { color: var(--foreground); }
-[data-theme="dark"] .si-browser-heading > div > i,
-[data-theme="dark"] .si-preview-columns > div > span,
-[data-theme="dark"] .si-tools-preview i,
-[data-theme="dark"] .si-courses-preview i,
-[data-theme="dark"] .si-media-caption i,
-[data-theme="dark"] .si-chart-heading i,
-[data-theme="dark"] .si-chart-labels i,
-[data-theme="dark"] .si-feedback-message i { background: #3a514d; }
-[data-theme="dark"] .si-icon-spark { border-color: var(--surface); background: var(--surface); }
 .si-section {
   width: min(calc(100% - 32px), 1180px);
   margin-inline: auto;
   scroll-margin-top: 28px;
 }
-[data-theme="dark"] .si-browser {
-  border-color: var(--border);
-  background: #12232b;
-}
-[data-theme="dark"] .si-browser-toolbar {
-  background: #0c1a21;
-  border-bottom-color: var(--border);
-}
-[data-theme="dark"] .si-browser-dots i { background: #49646b; }
-[data-theme="dark"] .si-browser-address {
-  background: #172e38;
-  color: var(--muted);
-}
-[data-theme="dark"] .si-browser-heading > div > i,
-[data-theme="dark"] .si-preview-columns > div > span,
-[data-theme="dark"] .si-tools-preview i,
-[data-theme="dark"] .si-courses-preview i,
-[data-theme="dark"] .si-media-caption i,
-[data-theme="dark"] .si-chart-heading i,
-[data-theme="dark"] .si-chart-labels i,
-[data-theme="dark"] .si-feedback-message i {
-  background: #3b555d;
-}
-[data-theme="dark"] .si-preview-columns > div,
-[data-theme="dark"] .si-tools-preview > div,
-[data-theme="dark"] .si-courses-preview > div,
-[data-theme="dark"] .si-feedback-message {
-  border-color: var(--border);
-  background: #162b34;
-}
-[data-theme="dark"] .si-courses-preview > div:nth-child(2) .si-course-cover {
-  background: #24434a;
-}
-[data-theme="dark"] .si-course-cover {
-  background: linear-gradient(
-    140deg,
-    color-mix(in srgb, var(--si-accent) 34%, var(--surface)),
-    var(--si-tint)
-  );
-}
-[data-theme="dark"] .si-video {
-  background: linear-gradient(130deg, #243b43, #15545a);
-}
-[data-theme="dark"] .si-play {
-  border-color: #b5fffa80;
-  background: #0d252caa;
-}
-[data-theme="dark"] .si-chart {
-  border-bottom-color: var(--border);
-  background: repeating-linear-gradient(
-    to top,
-    transparent 0 24px,
-    #29434b 24px 25px
-  );
-}
-[data-theme="dark"] .si-chart > span {
-  background: color-mix(in srgb, var(--si-accent) 42%, var(--surface));
-}
-[data-theme="dark"] .si-feedback-message {
-  background: #122630;
-}
 @media (prefers-reduced-motion: reduce) { .si-card, .si-browser, .si-floating-icon, .si-card-action, .si-card-action svg { transition: none; } .si-browser, .si-floating-icon { transform: none; } .si-card:hover .si-browser, .si-card:hover .si-floating-icon, .si-card-action:hover svg { transform: none; } }
 @media (max-width: 700px) { .si-browser-body-image { padding: 0; } }
+
+.si-card--coming-soon {
+  border-color: color-mix(in srgb, var(--si-accent) 28%, var(--border));
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--si-accent) 4%, var(--surface)),
+      var(--surface)
+    );
+}
+
+.si-card--coming-soon:hover,
+.si-card--coming-soon:focus-within {
+  border-color: color-mix(in srgb, var(--si-accent) 42%, var(--border));
+  box-shadow: 0 12px 34px color-mix(in srgb, var(--si-accent) 12%, transparent);
+}
+
+.si-card--coming-soon .si-artwork {
+  filter: saturate(0.84);
+}
+
+.si-artwork-status {
+  position: absolute;
+  right: 22px;
+  bottom: 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 23%, white);
+  border-radius: 999px;
+  background: color-mix(in srgb, white 72%, var(--si-tint));
+  color: color-mix(in srgb, var(--si-accent) 70%, #557066);
+  font-size: 9px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--si-accent) 12%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.si-artwork-status > span:first-child {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--si-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--si-accent) 14%, transparent);
+}
+
+.si-coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 26%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--si-accent) 8%, var(--surface));
+  color: color-mix(in srgb, var(--si-accent) 78%, #36564d);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.si-card-action--disabled {
+  cursor: not-allowed;
+  border-color: color-mix(in srgb, var(--si-accent) 22%, var(--border));
+  background: color-mix(in srgb, var(--si-accent) 8%, var(--surface));
+  color: color-mix(in srgb, var(--si-accent) 72%, var(--muted));
+  box-shadow: none;
+}
+
+.si-card-action--disabled:hover {
+  background: color-mix(in srgb, var(--si-accent) 11%, var(--surface));
+  color: color-mix(in srgb, var(--si-accent) 78%, var(--muted));
+  box-shadow: none;
+}
+
+.si-card-action--disabled .si-card-action-copy {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 0 2px;
+  border-radius: 0;
+  background: transparent;
+}
+
+.si-card-action--disabled > span:last-child {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--si-accent) 10%, transparent);
+}
+
+.home-page .si-card-action--disabled {
+  background: color-mix(in srgb, var(--si-accent) 8%, var(--surface));
+  color: color-mix(in srgb, var(--si-accent) 72%, var(--muted));
+}
 
 /* Home-page presentation cards: keep the section aligned with the hero header. */
 .home-page .si-section {
@@ -394,42 +394,6 @@
   width: 72px;
   height: 72px;
   border-radius: 21px;
-}
-
-[data-theme="dark"] .home-page .si-card {
-  --si-tint: color-mix(in srgb, var(--si-accent) 13%, var(--surface));
-  border-color: color-mix(in srgb, var(--si-accent) 28%, var(--border));
-  background:
-    radial-gradient(
-      circle at 100% 0%,
-      color-mix(in srgb, var(--si-accent) 15%, transparent),
-      transparent 40%
-    ),
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--surface) 94%, var(--si-accent) 6%),
-      var(--surface-overlay)
-    );
-  box-shadow:
-    0 16px 36px var(--shadow-color),
-    inset 0 1px 0 #ffffff12;
-}
-
-[data-theme="dark"] .home-page .si-card:hover,
-[data-theme="dark"] .home-page .si-card:focus-within {
-  border-color: color-mix(in srgb, var(--si-accent) 52%, var(--border));
-  box-shadow: 0 24px 50px var(--shadow-color);
-}
-
-[data-theme="dark"] .home-page .si-category {
-  background: color-mix(in srgb, var(--si-accent) 11%, var(--surface));
-}
-
-[data-theme="dark"] .home-page .si-artwork {
-  background:
-    radial-gradient(ellipse at 50% 45%, #ffffff15, transparent 65%),
-    var(--si-tint);
-  box-shadow: inset 0 1px 0 #ffffff16;
 }
 
 @media (min-width: 1024px) {
@@ -750,6 +714,1290 @@
   .home-page .si-card:hover,
   .home-page .si-card:focus-within {
     transform: none;
+    transition: none;
+  }
+}
+
+/* Coming-soon cards use a lightweight editorial preview instead of a generic app mockup. */
+.si-card--coming-soon .si-artwork {
+  filter: none;
+}
+
+.si-coming-soon-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      color-mix(in srgb, var(--si-accent) 16%, transparent),
+      transparent 44%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--surface) 92%, var(--si-accent) 8%),
+      color-mix(in srgb, var(--si-accent) 5%, var(--surface))
+    );
+}
+
+.si-coming-soon-art::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--si-accent) 34%, transparent) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 17px 17px;
+  content: "";
+  opacity: 0.28;
+  mask-image: radial-gradient(ellipse at center, #000, transparent 73%);
+  pointer-events: none;
+}
+
+.si-coming-soon-art::after {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 13%, transparent);
+  border-radius: 17px;
+  content: "";
+  pointer-events: none;
+}
+
+.si-coming-soon-glow {
+  position: absolute;
+  width: min(380px, 82%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--si-accent) 22%, transparent),
+    transparent 68%
+  );
+  filter: blur(16px);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.si-coming-soon-orbit {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 17%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotate(-18deg);
+}
+
+.si-coming-soon-orbit-outer {
+  width: min(560px, 114%);
+  aspect-ratio: 1.55;
+}
+
+.si-coming-soon-orbit-inner {
+  width: min(410px, 84%);
+  aspect-ratio: 1.55;
+  border-color: color-mix(in srgb, var(--si-accent) 12%, transparent);
+  transform: rotate(24deg);
+}
+
+.si-coming-soon-panel {
+  position: relative;
+  z-index: 2;
+  width: min(72%, 390px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 27%, var(--border));
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface) 91%, white 9%),
+    color-mix(in srgb, var(--si-accent) 7%, var(--surface))
+  );
+  box-shadow:
+    0 24px 38px -20px color-mix(in srgb, var(--si-accent) 38%, transparent),
+    0 8px 16px color-mix(in srgb, var(--shadow-color) 42%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 76%, transparent);
+  transform: rotate(-4deg);
+  transition: transform 360ms cubic-bezier(0.2, 0.65, 0.3, 1), box-shadow 360ms ease;
+}
+
+.si-card--coming-soon:hover .si-coming-soon-panel,
+.si-card--coming-soon:focus-within .si-coming-soon-panel {
+  box-shadow:
+    0 28px 45px -20px color-mix(in srgb, var(--si-accent) 46%, transparent),
+    0 10px 18px color-mix(in srgb, var(--shadow-color) 48%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 82%, transparent);
+  transform: rotate(-1deg) translateY(-5px);
+}
+
+.si-coming-soon-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 31px;
+  padding: 0 13px;
+  border-bottom: 1px solid color-mix(in srgb, var(--si-accent) 12%, var(--border));
+  color: color-mix(in srgb, var(--si-accent) 46%, var(--muted));
+  font: 7px/1 Arial, sans-serif;
+  letter-spacing: 0.8px;
+}
+
+.si-coming-soon-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.si-coming-soon-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--si-accent) 48%, var(--border));
+}
+
+.si-coming-soon-dots i:nth-child(2) {
+  opacity: 0.55;
+}
+
+.si-coming-soon-dots i:nth-child(3) {
+  opacity: 0.28;
+}
+
+.si-coming-soon-panel-label {
+  flex: 1;
+  text-align: center;
+  opacity: 0.78;
+}
+
+.si-coming-soon-panel-index {
+  opacity: 0.52;
+  white-space: nowrap;
+}
+
+.si-coming-soon-panel-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 112px;
+  padding: 19px 20px 16px;
+}
+
+.si-coming-soon-mark {
+  display: grid;
+  flex: 0 0 auto;
+  width: 57px;
+  height: 57px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, white 42%, var(--si-accent));
+  border-radius: 17px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--si-accent) 86%, white),
+    var(--si-accent)
+  );
+  color: #fff;
+  box-shadow:
+    0 12px 21px -10px color-mix(in srgb, var(--si-accent) 60%, transparent),
+    inset 0 1px 1px #ffffff61;
+}
+
+.si-coming-soon-panel-copy {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  text-align: right;
+}
+
+.si-coming-soon-panel-copy > span {
+  overflow: hidden;
+  color: color-mix(in srgb, var(--si-accent) 58%, var(--muted));
+  font-size: 9px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.si-coming-soon-panel-copy > strong {
+  color: var(--foreground);
+  font-size: clamp(13px, 1.35vw, 17px);
+  font-weight: 800;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.si-coming-soon-lines {
+  display: grid;
+  gap: 5px;
+}
+
+.si-coming-soon-lines i {
+  display: block;
+  width: 78px;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--si-accent) 27%, var(--border));
+}
+
+.si-coming-soon-lines i:last-child {
+  width: 48px;
+  opacity: 0.58;
+}
+
+.si-coming-soon-progress {
+  height: 3px;
+  margin: 0 20px 15px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--si-accent) 10%, var(--border));
+}
+
+.si-coming-soon-progress > span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--si-accent) 50%, white), var(--si-accent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--si-accent) 52%, transparent);
+}
+
+.si-coming-soon-sticker {
+  position: absolute;
+  z-index: 3;
+  top: 15%;
+  right: 9%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 30%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 74%, var(--si-accent) 26%);
+  color: color-mix(in srgb, var(--si-accent) 84%, var(--foreground));
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow:
+    0 13px 22px -14px color-mix(in srgb, var(--si-accent) 65%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 65%, transparent);
+  transform: rotate(8deg);
+  backdrop-filter: blur(12px);
+  transition: transform 300ms ease;
+}
+
+.si-coming-soon-sticker > span:first-child {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--si-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--si-accent) 14%, transparent);
+}
+
+.si-card--coming-soon:hover .si-coming-soon-sticker,
+.si-card--coming-soon:focus-within .si-coming-soon-sticker {
+  transform: rotate(3deg) translateY(-3px);
+}
+
+.si-coming-soon-caption {
+  position: absolute;
+  right: 9%;
+  bottom: 8%;
+  left: 9%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: color-mix(in srgb, var(--si-accent) 56%, var(--muted));
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.si-coming-soon-caption i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--si-accent) 25%, transparent), transparent);
+}
+
+/* Keep the disabled CTA a single, predictable control; generic child-span rules used by live links must not leak into it. */
+.home-page .si-card-action--disabled {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 23%, var(--border));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--si-accent) 8%, var(--surface));
+  color: color-mix(in srgb, var(--si-accent) 76%, var(--muted));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 65%, transparent);
+  cursor: not-allowed;
+  opacity: 0.94;
+}
+
+.home-page .si-card-action--disabled:hover {
+  background: color-mix(in srgb, var(--si-accent) 11%, var(--surface));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 72%, transparent);
+  filter: none;
+  transform: none;
+}
+
+.home-page .si-card-action--disabled .si-card-action-copy {
+  display: inline-flex !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 3px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit;
+}
+
+.home-page .si-card-action--disabled .si-card-action-icon {
+  display: grid !important;
+  width: 34px !important;
+  height: 34px !important;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 10px !important;
+  background: color-mix(in srgb, var(--si-accent) 13%, transparent) !important;
+  color: var(--si-accent);
+}
+
+@media (max-width: 700px) {
+  .si-coming-soon-panel {
+    width: 76%;
+    border-radius: 17px;
+  }
+
+  .si-coming-soon-panel-top {
+    min-height: 27px;
+    padding-inline: 10px;
+    font-size: 6px;
+  }
+
+  .si-coming-soon-panel-body {
+    min-height: 84px;
+    gap: 10px;
+    padding: 14px 14px 11px;
+  }
+
+  .si-coming-soon-mark {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+  }
+
+  .si-coming-soon-mark > svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .si-coming-soon-panel-copy {
+    gap: 4px;
+  }
+
+  .si-coming-soon-panel-copy > span {
+    font-size: 7px;
+  }
+
+  .si-coming-soon-panel-copy > strong {
+    font-size: 11px;
+  }
+
+  .si-coming-soon-lines {
+    gap: 3px;
+  }
+
+  .si-coming-soon-lines i {
+    width: 55px;
+    height: 2px;
+  }
+
+  .si-coming-soon-lines i:last-child {
+    width: 34px;
+  }
+
+  .si-coming-soon-progress {
+    height: 2px;
+    margin: 0 14px 11px;
+  }
+
+  .si-coming-soon-sticker {
+    top: 11%;
+    right: 6%;
+    min-height: 27px;
+    padding: 5px 8px;
+    font-size: 8px;
+  }
+
+  .si-coming-soon-sticker > svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .si-coming-soon-sticker > span:first-child {
+    width: 5px;
+    height: 5px;
+  }
+
+  .si-coming-soon-caption {
+    right: 8%;
+    bottom: 7%;
+    left: 8%;
+    font-size: 7px;
+  }
+
+  .home-page .si-card-action--disabled {
+    min-height: 42px;
+    padding: 5px 7px;
+    border-radius: 12px;
+  }
+
+  .home-page .si-card-action--disabled .si-card-action-copy {
+    min-height: 30px;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .home-page .si-card-action--disabled .si-card-action-icon {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 9px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .si-coming-soon-panel,
+  .si-coming-soon-sticker {
+    transition: none;
+  }
+}
+
+/* Editorial launch-poster artwork for unavailable systems. */
+.si-coming-soon-art {
+  background:
+    radial-gradient(
+      circle at 76% 18%,
+      color-mix(in srgb, var(--si-accent) 20%, transparent),
+      transparent 33%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--surface) 94%, var(--si-accent) 6%),
+      color-mix(in srgb, var(--surface-muted) 48%, var(--surface))
+    );
+}
+
+.si-coming-soon-art::before,
+.si-coming-soon-art::after {
+  display: none;
+}
+
+.si-coming-soon-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.si-coming-soon-backdrop::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--si-accent) 32%, transparent) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 18px 18px;
+  content: "";
+  opacity: 0.24;
+  mask-image: radial-gradient(ellipse at center, #000, transparent 76%);
+}
+
+.si-coming-soon-backdrop::after {
+  position: absolute;
+  top: -30%;
+  right: -12%;
+  width: 70%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 13%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 20px color-mix(in srgb, var(--si-accent) 3%, transparent),
+    0 0 0 42px color-mix(in srgb, var(--si-accent) 2%, transparent);
+  content: "";
+  transform: rotate(22deg) scaleY(0.62);
+}
+
+.si-coming-soon-backdrop-line {
+  position: absolute;
+  display: block;
+  width: 46%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--si-accent) 42%, transparent),
+    transparent
+  );
+  opacity: 0.72;
+  transform: rotate(-32deg);
+}
+
+.si-coming-soon-backdrop-line-one {
+  top: 18%;
+  left: -5%;
+}
+
+.si-coming-soon-backdrop-line-two {
+  right: -7%;
+  bottom: 21%;
+  width: 37%;
+  transform: rotate(-32deg);
+  opacity: 0.44;
+}
+
+.si-coming-soon-backdrop-dot {
+  position: absolute;
+  display: block;
+  width: 7px;
+  height: 7px;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 72%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 55%, var(--si-accent));
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--si-accent) 9%, transparent);
+}
+
+.si-coming-soon-backdrop-dot-one {
+  top: 19%;
+  left: 16%;
+}
+
+.si-coming-soon-backdrop-dot-two {
+  right: 16%;
+  bottom: 18%;
+  width: 5px;
+  height: 5px;
+  opacity: 0.66;
+}
+
+.si-coming-soon-poster {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(74%, 430px);
+  aspect-ratio: 1.48;
+  grid-template-rows: auto 1fr auto;
+  overflow: visible;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 34%, var(--border));
+  border-radius: 25px;
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--surface) 91%, white 9%),
+      color-mix(in srgb, var(--si-accent) 8%, var(--surface))
+    );
+  box-shadow:
+    0 30px 44px -25px color-mix(in srgb, var(--si-accent) 48%, transparent),
+    0 12px 22px color-mix(in srgb, var(--shadow-color) 34%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 86%, transparent);
+  transform: perspective(900px) rotateX(3deg) rotateZ(-4deg);
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 420ms ease;
+}
+
+.si-coming-soon-poster-back {
+  position: absolute;
+  z-index: -1;
+  inset: 7px -10px -9px 10px;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 17%, var(--border));
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--si-accent) 7%, var(--surface));
+  opacity: 0.8;
+  transform: rotate(7deg);
+}
+
+.si-card--coming-soon:hover .si-coming-soon-poster,
+.si-card--coming-soon:focus-within .si-coming-soon-poster {
+  box-shadow:
+    0 36px 52px -25px color-mix(in srgb, var(--si-accent) 58%, transparent),
+    0 14px 24px color-mix(in srgb, var(--shadow-color) 40%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 92%, transparent);
+  transform: perspective(900px) rotateX(2deg) rotateZ(-1deg) translateY(-6px);
+}
+
+.si-coming-soon-poster-top,
+.si-coming-soon-poster-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-inline: 18px;
+  color: color-mix(in srgb, var(--si-accent) 62%, var(--muted));
+  font: 700 7px/1 Arial, sans-serif;
+  letter-spacing: 1.1px;
+}
+
+.si-coming-soon-poster-top {
+  min-height: 34px;
+  border-bottom: 1px solid color-mix(in srgb, var(--si-accent) 14%, var(--border));
+}
+
+.si-coming-soon-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: color-mix(in srgb, var(--si-accent) 70%, var(--foreground));
+}
+
+.si-coming-soon-wordmark i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--si-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--si-accent) 12%, transparent);
+}
+
+.si-coming-soon-release {
+  opacity: 0.58;
+  white-space: nowrap;
+}
+
+.si-coming-soon-poster-main {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 20px 11px;
+  direction: ltr;
+}
+
+.si-coming-soon-emblem {
+  position: relative;
+  display: grid;
+  width: min(118px, 100%);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 25%, var(--border));
+  border-radius: 33%;
+  background:
+    radial-gradient(
+      circle at 42% 35%,
+      color-mix(in srgb, white 45%, transparent),
+      transparent 31%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--si-accent) 88%, white),
+      var(--si-accent)
+    );
+  color: #fff;
+  box-shadow:
+    0 18px 28px -16px color-mix(in srgb, var(--si-accent) 64%, transparent),
+    inset 0 1px 1px #ffffff6b;
+  isolation: isolate;
+  transform: rotate(6deg);
+}
+
+.si-coming-soon-emblem::before {
+  position: absolute;
+  inset: -9px;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 27%, transparent);
+  border-radius: 38%;
+  content: "";
+  opacity: 0.8;
+  transform: rotate(-18deg);
+}
+
+.si-coming-soon-emblem::after {
+  position: absolute;
+  right: 9%;
+  bottom: 8%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 5px #ffffff30, 0 0 18px #fff;
+  content: "";
+}
+
+.si-coming-soon-emblem-icon {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+
+.si-coming-soon-emblem-ring {
+  position: absolute;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+.si-coming-soon-emblem-ring-one {
+  width: 72%;
+  aspect-ratio: 1;
+  transform: rotate(22deg) scaleY(0.52);
+}
+
+.si-coming-soon-emblem-ring-two {
+  width: 54%;
+  aspect-ratio: 1;
+  border-style: dashed;
+  transform: rotate(-34deg) scaleY(0.6);
+}
+
+.si-coming-soon-emblem-orb {
+  position: absolute;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, white 18%, transparent);
+  filter: blur(1px);
+}
+
+.si-coming-soon-poster-copy {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  align-content: center;
+  text-align: right;
+}
+
+.si-coming-soon-poster-copy > span {
+  overflow: hidden;
+  color: color-mix(in srgb, var(--si-accent) 58%, var(--muted));
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.si-coming-soon-poster-copy > strong {
+  color: var(--foreground);
+  font-size: clamp(18px, 2vw, 27px);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1.35;
+}
+
+.si-coming-soon-poster-copy > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.si-coming-soon-poster-bottom {
+  min-height: 31px;
+  border-top: 1px solid color-mix(in srgb, var(--si-accent) 14%, var(--border));
+}
+
+.si-coming-soon-poster-bottom > span:first-child {
+  color: color-mix(in srgb, var(--si-accent) 72%, var(--foreground));
+}
+
+.si-coming-soon-poster-bottom > span:last-child {
+  opacity: 0.52;
+}
+
+.si-coming-soon-progress-line {
+  display: block;
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--si-accent) 13%, var(--border));
+}
+
+.si-coming-soon-progress-line i {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--si-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--si-accent) 64%, transparent);
+}
+
+.si-coming-soon-status {
+  position: absolute;
+  z-index: 3;
+  top: 12%;
+  right: 8%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 32%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 74%, var(--si-accent) 26%);
+  color: color-mix(in srgb, var(--si-accent) 82%, var(--foreground));
+  font-size: 9px;
+  font-weight: 800;
+  box-shadow:
+    0 13px 22px -14px color-mix(in srgb, var(--si-accent) 65%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 72%, transparent);
+  transform: rotate(7deg);
+  backdrop-filter: blur(12px);
+  transition: transform 300ms ease;
+}
+
+.si-coming-soon-status > span:first-child {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--si-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--si-accent) 14%, transparent);
+}
+
+.si-card--coming-soon:hover .si-coming-soon-status,
+.si-card--coming-soon:focus-within .si-coming-soon-status {
+  transform: rotate(2deg) translateY(-3px);
+}
+
+@media (max-width: 700px) {
+  .si-coming-soon-poster {
+    width: 78%;
+    border-radius: 19px;
+  }
+
+  .si-coming-soon-poster-top,
+  .si-coming-soon-poster-bottom {
+    min-height: 27px;
+    padding-inline: 12px;
+    font-size: 6px;
+    letter-spacing: 0.75px;
+  }
+
+  .si-coming-soon-poster-main {
+    gap: 9px;
+    padding: 10px 13px 8px;
+  }
+
+  .si-coming-soon-emblem {
+    width: 82px;
+  }
+
+  .si-coming-soon-emblem-icon > svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .si-coming-soon-poster-copy {
+    gap: 3px;
+  }
+
+  .si-coming-soon-poster-copy > span {
+    font-size: 7px;
+  }
+
+  .si-coming-soon-poster-copy > strong {
+    font-size: 17px;
+  }
+
+  .si-coming-soon-poster-copy > p {
+    font-size: 7px;
+  }
+
+  .si-coming-soon-status {
+    top: 9%;
+    right: 5%;
+    min-height: 26px;
+    padding: 4px 7px;
+    font-size: 7px;
+  }
+
+  .si-coming-soon-status > svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .si-coming-soon-status > span:first-child {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .si-coming-soon-poster {
+    width: 82%;
+  }
+
+  .si-coming-soon-emblem {
+    width: 72px;
+  }
+
+  .si-coming-soon-poster-copy > strong {
+    font-size: 15px;
+  }
+
+  .si-coming-soon-status {
+    right: 3%;
+    padding-inline: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .si-coming-soon-poster,
+  .si-coming-soon-status {
+    transition: none;
+  }
+}
+
+/* Minimal Persian-only artwork: one word, one accent, no decorative copy. */
+.si-coming-soon-art {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--si-accent) 18%, transparent),
+      transparent 46%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--surface) 95%, var(--si-accent) 5%),
+      color-mix(in srgb, var(--surface-muted) 45%, var(--surface))
+    );
+}
+
+.si-coming-soon-art::before,
+.si-coming-soon-art::after {
+  display: none;
+}
+
+.si-coming-soon-minimal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.si-coming-soon-minimal::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--si-accent) 26%, transparent) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 18px 18px;
+  content: "";
+  opacity: 0.2;
+  mask-image: radial-gradient(ellipse at center, #000, transparent 74%);
+}
+
+.si-coming-soon-minimal::after {
+  position: absolute;
+  inset: 14%;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 12%, transparent);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-18deg) scaleY(0.58);
+}
+
+.si-coming-soon-minimal-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 22%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scaleY(0.56) rotate(-24deg);
+}
+
+.si-coming-soon-minimal-ring-one {
+  width: min(290px, 70%);
+  aspect-ratio: 1;
+}
+
+.si-coming-soon-minimal-ring-two {
+  width: min(205px, 50%);
+  aspect-ratio: 1;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--si-accent) 18%, transparent);
+  transform: translate(-50%, -50%) scaleY(0.56) rotate(36deg);
+}
+
+.si-coming-soon-minimal-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(210px, 48%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--si-accent) 22%, transparent),
+    transparent 68%
+  );
+  filter: blur(13px);
+  opacity: 0.78;
+  transform: translate(-50%, -50%);
+}
+
+.si-coming-soon-minimal-word {
+  position: relative;
+  z-index: 2;
+  color: var(--foreground);
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1.25;
+  text-shadow: 0 9px 22px color-mix(in srgb, var(--si-accent) 20%, transparent);
+}
+
+.si-coming-soon-minimal-word::before {
+  position: absolute;
+  right: 4%;
+  bottom: -11px;
+  left: 4%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--si-accent),
+    transparent
+  );
+  box-shadow: 0 0 16px color-mix(in srgb, var(--si-accent) 54%, transparent);
+  content: "";
+}
+
+.si-coming-soon-minimal-word::after {
+  position: absolute;
+  top: -17px;
+  left: -19px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--si-accent);
+  border-radius: 3px;
+  content: "";
+  opacity: 0.9;
+  transform: rotate(23deg);
+}
+
+.si-coming-soon-minimal-spark {
+  position: absolute;
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--si-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--si-accent) 11%, transparent), 0 0 18px color-mix(in srgb, var(--si-accent) 70%, transparent);
+}
+
+.si-coming-soon-minimal-spark-one {
+  top: 29%;
+  right: 24%;
+}
+
+.si-coming-soon-minimal-spark-two {
+  bottom: 28%;
+  left: 25%;
+  width: 4px;
+  height: 4px;
+  opacity: 0.72;
+}
+
+@media (max-width: 700px) {
+  .si-coming-soon-minimal-word {
+    font-size: clamp(27px, 9vw, 38px);
+  }
+
+  .si-coming-soon-minimal-word::before {
+    bottom: -8px;
+    height: 2px;
+  }
+
+  .si-coming-soon-minimal-word::after {
+    top: -12px;
+    left: -13px;
+    width: 7px;
+    height: 7px;
+    border-width: 1.5px;
+  }
+
+  .si-coming-soon-minimal-ring-one {
+    width: 72%;
+  }
+
+  .si-coming-soon-minimal-ring-two {
+    width: 51%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .si-coming-soon-minimal-word {
+    text-shadow: none;
+  }
+}
+
+/* Final polish for the single-word mark. */
+.si-coming-soon-minimal {
+  background:
+    radial-gradient(
+      circle at 50% 46%,
+      color-mix(in srgb, var(--si-accent) 19%, transparent),
+      transparent 33%
+    ),
+    radial-gradient(
+      circle at 18% 23%,
+      color-mix(in srgb, var(--si-accent) 8%, transparent),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 84% 78%,
+      color-mix(in srgb, var(--si-accent) 7%, transparent),
+      transparent 25%
+    );
+}
+
+.si-coming-soon-minimal::before {
+  background-image:
+    linear-gradient(
+      120deg,
+      transparent 0 42%,
+      color-mix(in srgb, var(--si-accent) 8%, transparent) 42.2% 42.4%,
+      transparent 42.6% 100%
+    ),
+    radial-gradient(
+      color-mix(in srgb, var(--si-accent) 30%, transparent) 0.7px,
+      transparent 0.7px
+    );
+  background-size: 100% 100%, 18px 18px;
+  opacity: 0.27;
+}
+
+.si-coming-soon-minimal::after {
+  inset: 17% 10%;
+  border-color: color-mix(in srgb, var(--si-accent) 16%, transparent);
+  box-shadow:
+    0 0 0 18px color-mix(in srgb, var(--si-accent) 3%, transparent),
+    0 0 0 38px color-mix(in srgb, var(--si-accent) 2%, transparent);
+  transform: rotate(-24deg) scaleY(0.52);
+}
+
+.si-coming-soon-minimal-ring-one {
+  width: min(330px, 74%);
+  border-color: color-mix(in srgb, var(--si-accent) 27%, transparent);
+  box-shadow: 0 0 0 14px color-mix(in srgb, var(--si-accent) 2%, transparent);
+  transform: translate(-50%, -50%) scaleY(0.5) rotate(-28deg);
+}
+
+.si-coming-soon-minimal-ring-two {
+  width: min(225px, 52%);
+  border-color: color-mix(in srgb, var(--si-accent) 24%, transparent);
+  opacity: 0.85;
+  transform: translate(-50%, -50%) scaleY(0.56) rotate(42deg);
+}
+
+.si-coming-soon-minimal-orb {
+  width: min(245px, 54%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--si-accent) 30%, transparent),
+    color-mix(in srgb, var(--si-accent) 10%, transparent) 34%,
+    transparent 72%
+  );
+  filter: blur(16px);
+  opacity: 0.72;
+}
+
+.si-coming-soon-minimal-word {
+  min-width: 8.1em;
+  padding: 0.52em 0.82em 0.68em;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 34%, var(--border));
+  border-radius: 25px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface) 78%, white 22%),
+    color-mix(in srgb, var(--si-accent) 9%, var(--surface))
+  );
+  color: color-mix(in srgb, var(--foreground) 92%, var(--si-accent));
+  font-size: clamp(31px, 4.25vw, 55px);
+  letter-spacing: -0.07em;
+  text-align: center;
+  box-shadow:
+    0 21px 35px -24px color-mix(in srgb, var(--si-accent) 62%, transparent),
+    0 0 0 7px color-mix(in srgb, var(--si-accent) 4%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 82%, transparent);
+  text-shadow: 0 8px 20px color-mix(in srgb, var(--si-accent) 25%, transparent);
+  transition:
+    transform 360ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 360ms ease,
+    border-color 360ms ease;
+}
+
+.si-coming-soon-minimal-word::before {
+  right: 13%;
+  bottom: 11px;
+  left: 13%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--si-accent) 84%, white),
+    transparent
+  );
+  box-shadow: 0 0 17px color-mix(in srgb, var(--si-accent) 70%, transparent);
+}
+
+.si-coming-soon-minimal-word::after {
+  top: -13px;
+  left: -12px;
+  width: 10px;
+  height: 10px;
+  border: 1px solid color-mix(in srgb, var(--si-accent) 82%, white);
+  border-radius: 4px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--si-accent) 9%, transparent), 0 0 16px color-mix(in srgb, var(--si-accent) 52%, transparent);
+}
+
+.si-card--coming-soon:hover .si-coming-soon-minimal-word,
+.si-card--coming-soon:focus-within .si-coming-soon-minimal-word {
+  border-color: color-mix(in srgb, var(--si-accent) 58%, var(--border));
+  box-shadow:
+    0 27px 42px -24px color-mix(in srgb, var(--si-accent) 72%, transparent),
+    0 0 0 8px color-mix(in srgb, var(--si-accent) 6%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 92%, transparent);
+  transform: translateY(-4px) scale(1.015);
+}
+
+@media (max-width: 700px) {
+  .si-coming-soon-minimal-word {
+    min-width: 7.7em;
+    padding: 0.5em 0.72em 0.67em;
+    border-radius: 20px;
+    font-size: clamp(27px, 9vw, 40px);
+  }
+
+  .si-coming-soon-minimal-word::before {
+    bottom: 8px;
+  }
+
+  .si-coming-soon-minimal-word::after {
+    top: -10px;
+    left: -8px;
+    width: 8px;
+    height: 8px;
+  }
+}
+
+.si-coming-soon-minimal-word::after {
+  display: none;
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .si-coming-soon-minimal-word {
+    text-shadow: none;
     transition: none;
   }
 }

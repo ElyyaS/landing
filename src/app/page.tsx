@@ -13,6 +13,10 @@ import { SystemsIntroductions } from "@/components/sections/systems";
 import { portalSystems } from "@/data/systems";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
+const activeSystems = portalSystems.filter(
+  (system) => system.status === "active" && system.href,
+);
+
 const homePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -27,7 +31,7 @@ const homePageJsonLd = {
   mainEntity: {
     "@type": "ItemList",
     name: "سامانه‌های مجموعه بعثت",
-    itemListElement: portalSystems.map((system, index) => ({
+    itemListElement: activeSystems.map((system, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: system.title,

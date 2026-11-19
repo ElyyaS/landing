@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import type { PointerEvent } from "react";
-import { ThemeImage } from "@/components/common/theme/ThemeImage";
+import Image from "next/image";
 
 type PointerPosition = {
   x: number;
@@ -101,9 +101,8 @@ export function HeroDecorations() {
           className="home-hero-element home-hero-element--diamond"
         >
           <span className="home-hero-element-entry">
-            <ThemeImage
-              lightSrc="/hero/element-diamond-light.webp"
-              darkSrc="/hero/element-diamond-dark.webp"
+            <Image
+              src="/hero/element-diamond-light.webp"
               alt=""
               fill
               loading="eager"
@@ -119,9 +118,8 @@ export function HeroDecorations() {
           className="home-hero-element home-hero-element--medallion"
         >
           <span className="home-hero-element-entry">
-            <ThemeImage
-              lightSrc="/hero/element-medallion-light.webp"
-              darkSrc="/hero/element-medallion-dark.webp"
+            <Image
+              src="/hero/element-medallion-light.webp"
               alt=""
               fill
               loading="eager"
