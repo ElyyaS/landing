@@ -1,5 +1,3 @@
-"use client";
-
 import {
   MapPin,
   Navigation,
@@ -39,14 +37,14 @@ export function BranchDetails({ branch, onBack }: BranchDetailsProps) {
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8 pb-7 max-[640px]:flex-none max-[640px]:overflow-visible max-[640px]:px-3 max-[640px]:pb-0">
         <div className="relative isolate py-9 pb-7 max-[640px]:pt-2 max-[640px]:pb-1">
-          <span className="text-[9px] font-semibold text-[var(--accent)] sm:text-[11px]">آشنایی با شعبه</span>
+          <span className="text-[9px] font-semibold text-[var(--accent)] sm:text-[11px]">آشنایی با واحد آموزشی</span>
 
           <h2 className="relative my-1 mb-1.5 text-[clamp(20px,6vw,28px)] font-extrabold leading-[1.35] tracking-[-0.7px] sm:my-[9px] sm:mb-[13px] sm:text-[clamp(28px,3vw,44px)] sm:leading-[1.6] sm:tracking-[-1.5px]">
             {branch.name}
           </h2>
 
           <p className="relative m-0 max-w-[390px] text-[10px] leading-[1.65] text-[#71847f] sm:text-[14px] sm:leading-[2.05]">
-            اطلاعات تماس، آدرس و مسیر دسترسی این شعبه را در یک نگاه ببینید.
+            اطلاعات تماس، آدرس و مسیر دسترسی این واحد آموزشی را در یک نگاه ببینید.
           </p>
         </div>
 
@@ -68,7 +66,7 @@ export function BranchDetails({ branch, onBack }: BranchDetailsProps) {
           <div className="flex min-w-0 items-start gap-2 sm:gap-3">
             <MapPin className="mt-0.5 size-[15px] shrink-0 text-[var(--accent)] sm:size-[18px]" size={18} aria-hidden="true" />
             <span className="flex min-w-0 flex-col gap-0.5 text-[9px] text-[#82918d] sm:gap-1.5 sm:text-[11px]">
-              آدرس شعبه
+              آدرس واحد آموزشی
               <strong className="text-[11px] font-semibold leading-[1.55] text-[#35554f] sm:text-[14px] sm:leading-[2]">{branch.address ?? "آدرس ثبت نشده"}</strong>
             </span>
           </div>
@@ -86,7 +84,7 @@ export function BranchDetails({ branch, onBack }: BranchDetailsProps) {
           <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-background/15 transition-transform duration-300 group-hover:scale-105 max-[640px]:size-6 max-[640px]:rounded-md sm:size-8 sm:rounded-xl">
             <Navigation className="size-[15px] max-[640px]:size-[13px] sm:size-[17px]" size={17} aria-hidden="true" />
           </span>
-          <span className="flex-1 text-right">مسیریابی به این شعبه</span>
+          <span className="flex-1 text-right">مسیریابی به این واحد آموزشی</span>
         </a>
 
       </footer>

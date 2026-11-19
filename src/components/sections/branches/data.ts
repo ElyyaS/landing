@@ -28,7 +28,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b1",
     number: 1,
-    name: "شعبه ۱",
+    name: "واحد ۱ مدارس بعثت",
     phone: "05136024448",
     address: "بلوار آزادی، نبش آزادی ۷",
     lat: 36.31726760304301,
@@ -37,7 +37,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b2",
     number: 2,
-    name: "شعبه ۲",
+    name: "واحد ۲ مدارس بعثت",
     phone: "05136024560",
     address: "بلوار آزادی، نبش آزادی ۷",
     lat: 36.31726760304301,
@@ -46,7 +46,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b3",
     number: 3,
-    name: "شعبه ۳",
+    name: "واحد ۳ مدارس بعثت",
     phone: "05136090798",
     address: "بلوار ملک‌آباد، نبش ملک‌آباد ۳۳",
     lat: 36.31182351832315,
@@ -55,7 +55,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b4",
     number: 4,
-    name: "شعبه ۴",
+    name: "واحد ۴ مدارس بعثت",
     phone: "05138905253",
     address: "بلوار صدف، صدف ۶",
     lat: 36.33088257949732,
@@ -64,7 +64,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b5",
     number: 5,
-    name: "شعبه ۵",
+    name: "واحد ۵ مدارس بعثت",
     phone: "05138662094",
     address: "بلوار معلم، معلم ۷۱، شهید ستاری ۱۳، مجتمع آموزشی بعثت",
     lat: 36.34072847291577,
@@ -73,7 +73,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b6",
     number: 6,
-    name: "شعبه ۶",
+    name: "واحد ۶ مدارس بعثت",
     phone: "05138681999",
     address: "بلوار معلم، معلم ۷۱، شهید ستاری ۱۳، مجتمع آموزشی بعثت",
     lat: 36.34029888394684,
@@ -82,7 +82,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b7",
     number: 7,
-    name: "شعبه ۷",
+    name: "واحد ۷ مدارس بعثت",
     phone: "05138670333",
     address: "بلوار معلم، معلم ۷۱، شهید ستاری ۱۳، مجتمع آموزشی بعثت",
     lat: 36.34057023619822,
@@ -91,7 +91,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b8",
     number: 8,
-    name: "شعبه ۸",
+    name: "واحد ۸ مدارس بعثت",
     phone: "05135019059",
     address: "بلوار فارغ‌التحصیلان، فارغ‌التحصیلان ۵",
     lat: 36.33955854338229,
@@ -100,7 +100,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b9",
     number: 9,
-    name: "شعبه ۹",
+    name: "واحد ۹ مدارس بعثت",
     phone: "05138403998",
     address: "بلوار احمدآباد، ابوذر غفاری ۴",
     lat: 36.295649344563564,
@@ -109,7 +109,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b10",
     number: 10,
-    name: "شعبه ۱۰",
+    name: "واحد ۱۰ مدارس بعثت",
     phone: "05135094949",
     address: "بلوار دندانپزشکان، دندانپزشکان ۱۲",
     lat: 36.340863178958955,
@@ -118,7 +118,7 @@ export const DEFAULT_BRANCHES: Branch[] = [
   {
     id: "b11",
     number: 11,
-    name: "شعبه ۱۱",
+    name: "واحد ۱۱ مدارس بعثت",
     phone: "05135014138",
     address: "بلوار وکیل‌آباد، بین وکیل‌آباد ۶۵ و ۶۷",
     lat: 36.335912435022735,

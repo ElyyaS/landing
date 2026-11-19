@@ -1,4 +1,3 @@
-import { SectionScrollNavigator } from "@/components/common/navigation";
 import { Footer } from "@/components/common/footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BranchesSection } from "@/components/sections/branches";
@@ -59,7 +58,6 @@ export default function Home() {
 
         <CollaborationSection />
 
-        <SectionScrollNavigator />
       </main>
 
       <Footer />

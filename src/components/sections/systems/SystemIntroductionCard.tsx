@@ -4,50 +4,50 @@ import Image from "next/image";
 import type { PortalSystem } from "@/types/system";
 import "./systems-introduction.css";
 
-const presentations = [
-  {
+const presentations = {
+  administrative: {
     accent: "#4169e1",
     category: "ارتباط با مجموعه",
     label: "اطلاع‌رسانی و خدمات",
     kind: "portal",
-    previewImage: "/images/besat.PNG",
+    previewImage: "/images/besat.webp",
   },
-  {
+  finance: {
     accent: "#079669",
     category: "ابزارهای آموزشی",
     label: "ابزارهای شما، یک‌جا",
     kind: "tools",
-    previewImage: "/images/darsafzar.PNG",
+    previewImage: "/images/darsafzar.webp",
   },
-  {
+  education: {
     accent: "#8b4cdb",
     category: "یادگیری و آموزش",
     label: "مسیر یادگیری شما",
     kind: "courses",
-    previewImage: "/images/lms.PNG",
+    previewImage: "/images/lms.webp",
   },
-  {
+  support: {
     accent: "#d98216",
     category: "رسانه و محتوا",
     label: "دنیایی از محتوا",
     kind: "media",
   },
-  {
+  personnel: {
     accent: "#db4967",
     category: "ارزیابی و عملکرد",
     label: "نگاهی به مسیر پیشرفت",
     kind: "report",
   },
-  {
+  security: {
     accent: "#168a9b",
     category: "دیدگاه و مشارکت",
     label: "دیدگاه شما ارزشمند است",
     kind: "feedback",
   },
-] as const;
+} as const;
 
-type Presentation = (typeof presentations)[number];
-type SystemIntroductionCardProps = { system: PortalSystem; index: number };
+type Presentation = (typeof presentations)[keyof typeof presentations];
+type SystemIntroductionCardProps = { system: PortalSystem };
 
 function SystemPreviewImage({ src, alt }: { src: string; alt: string }) {
   return (
@@ -55,9 +55,9 @@ function SystemPreviewImage({ src, alt }: { src: string; alt: string }) {
       <Image
         src={src}
         alt={alt}
-        width={1908}
-        height={1080}
-        sizes="(max-width: 700px) 78vw, 420px"
+        width={1280}
+        height={725}
+        sizes="(max-width: 700px) 76vw, 330px"
         className="object-cover object-top"
       />
     </div>
@@ -264,9 +264,10 @@ function SystemArtwork({
 
 export function SystemIntroductionCard({
   system,
-  index,
 }: SystemIntroductionCardProps) {
-  const presentation = presentations[index % presentations.length];
+  const presentation =
+    presentations[system.id as keyof typeof presentations] ??
+    presentations.administrative;
   const isComingSoon = system.status === "coming-soon";
   const hasLink = !isComingSoon && Boolean(system.href && system.href !== "#");
 

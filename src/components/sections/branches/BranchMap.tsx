@@ -145,7 +145,7 @@ export default function BranchMap({
 
   landmarks = DEFAULT_LANDMARKS,
 
-  title = "شعب مجموعه بعثت",
+  title = "واحدهای آموزشی مدارس بعثت",
 
   onBranchClick,
 
@@ -158,6 +158,8 @@ export default function BranchMap({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [layers, setLayers] = useState<RoadLayers | null>(null);
+
+  const [roadDataUnavailable, setRoadDataUnavailable] = useState(false);
 
   const [size, setSize] = useState<Size>({ w: 0, h: 0 });
 
@@ -354,9 +356,16 @@ export default function BranchMap({
     if (!viewport) return;
 
     const load = () => {
-      loadRoadLayers().then((result) => {
-        if (alive) setLayers(result);
-      });
+      loadRoadLayers()
+        .then((result) => {
+          if (alive) {
+            setLayers(result);
+            setRoadDataUnavailable(false);
+          }
+        })
+        .catch(() => {
+          if (alive) setRoadDataUnavailable(true);
+        });
     };
 
     if (!("IntersectionObserver" in window)) {
@@ -392,6 +401,7 @@ export default function BranchMap({
 
     const onWheel = (e: WheelEvent) => {
       if ((e.target as Element).closest("[data-map-ui]")) return;
+      if (!e.ctrlKey && !e.metaKey) return;
 
       e.preventDefault();
 
@@ -695,13 +705,13 @@ export default function BranchMap({
             <select
               className="bm-location"
               value={activeId ?? ""}
-              aria-label="انتخاب شعبه روی نقشه"
+              aria-label="انتخاب واحد آموزشی روی نقشه"
               onChange={(event) => {
                 const branch = branches.find((item) => item.id === event.target.value);
                 if (branch) flyToBranch(branch);
               }}
             >
-              <option value="">انتخاب شعبه</option>
+              <option value="">انتخاب واحد آموزشی</option>
               {branches.map((branch) => (
                 <option key={branch.id} value={branch.id}>
                   {branch.name}
@@ -721,6 +731,12 @@ export default function BranchMap({
         onPointerCancel={onPointerUp}
       >
         <canvas ref={canvasRef} className="bm-canvas" aria-hidden />
+
+        {roadDataUnavailable && (
+          <p className="bm-dataStatus" role="status">
+            جزئیات خیابان‌ها بارگذاری نشد؛ نشانگر واحدها همچنان در دسترس است.
+          </p>
+        )}
 
         <div className="bm-overlay">
           {landmarks.map((landmark) => {
@@ -785,12 +801,12 @@ export default function BranchMap({
 
                     setExpandedClusterKey(group.key);
                   }}
-                  aria-label={`نمایش ${formatCount(group.points.length)} شعبه نزدیک به هم`}
-                  title="نمایش شعبه‌های نزدیک به هم"
+                  aria-label={`نمایش ${formatCount(group.points.length)} واحد آموزشی نزدیک به هم`}
+                  title="نمایش واحدهای آموزشی نزدیک به هم"
                 >
                   <span className="bm-clusterMarker-ring" aria-hidden="true" />
                   <strong>{formatCount(group.points.length)}</strong>
-                  <small>شعبه</small>
+                  <small>واحد</small>
                 </button>
               );
             }
@@ -807,7 +823,7 @@ export default function BranchMap({
                       event.stopPropagation();
                       setExpandedClusterKey(null);
                     }}
-                    aria-label="بستن نمایش شعبه‌های نزدیک"
+                    aria-label="بستن نمایش واحدهای آموزشی نزدیک"
                     title="بستن نمایش گروه"
                   >
                     <strong>{formatCount(group.points.length)}</strong>
@@ -905,12 +921,12 @@ export default function BranchMap({
         <div className="bm-legend" data-map-ui>
           <span>
             <PinIcon className="bm-legendPin" />
-            موقعیت شعب
+            موقعیت واحدها
           </span>
 
           <span>
             <i className="bm-legendRing" />
-            گروه شعب نزدیک
+            گروه واحدهای نزدیک
           </span>
         </div>
 

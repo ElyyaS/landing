@@ -24,7 +24,20 @@ export type DrawView = {
 let cache: Promise<RoadLayers> | null = null;
 
 export function loadRoadLayers(): Promise<RoadLayers> {
-  cache ??= import("./mashhad-roads.json").then((m) => buildLayers(m.default as unknown as RoadFile));
+  cache ??= fetch("/maps/mashhad-roads-v1.json", { cache: "force-cache" })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`Unable to load map data: ${response.status}`);
+      }
+
+      return response.json() as Promise<RoadFile>;
+    })
+    .then(buildLayers)
+    .catch((error: unknown) => {
+      cache = null;
+      throw error;
+    });
+
   return cache;
 }
 

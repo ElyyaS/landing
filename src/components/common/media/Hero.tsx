@@ -20,7 +20,7 @@ export default function Hero({
       style={style}
     >
       <Image
-        src="/hero/besat-hero-light.webp"
+        src="/hero/besat-hero.webp"
         alt=""
         fill
         priority={priority}

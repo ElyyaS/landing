@@ -18,11 +18,10 @@ export function SystemsIntroductions() {
         </div>
       </div>
       <div className="si-card-list">
-        {portalSystems.map((system, index) => (
+        {portalSystems.map((system) => (
           <SystemIntroductionCard
             key={system.id}
             system={system}
-            index={index}
           />
         ))}
       </div>

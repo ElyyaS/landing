@@ -15,7 +15,7 @@ export function HomeSystemsSection() {
       <div className="home-systems-layout">
         <div className="home-systems-visual" aria-hidden="true">
           <Image
-            src="/hero/besat-premium-light.webp"
+            src="/hero/besat-premium.webp"
             alt=""
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"

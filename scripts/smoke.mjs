@@ -69,11 +69,14 @@ try {
   }
   for (const asset of [
     "/logo/LOGO-BESAT.svg",
-    "/hero/besat-hero-light.webp",
-    "/hero/besat-premium-light.webp",
-    "/images/besat.PNG",
-    "/_next/image?url=%2Fhero%2Fbesat-premium-light.webp&w=1080&q=75",
-    "/_next/image?url=%2Fimages%2Fbesat.PNG&w=640&q=75",
+    "/hero/besat-hero.webp",
+    "/hero/besat-premium.webp",
+    "/images/besat.webp",
+    "/images/darsafzar.webp",
+    "/images/lms.webp",
+    "/maps/mashhad-roads-v1.json",
+    "/_next/image?url=%2Fhero%2Fbesat-premium.webp&w=1080&q=75",
+    "/_next/image?url=%2Fimages%2Fbesat.webp&w=640&q=75",
   ]) {
     await get(asset);
     console.log(`PASS ${asset}`);

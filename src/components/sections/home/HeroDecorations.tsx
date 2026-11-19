@@ -102,11 +102,9 @@ export function HeroDecorations() {
         >
           <span className="home-hero-element-entry">
             <Image
-              src="/hero/element-diamond-light.webp"
+              src="/hero/element-diamond.webp"
               alt=""
               fill
-              loading="eager"
-              fetchPriority="low"
               sizes="(max-width: 767px) 24vw, 12vw"
               className="pointer-events-none object-contain"
             />
@@ -119,11 +117,9 @@ export function HeroDecorations() {
         >
           <span className="home-hero-element-entry">
             <Image
-              src="/hero/element-medallion-light.webp"
+              src="/hero/element-medallion.webp"
               alt=""
               fill
-              loading="eager"
-              fetchPriority="low"
               sizes="(max-width: 767px) 22vw, 11vw"
               className="pointer-events-none object-contain"
             />

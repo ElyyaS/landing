@@ -73,6 +73,8 @@ The site is available at http://localhost:3000. The runtime runs as an unprivile
 user and contains standalone server dependencies, static files, and public
 assets. Development dependencies and source are kept in build stages.
 
-The Google Fonts stylesheet remains external to preserve the existing font.
-All public content is composed on the single landing page; header links scroll
-to sections on that page.
+The page uses a system font stack to avoid a render-blocking third-party font
+request. Large artwork and system previews are pre-optimized WebP assets. The
+map's road geometry is served as a cacheable static asset and fetched only when
+the map approaches the viewport. All public content is composed on the single
+landing page; header links scroll to sections on that page.

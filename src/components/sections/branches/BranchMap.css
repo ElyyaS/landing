@@ -28,7 +28,7 @@
 
   color: var(--bm-text);
 
-  font-family: var(--font-vazirmatn, Vazirmatn), Tahoma, sans-serif;
+  font-family: var(--font-sans, Tahoma), "Segoe UI", system-ui, sans-serif;
 
   user-select: none;
 
@@ -46,10 +46,27 @@
 
   overflow: hidden;
 
-  touch-action: none;
+  touch-action: pan-y;
 
   cursor: grab;
 
+}
+
+.bm-dataStatus {
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 12px;
+  bottom: 12px;
+  max-width: min(90%, 360px);
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--bm-border);
+  border-radius: 10px;
+  background: rgba(8, 22, 32, 0.9);
+  color: var(--bm-text);
+  font-size: 11px;
+  line-height: 1.8;
+  pointer-events: none;
 }
 
 .bm-viewport:active {

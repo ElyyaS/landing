@@ -23,7 +23,7 @@ export function BranchesSection() {
       ].join(" ")}
     >
       <h2 id="branches-heading" className="sr-only">
-        شعب مجموعه بعثت در مشهد
+        واحدهای آموزشی مجموعه بعثت در مشهد
       </h2>
 
       <div

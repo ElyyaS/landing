@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Globe2,
   MapPin,
@@ -88,6 +86,20 @@ const centralContacts: ContactCard[] = [
     accent: "#0ea5e9",
     valueKind: "phone",
     valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
+    dir: "ltr",
+  },
+  {
+    label: "شماره واحد آموزشی",
+    value: "۰۵۱ ۳۸۶۸ ۷۲۳۲",
+    detail: "داخلی ۴",
+    href: "tel:05138687232",
+    icon: PhoneCall,
+    iconClassName: "bg-[#14b8a6]/12 text-[#0f9f91]",
+    accent: "#14b8a6",
+    valueKind: "phone",
+    valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
+    detailClassName: "mt-1 block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:mt-0.5 max-[640px]:text-[11px] max-[640px]:leading-5",
+    detailDir: "rtl",
     dir: "ltr",
   },
   {
@@ -190,7 +202,7 @@ export function ContactSection() {
           </div>
 
           <p className="mt-5 max-w-[390px] text-base leading-[2.15] text-muted max-[640px]:mt-2 max-[640px]:text-[12px] max-[640px]:leading-[1.8]">
-            برای ارتباط با مرکز، روابط عمومی یا نزدیک‌ترین شعبه، مسیر مناسب
+            برای ارتباط با مرکز، روابط عمومی یا نزدیک‌ترین واحد آموزشی، مسیر مناسب
             خودتان را انتخاب کنید. همه راه‌های ارتباطی در یک نگاه پیش روی شماست.
           </p>
         </div>

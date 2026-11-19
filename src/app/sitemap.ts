@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: absoluteUrl("/"),
-      changeFrequency: "yearly",
+      changeFrequency: "monthly",
       priority: 1,
     },
   ];
