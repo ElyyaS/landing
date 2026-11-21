@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BranchMap from "./BranchMap";
 import { BranchDetails } from "./BranchDetails";
 import type { Branch } from "./types";
@@ -9,13 +9,26 @@ import styles from "./BranchesSection.module.css";
 export function BranchesSection() {
   const [selectedBranch, setSelectedBranch] = useState<Branch | null>(null);
 
+  useEffect(() => {
+    if (!selectedBranch) return;
+
+    const section = document.getElementById("about-us");
+    if (!section) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [selectedBranch]);
+
   return (
     <section
       id="about-us"
       data-scroll-section
       aria-labelledby="branches-heading"
       className={[
-        "grid w-full min-w-0 grid-cols-1 gap-4 px-3 pt-5 pb-7 transition-[grid-template-columns] duration-500 ease-in-out max-[640px]:min-h-svh max-[640px]:gap-3 max-[640px]:px-3 max-[640px]:pt-4 max-[640px]:pb-4 min-[641px]:gap-6 min-[641px]:px-6 min-[641px]:pt-6 min-[641px]:pb-8 min-[1024px]:h-svh min-[1024px]:min-h-[500px] min-[1024px]:gap-0 min-[1024px]:px-0 min-[1024px]:pt-[var(--site-header-offset)] min-[1024px]:pb-0",
+        "box-border grid w-full min-w-0 grid-cols-1 gap-4 px-3 pt-5 pb-7 transition-[grid-template-columns] duration-500 ease-in-out max-[640px]:min-h-svh max-[640px]:gap-3 max-[640px]:px-3 max-[640px]:pt-4 max-[640px]:pb-4 min-[641px]:gap-6 min-[641px]:px-6 min-[641px]:pt-6 min-[641px]:pb-8 min-[1024px]:h-svh min-[1024px]:min-h-[500px] min-[1024px]:gap-0 min-[1024px]:px-0 min-[1024px]:pt-[var(--site-header-offset)] min-[1024px]:pb-0",
         selectedBranch
           ? "min-[1024px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
           : "min-[1024px]:grid-cols-[minmax(0,1fr)]",

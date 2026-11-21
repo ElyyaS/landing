@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: Tahoma, "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-vazirmatn), Tahoma, "Segoe UI", system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -655,20 +655,27 @@ body {
     );
 }
 
+.contact-card-link:hover,
+.contact-card-link:focus-visible,
 .footer-contact-link:hover,
 .footer-contact-link:focus-visible {
   border-color: color-mix(
     in srgb,
-    var(--footer-contact-accent) 92%,
-    transparent
+    var(--contact-card-accent, var(--brand)) 88%,
+    white 12%
   );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 0 28px -8px color-mix(
+    0 0 0 1px color-mix(
       in srgb,
-      var(--footer-contact-accent) 88%,
+      var(--contact-card-accent, var(--brand)) 56%,
       transparent
-    );
+    ),
+    0 0 24px color-mix(
+      in srgb,
+      var(--contact-card-accent, var(--brand)) 38%,
+      transparent
+    ),
+    0 20px 42px var(--shadow-color);
 }
 
 .contact-card-value {
@@ -694,7 +701,7 @@ body {
   direction: ltr;
   text-align: start;
   white-space: nowrap;
-  font-size: clamp(11px, 1.05vw, 16px);
+  font-size: clamp(12px, 1.1vw, 17px);
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.045em;
@@ -712,13 +719,14 @@ body {
 
 .contact-card-value--address {
   white-space: normal;
+  font-size: clamp(13px, 1.15vw, 17px);
 }
 
 .contact-card-detail {
   margin-top: 6px;
-  color: #111827;
+  color: var(--muted);
   font-family: var(--font-sans);
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
 }
@@ -727,13 +735,13 @@ body {
   .contact-card-value {
     min-height: 0;
     padding: 0;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.55;
   }
 
   .contact-card-value--handle,
   .contact-card-value--url {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.025em;
   }
 
@@ -741,9 +749,13 @@ body {
     letter-spacing: 0.075em;
   }
 
+  .contact-card-value--address {
+    font-size: 12px;
+  }
+
   .contact-card-detail {
     margin-top: 3px;
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.035em;
   }
 }

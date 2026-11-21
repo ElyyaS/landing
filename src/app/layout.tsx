@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -10,6 +11,15 @@ import {
   SOCIAL_IMAGE,
 } from "@/lib/site";
 import "./globals.css";
+
+const vazirmatn = localFont({
+  src: "./fonts/Vazirmatn-wght.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-vazirmatn",
+  fallback: ["Tahoma", "Segoe UI", "system-ui", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -76,7 +86,7 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang="fa" dir="rtl">
+    <html lang="fa" dir="rtl" className={vazirmatn.variable}>
       <body className="m-0 min-h-screen bg-background font-sans text-foreground">
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />

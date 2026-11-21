@@ -5,7 +5,9 @@ import {
   UserRound,
 } from "lucide-react";
 import type { LucideIcon, LucideProps } from "lucide-react";
+import type { CSSProperties } from "react";
 import { forwardRef } from "react";
+import { DEFAULT_BRANCHES } from "@/components/sections/branches/data";
 
 const TelegramIcon: LucideIcon = forwardRef<SVGSVGElement, LucideProps>(
   ({ size = 24, ...props }, ref) => (
@@ -63,19 +65,25 @@ type ContactCard = {
   detailDir?: "ltr" | "rtl";
   dir?: "ltr" | "rtl";
   valueKind?: "address" | "handle" | "phone" | "url";
+  iconOnly?: boolean;
 };
+
+const unit5 = DEFAULT_BRANCHES.find((branch) => branch.number === 5);
+const unit5DirectionsUrl = unit5
+  ? `https://www.google.com/maps/dir/?api=1&destination=${unit5.lat},${unit5.lng}`
+  : "#about-us";
 
 const centralContacts: ContactCard[] = [
   {
     label: "نشانی مرکزی",
     value: "مشهد، بلوار معلم، معلم ۶۹، مجتمع آموزشی بعثت",
-    href: "#contact-branches",
+    href: unit5DirectionsUrl,
     icon: MapPin,
     iconClassName: "bg-[#10b981]/12 text-[#059669]",
     accent: "#10b981",
     valueKind: "address",
-    valueClassName: "block break-words text-[12px] font-semibold leading-5 text-[#111827] max-[640px]:text-[11px] max-[640px]:leading-5",
-    detailClassName: "mt-1 block break-words text-[12px] font-semibold leading-5 text-[#111827] max-[640px]:mt-0.5 max-[640px]:text-[11px] max-[640px]:leading-5",
+    valueClassName: "block break-words text-[13px] font-semibold leading-5 text-[#111827] max-[640px]:text-[12px] max-[640px]:leading-5",
+    detailClassName: "mt-1 block break-words text-[13px] font-semibold leading-5 text-[#111827] max-[640px]:mt-0.5 max-[640px]:text-[12px] max-[640px]:leading-5",
   },
   {
     label: "پاسخ‌گویی مرکزی",
@@ -85,76 +93,7 @@ const centralContacts: ContactCard[] = [
     iconClassName: "bg-[#0ea5e9]/12 text-[#0284c7]",
     accent: "#0ea5e9",
     valueKind: "phone",
-    valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
-    dir: "ltr",
-  },
-  {
-    label: "شماره واحد آموزشی",
-    value: "۰۵۱ ۳۸۶۸ ۷۲۳۲",
-    detail: "داخلی ۴",
-    href: "tel:05138687232",
-    icon: PhoneCall,
-    iconClassName: "bg-[#14b8a6]/12 text-[#0f9f91]",
-    accent: "#14b8a6",
-    valueKind: "phone",
-    valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
-    detailClassName: "mt-1 block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:mt-0.5 max-[640px]:text-[11px] max-[640px]:leading-5",
-    detailDir: "rtl",
-    dir: "ltr",
-  },
-  {
-    label: "وب‌سایت رسمی",
-    value: "www.besat-r.com",
-    href: "https://besat-r.com",
-    icon: Globe2,
-    iconClassName: "bg-[#8b5cf6]/12 text-[#7c3aed]",
-    accent: "#8b5cf6",
-    valueKind: "url",
-    valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
-    dir: "ltr",
-  },
-  {
-    label: "کانال رسمی تلگرام",
-    value: "@besatschool",
-    href: "https://t.me/besatschool",
-    icon: TelegramIcon,
-    iconClassName: "bg-[#229ed9]/12 text-[#229ed9]",
-    accent: "#229ed9",
-    valueKind: "handle",
-    valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
-    dir: "ltr",
-  },
-  {
-    label: "ایتا",
-    value: "@besatcomputer",
-    href: "https://eitaa.com/besatcomputer",
-    icon: EitaaIcon,
-    iconClassName: "bg-[#ef6c35]/12 text-[#ef6c35]",
-    accent: "#ef6c35",
-    valueKind: "handle",
-    valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
-    dir: "ltr",
-  },
-  {
-    label: "بله",
-    value: "@besatcomputer",
-    href: "https://ble.ir/besatcomputer",
-    icon: BaleIcon,
-    iconClassName: "bg-[#e85d3f]/12 text-[#e85d3f]",
-    accent: "#e85d3f",
-    valueKind: "handle",
-    valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
-    dir: "ltr",
-  },
-  {
-    label: "اینستاگرام",
-    value: "@besatcomputer",
-    href: "https://instagram.com/besatcomputer",
-    icon: InstagramIcon,
-    iconClassName: "bg-[#e4405f]/12 text-[#e4405f]",
-    accent: "#e4405f",
-    valueKind: "handle",
-    valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
+    valueClassName: "block break-words text-[clamp(12px,1.1vw,17px)] font-extrabold leading-6 text-foreground max-[640px]:text-[12px] max-[640px]:leading-5",
     dir: "ltr",
   },
   {
@@ -166,9 +105,64 @@ const centralContacts: ContactCard[] = [
     iconClassName: "bg-[#f59e0b]/12 text-[#d97706]",
     accent: "#f59e0b",
     valueKind: "handle",
-    valueClassName: "block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:text-[11px] max-[640px]:leading-5",
-    detailClassName: "mt-1 block break-words text-[clamp(11px,1.05vw,16px)] font-extrabold leading-6 text-foreground max-[640px]:mt-0.5 max-[640px]:text-[11px] max-[640px]:leading-5",
+    valueClassName: "block break-words text-[clamp(12px,1.1vw,17px)] font-extrabold leading-6 text-foreground max-[640px]:text-[12px] max-[640px]:leading-5",
+    detailClassName: "mt-1 block break-words text-[clamp(11px,0.95vw,14px)] font-semibold leading-5 text-muted max-[640px]:mt-0.5 max-[640px]:text-[10px] max-[640px]:leading-4",
     detailDir: "ltr",
+    dir: "ltr",
+  },
+  {
+    label: "وب‌سایت رسمی",
+    value: "www.besat-r.com",
+    href: "https://besat-r.com",
+    icon: Globe2,
+    iconClassName: "bg-[#8b5cf6]/12 text-[#7c3aed]",
+    accent: "#8b5cf6",
+    valueKind: "url",
+    valueClassName: "block break-words text-[clamp(12px,1.1vw,17px)] font-extrabold leading-6 text-foreground max-[640px]:text-[12px] max-[640px]:leading-5",
+    dir: "ltr",
+  },
+  {
+    label: "کانال رسمی تلگرام",
+    value: "@besatschool",
+    href: "https://t.me/besatschool",
+    icon: TelegramIcon,
+    iconClassName: "bg-[#229ed9]/12 text-[#229ed9]",
+    accent: "#229ed9",
+    valueKind: "handle",
+    iconOnly: true,
+    dir: "ltr",
+  },
+  {
+    label: "کانال رسمی ایتا",
+    value: "@besatcomputer",
+    href: "https://eitaa.com/besatcomputer",
+    icon: EitaaIcon,
+    iconClassName: "bg-[#ef6c35]/12 text-[#ef6c35]",
+    accent: "#ef6c35",
+    valueKind: "handle",
+    iconOnly: true,
+    dir: "ltr",
+  },
+  {
+    label: "کانال رسمی بله",
+    value: "@besatcomputer",
+    href: "https://ble.ir/besatcomputer",
+    icon: BaleIcon,
+    iconClassName: "bg-[#e85d3f]/12 text-[#e85d3f]",
+    accent: "#e85d3f",
+    valueKind: "handle",
+    iconOnly: true,
+    dir: "ltr",
+  },
+  {
+    label: "صفحه رسمی اینستاگرام",
+    value: "@besatcomputer",
+    href: "https://instagram.com/besatcomputer",
+    icon: InstagramIcon,
+    iconClassName: "bg-[#e4405f]/12 text-[#e4405f]",
+    accent: "#e4405f",
+    valueKind: "handle",
+    iconOnly: true,
     dir: "ltr",
   },
 ];
@@ -202,7 +196,7 @@ export function ContactSection() {
           </div>
 
           <p className="mt-5 max-w-[390px] text-base leading-[2.15] text-muted max-[640px]:mt-2 max-[640px]:text-[12px] max-[640px]:leading-[1.8]">
-            برای ارتباط با مرکز، روابط عمومی یا نزدیک‌ترین واحد آموزشی، مسیر مناسب
+            برای ارتباط با مرکز، دریافت پاسخ‌گویی یا ارتباط با پشتیبانی، مسیر مناسب
             خودتان را انتخاب کنید. همه راه‌های ارتباطی در یک نگاه پیش روی شماست.
           </p>
         </div>
@@ -223,8 +217,8 @@ export function ContactSection() {
               />
             </div>
 
-            <div className="relative grid grid-cols-2 gap-2 sm:gap-3.5 lg:grid-cols-3">
-              {centralContacts.map((contact) => {
+            <div className="relative grid grid-cols-1 gap-2 sm:gap-3.5">
+              {centralContacts.filter((contact) => !contact.iconOnly).map((contact) => {
                 const Icon = contact.icon;
                 const external = isExternalLink(contact.href);
 
@@ -234,23 +228,25 @@ export function ContactSection() {
                     href={contact.href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    className="group relative isolate flex min-h-[150px] min-w-0 flex-col overflow-hidden rounded-[24px] border border-border/80 bg-background/72 p-4 no-underline shadow-[0_10px_28px_color-mix(in_srgb,var(--shadow-color)_45%,transparent)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:bg-surface hover:shadow-[0_20px_42px_var(--shadow-color)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus max-[640px]:min-h-[76px] max-[640px]:rounded-[14px] max-[640px]:p-2 sm:p-4.5"
+                    aria-label={`${contact.label}: ${contact.value}${contact.detail ? `، ${contact.detail}` : ""}`}
+                    className="contact-card-link group relative isolate flex min-h-[92px] min-w-0 flex-row items-center gap-4 overflow-hidden rounded-[24px] border border-border/80 bg-background/72 p-3 no-underline shadow-[0_10px_28px_color-mix(in_srgb,var(--shadow-color)_45%,transparent)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:bg-surface hover:shadow-[0_20px_42px_var(--shadow-color)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus max-[640px]:min-h-[68px] max-[640px]:gap-2.5 max-[640px]:rounded-[14px] max-[640px]:p-2 sm:min-h-[96px] sm:gap-5 sm:p-4"
+                    style={{ "--contact-card-accent": contact.accent } as CSSProperties}
                   >
-                    <span className="relative flex min-w-0 items-center justify-between gap-2.5">
+                    <span className="relative flex min-w-0 shrink-0 items-center gap-2.5 max-[640px]:gap-2">
                       <span className="flex min-w-0 items-center gap-2.5 max-[640px]:flex-row max-[640px]:items-center max-[640px]:gap-2 sm:flex-row sm:items-center">
                         <span
                           className={`grid size-12 shrink-0 place-items-center rounded-[17px] transition-transform duration-200 group-hover:scale-110 max-[640px]:size-8 max-[640px]:rounded-[11px] ${contact.iconClassName ?? "bg-brand-soft text-brand"}`}
                         >
                           <Icon size={23} aria-hidden="true" />
                         </span>
-                        <span className="min-w-0 text-[12px] font-bold leading-6 text-muted max-[640px]:text-[10px] max-[640px]:leading-4 sm:text-sm">
+                        <span className="min-w-0 text-[13px] font-bold leading-6 text-muted max-[640px]:text-[11px] max-[640px]:leading-4 sm:text-[15px]">
                           {contact.label}
                         </span>
                       </span>
 
                     </span>
 
-                    <span className="relative mt-auto min-w-0 pt-3 max-[640px]:mt-1 max-[640px]:pt-0">
+                    <span className="relative min-w-0 flex-1 text-start">
                       <strong
                         dir={contact.dir}
                         className={`contact-card-value contact-card-value--${contact.valueKind ?? "address"} ${contact.valueClassName ?? "block break-words text-[clamp(13px,1.35vw,20px)] font-extrabold leading-6 text-foreground max-[640px]:text-[12px] max-[640px]:leading-5"}`}
@@ -265,6 +261,46 @@ export function ContactSection() {
                           {contact.detail}
                         </span>
                       )}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+
+            <div
+              className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3.5"
+              role="list"
+              aria-label="شبکه‌های اجتماعی"
+            >
+              {centralContacts.filter((contact) => contact.iconOnly).map((contact) => {
+                const Icon = contact.icon;
+                const external = isExternalLink(contact.href);
+
+                return (
+                  <a
+                    key={contact.label}
+                    href={contact.href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    aria-label={`${contact.label}: ${contact.value}`}
+                    title={contact.label}
+                    role="listitem"
+                    className="footer-contact-link group relative inline-flex min-h-14 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-[18px] border bg-surface/80 px-3 text-foreground no-underline backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:bg-surface hover:shadow-[0_20px_42px_var(--shadow-color)] focus-visible:-translate-y-1 focus-visible:border-brand/40 focus-visible:bg-surface focus-visible:shadow-[0_20px_42px_var(--shadow-color)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus max-[640px]:min-h-12 max-[640px]:w-full max-[640px]:rounded-[15px] max-[640px]:px-2"
+                    style={{
+                      color: contact.accent,
+                      "--contact-card-accent": contact.accent,
+                      "--footer-contact-accent": contact.accent,
+                    } as CSSProperties}
+                  >
+                    <Icon
+                      className="relative transition-transform duration-200 group-hover:scale-110 group-focus-visible:scale-110"
+                      size={20}
+                      strokeWidth={1.7}
+                      style={{ color: contact.accent }}
+                      aria-hidden="true"
+                    />
+                    <span className="relative whitespace-nowrap text-[13px] font-bold leading-5 text-foreground max-[640px]:text-[11px]">
+                      {contact.label}
                     </span>
                   </a>
                 );
