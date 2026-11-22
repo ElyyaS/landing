@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 @theme inline {
@@ -68,7 +67,9 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  transition: background-color 220ms ease, color 220ms ease;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
 }
 
 .site-shell {
@@ -88,12 +89,11 @@ body {
 .theme-link-card--coming-soon {
   cursor: not-allowed;
   border-color: color-mix(in srgb, var(--brand) 18%, var(--border));
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--brand-soft) 42%, var(--surface)),
-      color-mix(in srgb, var(--surface) 96%, var(--brand) 4%)
-    );
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand-soft) 42%, var(--surface)),
+    color-mix(in srgb, var(--surface) 96%, var(--brand) 4%)
+  );
   box-shadow:
     0 5px 18px color-mix(in srgb, var(--shadow-color) 56%, transparent),
     inset 0 1px 0 color-mix(in srgb, white 70%, transparent);
@@ -102,12 +102,11 @@ body {
 .theme-link-card--coming-soon:hover {
   transform: none;
   border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--brand-soft) 50%, var(--surface)),
-      color-mix(in srgb, var(--surface) 94%, var(--brand) 6%)
-    );
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand-soft) 50%, var(--surface)),
+    color-mix(in srgb, var(--surface) 94%, var(--brand) 6%)
+  );
   box-shadow:
     0 7px 22px color-mix(in srgb, var(--shadow-color) 62%, transparent),
     inset 0 1px 0 color-mix(in srgb, white 78%, transparent);
@@ -136,6 +135,12 @@ body {
 [data-scroll-section] {
   scroll-margin-top: 0;
   scroll-snap-align: start;
+}
+
+@media (max-width: 640px) {
+  #about-us {
+    scroll-margin-top: calc(var(--site-header-offset) + 8px);
+  }
 }
 
 @media (max-width: 1023px) {
@@ -182,12 +187,11 @@ body {
   padding: 14px;
   border: 1px solid color-mix(in srgb, var(--brand) 17%, var(--border));
   border-radius: 22px;
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--surface) 97%, var(--brand) 3%),
-      var(--surface)
-    );
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface) 97%, var(--brand) 3%),
+    var(--surface)
+  );
   box-shadow:
     0 26px 72px color-mix(in srgb, var(--shadow-color) 88%, transparent),
     inset 0 1px 0 color-mix(in srgb, var(--surface) 90%, transparent);
@@ -301,7 +305,9 @@ body {
   border-radius: 14px;
   background: color-mix(in srgb, var(--brand-soft) 78%, var(--surface));
   color: var(--brand);
-  transition: transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1), background-color 180ms ease;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1),
+    background-color 180ms ease;
 }
 
 .theme-desktop-system-item:hover .theme-desktop-system-item-icon,
@@ -329,7 +335,10 @@ body {
 .theme-desktop-system-item-arrow {
   color: var(--muted);
   opacity: 0.75;
-  transition: color 180ms ease, opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
+  transition:
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
 }
 
 .theme-desktop-system-item:hover .theme-desktop-system-item-arrow,
@@ -340,26 +349,32 @@ body {
 }
 
 .theme-desktop-systems-dropdown.is-open .theme-desktop-system-item {
-  animation: theme-desktop-system-item-in 420ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  animation: theme-desktop-system-item-in 420ms cubic-bezier(0.2, 0.75, 0.3, 1)
+    both;
 }
 
-.theme-desktop-systems-dropdown.is-open .theme-desktop-system-item:nth-child(2) {
+.theme-desktop-systems-dropdown.is-open
+  .theme-desktop-system-item:nth-child(2) {
   animation-delay: 28ms;
 }
 
-.theme-desktop-systems-dropdown.is-open .theme-desktop-system-item:nth-child(3) {
+.theme-desktop-systems-dropdown.is-open
+  .theme-desktop-system-item:nth-child(3) {
   animation-delay: 56ms;
 }
 
-.theme-desktop-systems-dropdown.is-open .theme-desktop-system-item:nth-child(4) {
+.theme-desktop-systems-dropdown.is-open
+  .theme-desktop-system-item:nth-child(4) {
   animation-delay: 84ms;
 }
 
-.theme-desktop-systems-dropdown.is-open .theme-desktop-system-item:nth-child(5) {
+.theme-desktop-systems-dropdown.is-open
+  .theme-desktop-system-item:nth-child(5) {
   animation-delay: 112ms;
 }
 
-.theme-desktop-systems-dropdown.is-open .theme-desktop-system-item:nth-child(6) {
+.theme-desktop-systems-dropdown.is-open
+  .theme-desktop-system-item:nth-child(6) {
   animation-delay: 140ms;
 }
 
@@ -476,7 +491,9 @@ body {
   color: var(--foreground);
   box-shadow: 0 -20px 60px var(--shadow-color);
   will-change: transform, opacity;
-  transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1), opacity 260ms ease;
+  transition:
+    transform 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 260ms ease;
   animation: mobile-drawer-slide-up 320ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
 }
 
@@ -548,7 +565,10 @@ body {
   max-width: calc(100% - 24px);
 }
 
-.theme-mobile-drawer .theme-mobile-nav-link > span:first-child > span:last-child {
+.theme-mobile-drawer
+  .theme-mobile-nav-link
+  > span:first-child
+  > span:last-child {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -556,13 +576,21 @@ body {
 }
 
 @keyframes mobile-drawer-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes mobile-drawer-slide-up {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -669,11 +697,8 @@ body {
   );
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 0 18px -10px color-mix(
-      in srgb,
-      var(--footer-contact-accent) 78%,
-      transparent
-    );
+    0 0 18px -10px
+      color-mix(in srgb, var(--footer-contact-accent) 78%, transparent);
 }
 
 .contact-card-link:hover,
@@ -686,16 +711,18 @@ body {
     white 12%
   );
   box-shadow:
-    0 0 0 1px color-mix(
-      in srgb,
-      var(--contact-card-accent, var(--brand)) 56%,
-      transparent
-    ),
-    0 0 24px color-mix(
-      in srgb,
-      var(--contact-card-accent, var(--brand)) 38%,
-      transparent
-    ),
+    0 0 0 1px
+      color-mix(
+        in srgb,
+        var(--contact-card-accent, var(--brand)) 56%,
+        transparent
+      ),
+    0 0 24px
+      color-mix(
+        in srgb,
+        var(--contact-card-accent, var(--brand)) 38%,
+        transparent
+      ),
     0 20px 42px var(--shadow-color);
 }
 
@@ -713,7 +740,9 @@ body {
   font-variant-numeric: tabular-nums;
   line-height: 1.65;
   letter-spacing: 0.018em;
-  font-feature-settings: "kern" 1, "liga" 1;
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1;
   text-rendering: optimizeLegibility;
 }
 
