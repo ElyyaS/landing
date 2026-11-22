@@ -12,6 +12,8 @@ type PointerPosition = {
 export function HeroDecorations() {
   const diamondRef = useRef<HTMLSpanElement>(null);
   const medallionRef = useRef<HTMLSpanElement>(null);
+  const parallaxZoneRef = useRef<HTMLDivElement>(null);
+  const boundsRef = useRef<DOMRectReadOnly | null>(null);
   const frameRef = useRef<number | null>(null);
   const animateRef = useRef<() => void>(() => {});
   const targetRef = useRef<PointerPosition>({ x: 0, y: 0 });
@@ -63,7 +65,10 @@ export function HeroDecorations() {
     (event: PointerEvent<HTMLDivElement>) => {
       if (event.pointerType !== "mouse") return;
 
-      const bounds = event.currentTarget.getBoundingClientRect();
+      const bounds = boundsRef.current;
+
+      if (!bounds) return;
+
       targetRef.current = {
         x: ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
         y: ((event.clientY - bounds.top) / bounds.height) * 2 - 1,
@@ -72,6 +77,10 @@ export function HeroDecorations() {
     },
     [scheduleAnimation],
   );
+
+  const refreshBounds = useCallback(() => {
+    boundsRef.current = parallaxZoneRef.current?.getBoundingClientRect() ?? null;
+  }, []);
 
   const resetPointer = useCallback(() => {
     targetRef.current = { x: 0, y: 0 };
@@ -89,6 +98,21 @@ export function HeroDecorations() {
       }
     };
   }, [animate]);
+
+  useEffect(() => {
+    const zone = parallaxZoneRef.current;
+
+    if (!zone) return;
+
+    refreshBounds();
+
+    if (!("ResizeObserver" in window)) return;
+
+    const observer = new ResizeObserver(refreshBounds);
+    observer.observe(zone);
+
+    return () => observer.disconnect();
+  }, [refreshBounds]);
 
   return (
     <>
@@ -128,6 +152,7 @@ export function HeroDecorations() {
       </div>
 
       <div
+        ref={parallaxZoneRef}
         className="home-hero-parallax-zone"
         aria-hidden="true"
         onPointerMove={handlePointerMove}

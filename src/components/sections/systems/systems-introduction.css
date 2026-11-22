@@ -112,6 +112,14 @@
   margin-inline: auto;
   scroll-margin-top: 28px;
 }
+
+@supports (content-visibility: auto) {
+  .si-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) { .si-card, .si-browser, .si-floating-icon, .si-card-action, .si-card-action svg { transition: none; } .si-browser, .si-floating-icon { transform: none; } .si-card:hover .si-browser, .si-card:hover .si-floating-icon, .si-card-action:hover svg { transform: none; } }
 @media (max-width: 700px) { .si-browser-body-image { padding: 0; } }
 

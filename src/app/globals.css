@@ -593,6 +593,27 @@ body {
   }
 }
 
+/* Switch earlier on the narrow content rail so the brand title stays intact. */
+@media (min-width: 1280px) and (max-width: 1329px) {
+  .home-page .theme-header .theme-nav-link {
+    display: none;
+  }
+
+  .home-page .theme-header .header-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .home-page .theme-header .header-mobile-actions .theme-menu-button {
+    display: flex;
+  }
+
+  .home-page .theme-header-brand-copy strong {
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 640px) {
   .header-mobile-actions {
     flex-direction: column;

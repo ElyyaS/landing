@@ -140,7 +140,7 @@ export function Footer() {
 
       <div className="relative mx-auto w-[var(--site-content-width)] max-w-full px-4 pb-6 pt-10 sm:px-6 sm:pb-7 sm:pt-14 lg:px-10 lg:pt-16">
         <div className="flex flex-col gap-7 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-10">
-          <div className="max-w-[560px]">
+          <div className="min-w-0 max-w-[560px] flex-1">
             <Link
               href="/"
               className="group inline-flex items-center gap-3 text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
@@ -172,12 +172,12 @@ export function Footer() {
 
           <a
             href="#contact-us"
-            className="group relative inline-flex min-h-14 w-fit self-center items-center gap-2.5 overflow-hidden rounded-[18px] border border-[#4cebb4]/30 bg-white/[0.045] px-3 py-2.5 text-sm font-bold text-white no-underline backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#4cebb4]/60 hover:bg-white/[0.09] hover:shadow-[0_0_28px_-8px_rgba(76,235,180,0.85)] focus-visible:-translate-y-1 focus-visible:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus lg:self-auto"
+            className="group relative inline-flex min-h-14 w-fit shrink-0 self-center items-center gap-2.5 overflow-hidden rounded-[18px] border border-[#4cebb4]/30 bg-white/[0.045] px-3 py-2.5 text-sm font-bold text-white no-underline backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#4cebb4]/60 hover:bg-white/[0.09] hover:shadow-[0_0_28px_-8px_rgba(76,235,180,0.85)] focus-visible:-translate-y-1 focus-visible:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus lg:self-auto"
           >
             <span className="relative grid size-8 shrink-0 place-items-center rounded-[11px] border border-[#4cebb4]/25 bg-[#4cebb4]/10 text-[#4cebb4] transition-transform duration-300 group-hover:scale-105">
               <MessageCircle size={16} aria-hidden="true" />
             </span>
-            <span className="text-white">با ما در ارتباط باشید</span>
+            <span className="whitespace-nowrap text-white">با ما در ارتباط باشید</span>
             <ArrowUpLeft
               className="text-white/60 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
               size={15}
