@@ -89,3 +89,9 @@
     text-overflow: ellipsis;
   }
 }
+
+@media (min-width: 1024px) {
+  .mobileSelected .mapShell :global(.bm-header h2) {
+    font-size: 15px;
+  }
+}
