@@ -74,6 +74,8 @@ try {
     "/images/besat.webp",
     "/images/darsafzar.webp",
     "/images/lms.webp",
+    "/images/BesatContent.webp",
+    "/images/BesatReport.webp",
     "/maps/mashhad-roads-v1.json",
     "/_next/image?url=%2Fhero%2Fbesat-premium.webp&w=1080&q=75",
     "/_next/image?url=%2Fimages%2Fbesat.webp&w=640&q=75",
