@@ -8,6 +8,7 @@ import {
   HomeHero,
   HomeSystemsSection,
 } from "@/components/sections/home";
+import { SectionScrollNavigator } from "@/components/common/navigation";
 import { SystemsIntroductions } from "@/components/sections/systems";
 import { portalSystems } from "@/data/systems";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
@@ -46,6 +47,9 @@ export default function Home() {
 
       <main className="home-page min-h-svh w-full min-w-0">
         <HomeHeader />
+
+        <SectionScrollNavigator />
+
         <HomeHero />
 
         <HomeSystemsSection />

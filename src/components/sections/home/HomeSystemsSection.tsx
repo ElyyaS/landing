@@ -8,7 +8,7 @@ export function HomeSystemsSection() {
     <section
       id="systems"
       data-scroll-section
-      className="home-systems-section"
+      className="w-full min-h-svak mx-auto p-0 scroll-mt-0 max-[767px]:min-h-0"
       dir="rtl"
       aria-labelledby="systems-heading"
     >

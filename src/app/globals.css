@@ -55,7 +55,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 0;
-  scroll-snap-type: y proximity;
+  scroll-snap-type: none;
   overflow-x: hidden;
   overscroll-behavior-x: none;
   background-color: var(--background);
@@ -134,7 +134,6 @@ body {
 
 [data-scroll-section] {
   scroll-margin-top: 0;
-  scroll-snap-align: start;
 }
 
 @media (max-width: 640px) {
