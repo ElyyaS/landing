@@ -1702,7 +1702,6 @@
   .home-page .si-section {
     width: 100%;
     min-height: calc(100svh - var(--site-header-offset, 64px));
-    padding-block: 28px;
   }
 
   .home-page .si-section-heading {
@@ -1815,6 +1814,12 @@
 
   .si-coming-soon-minimal-word::before {
     bottom: 8px;
+  }
+}
+
+@media (min-width: 701px) {
+  .home-page .si-section {
+    justify-content: flex-end;
   }
 }
 

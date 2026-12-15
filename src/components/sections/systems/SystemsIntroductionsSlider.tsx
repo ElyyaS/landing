@@ -52,6 +52,8 @@ export function SystemsIntroductionsSlider({
     total > 0 ? ((activeIndex % total) + total) % total : 0;
 
   const [visualIndex, setVisualIndex] = useState(normalizedActiveIndex + 1);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
   const [transitionEnabled, setTransitionEnabled] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
@@ -284,19 +286,38 @@ export function SystemsIntroductionsSlider({
     [visualIndex, total, resetTransition],
   );
 
-  // Touch and mouse gesture start.
+  // Start dragging
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) {
       return;
     }
 
+    event.currentTarget.setPointerCapture(event.pointerId);
+
     startPoint.current = {
       x: event.clientX,
       y: event.clientY,
     };
+
+    setIsDragging(true);
+    setDragOffset(0);
   };
 
-  // Touch and mouse gesture end.
+  // Follow finger movement
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!startPoint.current) return;
+
+    const deltaX = event.clientX - startPoint.current.x;
+    const deltaY = event.clientY - startPoint.current.y;
+
+    if (Math.abs(deltaY) > Math.abs(deltaX) * SWIPE_DIRECTION_RATIO) {
+      return;
+    }
+
+    setDragOffset(deltaX);
+  };
+
+  // Finish dragging
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
     if (!startPoint.current) return;
 
@@ -304,6 +325,8 @@ export function SystemsIntroductionsSlider({
     const deltaY = event.clientY - startPoint.current.y;
 
     startPoint.current = null;
+    setIsDragging(false);
+    setDragOffset(0);
 
     if (
       Math.abs(deltaX) < SWIPE_THRESHOLD ||
@@ -312,11 +335,11 @@ export function SystemsIntroductionsSlider({
       return;
     }
 
-    // RTL: swipe left = next, swipe right = previous.
+    // Match navigation with the finger movement.
     if (deltaX < 0) {
-      handleNext();
-    } else {
       handlePrevious();
+    } else {
+      handleNext();
     }
   };
 
@@ -357,13 +380,16 @@ export function SystemsIntroductionsSlider({
         onKeyDown={handleKeyDown}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
+        onPointerMove={handlePointerMove}
         onPointerCancel={() => {
           startPoint.current = null;
+          setIsDragging(false);
+          setDragOffset(0);
         }}
       >
         <div
           className={`slider-track ${
-            transitionEnabled ? "" : "is-no-transition"
+            transitionEnabled && !isDragging ? "" : "is-no-transition"
           }`}
         >
           {extendedSlides.map((slide, index) => (
@@ -371,7 +397,7 @@ export function SystemsIntroductionsSlider({
               key={index}
               className="slider-slide"
               style={{
-                transform: `translate3d(${(visualIndex - index) * 100}%, 0, 0)`,
+                transform: `translate3d(calc(${(visualIndex - index) * 100}% + ${dragOffset}px), 0, 0)`,
               }}
               onTransitionEnd={(event) => handleTransitionEnd(event, index)}
               aria-hidden={index !== visualIndex}
