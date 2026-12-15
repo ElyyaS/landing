@@ -1,10 +1,10 @@
+
 import {
-  Landmark ,
+  Landmark,
   BookOpenCheck,
   GraduationCap,
   Clapperboard,
   ClipboardList,
-  MessageSquareHeart,
 } from "lucide-react";
 
 import type { PortalSystem } from "@/types/system";
@@ -41,7 +41,8 @@ export const portalSystems: PortalSystem[] = [
     id: "support",
     title: "سامانه محتوا",
     description: "مدیریت و دسترسی به محتوای مجموعه",
-    status: "coming-soon",
+    status: "active",
+    href: "https://madresehplus.com/",
     icon: Clapperboard,
     color: "orange",
   },
@@ -49,16 +50,9 @@ export const portalSystems: PortalSystem[] = [
     id: "personnel",
     title: "سامانه کارنامه",
     description: "مشاهده کارنامه‌ها و گزارش‌های عملکرد",
-    status: "coming-soon",
+    status: "active",
+    href: "https://report.besat-r.ir/",
     icon: ClipboardList,
     color: "teal",
-  },
-  {
-    id: "security",
-    title: "سامانه نظرسنجی",
-    description: "ثبت دیدگاه‌ها، پیشنهادها و ارزیابی‌ها",
-    status: "coming-soon",
-    icon: MessageSquareHeart,
-    color: "pink",
   },
 ];

@@ -1,4 +1,4 @@
-﻿import { ArrowUpLeft, ExternalLink, Sparkles, Star } from "lucide-react";
+import { ArrowUpLeft, ExternalLink, Sparkles, Star } from "lucide-react";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { PortalSystem } from "@/types/system";
@@ -31,18 +31,14 @@ const presentations = {
     category: "رسانه و محتوا",
     label: "دنیایی از محتوا",
     kind: "media",
+    previewImage: "/images/BesatContent.webp",
   },
   personnel: {
     accent: "#db4967",
     category: "ارزیابی و عملکرد",
     label: "نگاهی به مسیر پیشرفت",
     kind: "report",
-  },
-  security: {
-    accent: "#168a9b",
-    category: "دیدگاه و مشارکت",
-    label: "دیدگاه شما ارزشمند است",
-    kind: "feedback",
+    previewImage: "/images/BesatReport.webp",
   },
 } as const;
 
@@ -140,7 +136,11 @@ function PreviewContent({ kind }: { kind: Presentation["kind"] }) {
           </div>
           <div className="si-chart">
             {[36, 57, 46, 72, 62, 88, 78].map((height, index) => (
-              <span key={index} style={{ height: `${height}%` }} />
+              <span
+                key={index}
+                className="h-[var(--bar-height)]"
+                style={{ "--bar-height": `${height}%` } as CSSProperties}
+              />
             ))}
           </div>
           <div className="si-chart-labels">
@@ -148,26 +148,6 @@ function PreviewContent({ kind }: { kind: Presentation["kind"] }) {
             <i />
             <i />
             <i />
-          </div>
-        </div>
-      );
-    case "feedback":
-      return (
-        <div className="si-feedback-preview">
-          <div className="si-feedback-stars">
-            {[0, 1, 2, 3, 4].map((item) => (
-              <Star key={item} size={21} fill="currentColor" strokeWidth={0} />
-            ))}
-          </div>
-          <div className="si-feedback-message">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="si-feedback-options">
-            <span />
-            <span />
-            <span />
           </div>
         </div>
       );
