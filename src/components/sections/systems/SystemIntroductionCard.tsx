@@ -1,4 +1,4 @@
-import { ArrowUpLeft, ExternalLink, Sparkles, Star } from "lucide-react";
+import { ArrowUpLeft, ExternalLink, Sparkles } from "lucide-react";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { PortalSystem } from "@/types/system";
