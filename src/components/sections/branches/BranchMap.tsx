@@ -727,9 +727,12 @@ export default function BranchMap({
                   setExpandedClusterKey(null);
                   stopAnimation();
 
-                  animateTo(
-                    getResponsiveInitialView(sizeRef.current, branches),
+                  const initialView = getResponsiveInitialView(
+                    sizeRef.current,
+                    branches,
                   );
+
+                  animateTo(initialView);
                   return;
                 }
 

@@ -624,8 +624,6 @@
   }
 }
 
-
-
 @media (min-width: 1024px) {
   .bm-locationWrap {
     margin-inline-start: clamp(52px, 7vw, 124px);
@@ -857,5 +855,13 @@
   .bm-clusterMarker,
   .bm-branchMarkerTooltip {
     transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .bm-root,
+  .bm-viewport {
+    touch-action: pan-y;
+    overscroll-behavior-y: auto;
   }
 }
