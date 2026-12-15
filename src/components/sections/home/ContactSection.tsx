@@ -197,7 +197,7 @@ const centralContacts: ContactCard[] = [
     dir: "ltr",
   },
   {
-    label: "صفحه رسمی اینستاگرام",
+    label: "صفحه اینستاگرام",
     value: "@besatcomputer",
     href: "https://instagram.com/besatcomputer",
     icon: InstagramIcon,

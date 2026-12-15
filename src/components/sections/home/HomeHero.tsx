@@ -8,7 +8,7 @@ export function HomeHero() {
     <section
       id="home"
       data-scroll-section
-      className="home-hero"
+      className="relative grid min-h-[100svh] overflow-hidden isolate place-items-center bg-[var(--background)]"
       aria-labelledby="home-hero-heading"
     >
       <Hero className="home-hero-media" />

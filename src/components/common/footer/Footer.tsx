@@ -208,18 +208,16 @@ export function Footer() {
                     aria-label={`${contact.label}: ${contact.value}${contact.detail ? `، ${contact.detail}` : ""}`}
                     title={contact.label}
                     role="listitem"
-                    className="footer-contact-link group relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-[18px] border bg-white/[0.045] text-white/70 no-underline backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.09] focus-visible:-translate-y-1 focus-visible:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus max-[640px]:size-12 max-[640px]:justify-self-center max-[640px]:rounded-[15px]"
-                    style={{
-                      color: contact.accent,
-                      "--footer-contact-accent": contact.accent,
-                    } as CSSProperties}
+                    className="footer-contact-link group relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-[18px] border bg-white/[0.045] text-[var(--footer-contact-accent)] no-underline backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.09] focus-visible:-translate-y-1 focus-visible:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus max-[640px]:size-12 max-[640px]:justify-self-center max-[640px]:rounded-[15px]"
+                    style={
+                      {
+                        "--footer-contact-accent": contact.accent,
+                      } as CSSProperties
+                    }
                   >
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -inset-2 rounded-full opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-45 group-focus-visible:opacity-45"
-                      style={{
-                        backgroundColor: contact.accent,
-                      }}
+                      className="pointer-events-none absolute -inset-2 rounded-full bg-[var(--footer-contact-accent)] opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-45 group-focus-visible:opacity-45"
                     />
                     <span
                       aria-hidden="true"
@@ -251,13 +249,17 @@ export function Footer() {
                   key={link.href}
                   href={link.href}
                   className="group inline-flex min-w-0 items-center gap-2 text-sm text-white/60 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+                  style={
+                    {
+                      "--footer-link-accent": link.accent,
+                    } as CSSProperties
+                  }
                 >
                   <link.icon
                     size={15}
                     strokeWidth={1.8}
                     aria-hidden="true"
-                    className="shrink-0 transition-transform duration-200 group-hover:scale-110"
-                    style={{ color: link.accent }}
+                    className="shrink-0 text-[var(--footer-link-accent)] transition-transform duration-200 group-hover:scale-110"
                   />
                   <span className="min-w-0 truncate">{link.label}</span>
                 </a>
@@ -292,7 +294,7 @@ export function Footer() {
               </nav>
             </div>
 
-            <div className="flex flex-col gap-2 text-xs text-white/45 sm:flex-row sm:items-center sm:gap-4 lg:text-left">
+            <div className="flex flex-col gap-2 text-xs text-white/65 sm:flex-row sm:items-center sm:gap-4 lg:text-left">
               <span>© {SITE_NAME}. همه حقوق محفوظ است.</span>
             </div>
           </div>
