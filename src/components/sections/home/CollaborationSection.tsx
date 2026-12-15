@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircle, ArrowUpLeft, Handshake } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 type FormValues = {
   name: string;
@@ -12,6 +12,40 @@ type FormValues = {
 
 type FormErrors = Partial<Record<keyof FormValues, string>>;
 
+type SubjectItem =
+  | string
+  | {
+      id?: string | number;
+      title?: string;
+      name?: string;
+      value?: string;
+    };
+
+type ApiResponse = {
+  message?: string;
+  detail?: string;
+  subjects?: SubjectItem[];
+  data?:
+    | SubjectItem[]
+    | {
+        subjects?: SubjectItem[];
+      };
+};
+
+type Status = "idle" | "loading" | "success" | "error";
+
+const API_BASE = "https://core.besat-r.ir/core/landing";
+
+const SUBJECTS_URL = `${API_BASE}/connect-us`;
+const SUBMIT_URL = `${API_BASE}/connect-us-list`;
+
+const DEFAULT_SUBJECTS = [
+  "همکاری آموزشی",
+  "همکاری تخصصی",
+  "همکاری سازمانی",
+  "سایر پیشنهادها",
+];
+
 const initialValues: FormValues = {
   name: "",
   phone: "",
@@ -19,22 +53,17 @@ const initialValues: FormValues = {
   message: "",
 };
 
-const subjects = [
-  "همکاری آموزشی",
-  "همکاری تخصصی",
-  "همکاری سازمانی",
-  "سایر پیشنهادها",
-];
-
 function validate(values: FormValues): FormErrors {
   const errors: FormErrors = {};
-  const normalizedPhone = values.phone.replace(/[\s-]/g, "");
 
-  if (values.name.trim().length < 3) {
+  const name = values.name.trim();
+  const phone = values.phone.replace(/[\s-]/g, "");
+
+  if (name.length < 3) {
     errors.name = "نام و نام خانوادگی را وارد کنید.";
   }
 
-  if (!/^((\+98|0098|98|0)?9\d{9}|0\d{10})$/.test(normalizedPhone)) {
+  if (!/^((\+98|0098|98|0)?9\d{9}|0\d{10})$/.test(phone)) {
     errors.phone = "شماره تماس معتبر نیست.";
   }
 
@@ -49,30 +78,172 @@ function validate(values: FormValues): FormErrors {
   return errors;
 }
 
+function extractSubjects(result: ApiResponse): string[] {
+  let items: SubjectItem[] = [];
+
+  if (Array.isArray(result)) {
+    items = result as SubjectItem[];
+  } else if (Array.isArray(result.subjects)) {
+    items = result.subjects;
+  } else if (Array.isArray(result.data)) {
+    items = result.data;
+  } else if (
+    result.data &&
+    !Array.isArray(result.data) &&
+    Array.isArray(result.data.subjects)
+  ) {
+    items = result.data.subjects;
+  }
+
+  return items
+    .map((item) => {
+      if (typeof item === "string") return item;
+
+      return item.title ?? item.name ?? item.value ?? "";
+    })
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+async function readResponse(response: Response): Promise<ApiResponse | null> {
+  const contentType = response.headers.get("content-type") ?? "";
+
+  if (!contentType.includes("application/json")) {
+    return null;
+  }
+
+  return response.json().catch(() => null);
+}
+
+function getErrorMessage(result: ApiResponse | null, fallback: string) {
+  return result?.message || result?.detail || fallback;
+}
+
 export function CollaborationSection() {
-  const [values, setValues] = useState(initialValues);
+  const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<"idle" | "unavailable">("idle");
+  const [subjects, setSubjects] = useState(DEFAULT_SUBJECTS);
+  const [status, setStatus] = useState<Status>("idle");
+  const [statusMessage, setStatusMessage] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadSubjects() {
+      try {
+        const response = await fetch(SUBJECTS_URL, {
+          method: "GET",
+          headers: {
+            Accept: "application/json",
+          },
+          signal: controller.signal,
+          cache: "no-store",
+        });
+
+        const result = await readResponse(response);
+
+        if (!response.ok) {
+          throw new Error(
+            getErrorMessage(result, "دریافت موضوعات همکاری ناموفق بود."),
+          );
+        }
+
+        if (!result) {
+          throw new Error("پاسخ سرور معتبر نیست.");
+        }
+
+        const receivedSubjects = extractSubjects(result);
+
+        if (receivedSubjects.length > 0) {
+          setSubjects(receivedSubjects);
+        }
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") {
+          return;
+        }
+
+        console.error("Collaboration subjects API:", error);
+      }
+    }
+
+    loadSubjects();
+
+    return () => controller.abort();
+  }, []);
 
   const updateField = (field: keyof FormValues, value: string) => {
-    setValues((current) => ({ ...current, [field]: value }));
-    setErrors((current) => ({ ...current, [field]: undefined }));
+    setValues((current) => ({
+      ...current,
+      [field]: value,
+    }));
+
+    setErrors((current) => ({
+      ...current,
+      [field]: undefined,
+    }));
+
     setStatus("idle");
+    setStatusMessage("");
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (status === "loading") return;
+
     const nextErrors = validate(values);
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setStatus("idle");
+      setStatusMessage("");
       return;
     }
 
-    // There is currently no real submission endpoint in this project. Keep
-    // the UI honest instead of presenting a fabricated success state.
-    setStatus("unavailable");
+    setErrors({});
+    setStatus("loading");
+    setStatusMessage("");
+
+    try {
+      const response = await fetch(SUBMIT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          phone: values.phone.trim(),
+          subject: values.subject,
+          message: values.message.trim(),
+        }),
+      });
+
+      const result = await readResponse(response);
+
+      if (!response.ok) {
+        throw new Error(
+          getErrorMessage(
+            result,
+            "ارسال درخواست انجام نشد. لطفاً دوباره تلاش کنید.",
+          ),
+        );
+      }
+
+      setStatus("success");
+      setStatusMessage(
+        getErrorMessage(result, "درخواست همکاری شما با موفقیت ارسال شد."),
+      );
+
+      setValues(initialValues);
+    } catch (error) {
+      console.error("Collaboration submit API:", error);
+
+      setStatus("error");
+      setStatusMessage(
+        error instanceof Error ? error.message : "ارتباط با سرور برقرار نشد.",
+      );
+    }
   };
 
   return (
@@ -87,15 +258,18 @@ export function CollaborationSection() {
         <div className="max-w-[430px] max-[640px]:max-w-none lg:order-2">
           <div className="max-[640px]:flex max-[640px]:min-w-0 max-[640px]:items-center max-[640px]:gap-2.5">
             <div className="inline-flex shrink-0 text-brand" aria-hidden="true">
-              <Handshake className="size-16 max-[640px]:size-8" strokeWidth={1.5} />
+              <Handshake
+                className="size-16 max-[640px]:size-8"
+                strokeWidth={1.5}
+              />
             </div>
 
-          <h2
-            id="cooperation-heading"
-            className="mt-4 min-w-0 max-w-[390px] text-[clamp(28px,4vw,48px)] font-extrabold leading-[1.45] tracking-[-1.4px] text-foreground max-[640px]:mt-0 max-[640px]:text-[clamp(24px,7vw,32px)] max-[640px]:leading-tight"
-          >
-            همکاری با ما
-          </h2>
+            <h2
+              id="cooperation-heading"
+              className="mt-4 min-w-0 max-w-[390px] text-[clamp(28px,4vw,48px)] font-extrabold leading-[1.45] tracking-[-1.4px] text-foreground max-[640px]:mt-0 max-[640px]:text-[clamp(24px,7vw,32px)] max-[640px]:leading-tight"
+            >
+              همکاری با ما
+            </h2>
           </div>
 
           <p className="mt-5 max-w-[390px] text-base leading-[2.15] text-muted max-[640px]:mt-2 max-[640px]:text-[12px] max-[640px]:leading-[1.8]">
@@ -115,6 +289,7 @@ export function CollaborationSection() {
                 درخواست همکاری
               </h3>
             </div>
+
             <Handshake
               className="size-6 shrink-0 text-brand sm:size-9"
               strokeWidth={1.5}
@@ -148,6 +323,7 @@ export function CollaborationSection() {
               >
                 موضوع همکاری
               </label>
+
               <select
                 id="collaboration-subject"
                 value={values.subject}
@@ -159,12 +335,14 @@ export function CollaborationSection() {
                 className="h-12 w-full rounded-xl border border-border bg-background px-4 text-xs text-foreground outline-none transition-[border-color,box-shadow] duration-200 focus:border-brand focus:ring-4 focus:ring-brand/10 max-[640px]:h-10 max-[640px]:px-3"
               >
                 <option value="">موضوع را انتخاب کنید</option>
+
                 {subjects.map((subject) => (
                   <option key={subject} value={subject}>
                     {subject}
                   </option>
                 ))}
               </select>
+
               {errors.subject && (
                 <p
                   id="collaboration-subject-error"
@@ -183,6 +361,7 @@ export function CollaborationSection() {
               >
                 توضیحات یا پیشنهاد همکاری
               </label>
+
               <textarea
                 id="collaboration-message"
                 value={values.message}
@@ -195,6 +374,7 @@ export function CollaborationSection() {
                 className="w-full resize-y rounded-xl border border-border bg-background px-4 py-3 text-xs leading-7 text-foreground outline-none transition-[border-color,box-shadow] duration-200 focus:border-brand focus:ring-4 focus:ring-brand/10 max-[640px]:h-[88px] max-[640px]:min-h-0 max-[640px]:px-3 max-[640px]:py-2 max-[640px]:leading-6"
                 placeholder="پیشنهاد شما دربارهٔ چه موضوعی است؟"
               />
+
               {errors.message && (
                 <p
                   id="collaboration-message-error"
@@ -210,16 +390,22 @@ export function CollaborationSection() {
           <div className="mt-7 flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-end max-[640px]:mt-3 max-[640px]:gap-2.5 max-[640px]:pt-3">
             <button
               type="submit"
-              className="inline-flex min-h-11 items-center justify gap-2 rounded-xl bg-brand px-5 text-xs font-bold text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus max-[640px]:min-h-10"
+              disabled={status === "loading"}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-xs font-bold text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60 max-[640px]:min-h-10"
             >
-              ارسال درخواست
+              {status === "loading" ? "در حال ارسال..." : "ارسال درخواست"}
+
               <ArrowUpLeft size={16} aria-hidden="true" />
             </button>
           </div>
 
-          {status === "unavailable" && (
+          {(status === "success" || status === "error") && (
             <div
-              className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[10px] leading-6 text-amber-800"
+              className={`mt-4 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-[10px] leading-6 ${
+                status === "success"
+                  ? "border-green-200 bg-green-50 text-green-800"
+                  : "border-red-200 bg-red-50 text-red-700"
+              }`}
               role="alert"
             >
               <AlertCircle
@@ -227,10 +413,8 @@ export function CollaborationSection() {
                 size={15}
                 aria-hidden="true"
               />
-              <span>
-                سرویس ارسال آنلاین هنوز به این فرم متصل نشده است؛ ارسال موفقی
-                ثبت نشده.
-              </span>
+
+              <span>{statusMessage}</span>
             </div>
           )}
         </form>
@@ -268,6 +452,7 @@ function Field({
       >
         {label}
       </label>
+
       <input
         id={id}
         type={type}
@@ -278,6 +463,7 @@ function Field({
         onChange={(event) => onChange(event.target.value)}
         className="h-12 w-full rounded-xl border border-border bg-background px-4 text-xs text-foreground outline-none transition-[border-color,box-shadow] duration-200 focus:border-brand focus:ring-4 focus:ring-brand/10 max-[640px]:h-10 max-[640px]:px-3"
       />
+
       {error && (
         <p
           id={errorId}
