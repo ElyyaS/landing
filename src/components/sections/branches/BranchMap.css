@@ -1,5 +1,4 @@
 .bm-root {
-
   --bm-accent: #2ee6c5;
 
   --bm-cyan: #5fd6ec;
@@ -33,23 +32,18 @@
   user-select: none;
 
   isolation: isolate;
-
 }
 
 .bm-viewport {
-
   position: relative;
-
   flex: 1;
-
   min-height: 0;
-
   overflow: hidden;
-
-  touch-action: pan-y;
-
   cursor: grab;
-
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .bm-dataStatus {
@@ -70,21 +64,16 @@
 }
 
 .bm-viewport:active {
-
   cursor: grabbing;
-
 }
 
 .bm-root button {
-
   font: inherit;
 
   color: inherit;
-
 }
 
 .bm-canvas {
-
   position: absolute;
 
   inset: 0;
@@ -94,21 +83,17 @@
   height: 100%;
 
   display: block;
-
 }
 
 .bm-overlay {
-
   position: absolute;
 
   inset: 0;
-
 }
 
 /* ---------- landmarks ---------- */
 
 .bm-landmark {
-
   position: absolute;
 
   top: 0;
@@ -136,11 +121,9 @@
   white-space: nowrap;
 
   pointer-events: none;
-
 }
 
 .bm-lm_city strong {
-
   font-size: 30px;
 
   font-weight: 600;
@@ -150,11 +133,9 @@
   letter-spacing: 1px;
 
   text-shadow: 0 0 18px rgba(95, 214, 236, 0.45);
-
 }
 
 .bm-lm_city small {
-
   font-size: 15px;
 
   color: var(--bm-muted);
@@ -162,45 +143,33 @@
   font-family: system-ui, sans-serif;
 
   letter-spacing: 0.5px;
-
 }
 
 .bm-lm_haram {
-
   color: #9fb9c6;
 
   font-size: 11.5px;
 
   gap: 2px;
-
 }
 
 .bm-lm_haram svg {
-
   margin-bottom: 6px;
-
 }
 
 .bm-lm_haram span {
-
   color: #7fd7e6;
-
 }
 
 .bm-lm_park svg {
-
   color: #2ec7a8;
-
 }
 
 .bm-lm_building {
-
   color: #5c7f8f;
-
 }
 
 .bm-lm_dot i {
-
   width: 5px;
 
   height: 5px;
@@ -210,13 +179,11 @@
   background: var(--bm-accent);
 
   box-shadow: 0 0 8px var(--bm-accent);
-
 }
 
 /* ---------- chrome ---------- */
 
 .bm-header {
-
   position: relative;
 
   z-index: 1;
@@ -246,17 +213,13 @@
   border-bottom: 1px solid var(--border);
 
   pointer-events: auto;
-
 }
 
 .bm-logo {
-
   color: var(--brand);
-
 }
 
 .bm-compass {
-
   position: absolute;
 
   top: 24px;
@@ -278,9 +241,7 @@
   justify-content: center;
 
   font:
-
     600 10px/1 system-ui,
-
     sans-serif;
 
   color: #dbeef4;
@@ -288,21 +249,17 @@
   background: var(--bm-panel);
 
   border: 1px solid var(--bm-border);
-
 }
 
 .bm-compass svg {
-
   color: var(--bm-cyan);
 
   width: 13px;
 
   height: 13px;
-
 }
 
 .bm-controls {
-
   position: absolute;
 
   right: 28px;
@@ -314,13 +271,10 @@
   flex-direction: column;
 
   gap: 18px;
-
 }
 
 .bm-zoomGroup,
-
 .bm-locateBtn {
-
   border-radius: 10px;
 
   background: var(--bm-panel);
@@ -328,21 +282,16 @@
   border: 1px solid var(--bm-border);
 
   backdrop-filter: blur(8px);
-
 }
 
 .bm-zoomGroup {
-
   display: flex;
 
   flex-direction: column;
-
 }
 
 .bm-zoomGroup button,
-
 .bm-locateBtn {
-
   width: 36px;
 
   height: 34px;
@@ -360,39 +309,28 @@
   color: #dbeef4;
 
   transition:
-
     color 0.15s,
-
     background 0.15s;
-
 }
 
 .bm-zoomGroup button + button {
-
   border-top: 1px solid var(--bm-border);
-
 }
 
 .bm-locateBtn {
-
   height: 36px;
 
   border: 1px solid var(--bm-border);
-
 }
 
 .bm-zoomGroup button:hover,
-
 .bm-locateBtn:hover {
-
   color: var(--bm-accent);
 
   background: rgba(46, 230, 197, 0.08);
-
 }
 
 .bm-legend {
-
   position: absolute;
 
   right: 28px;
@@ -418,21 +356,17 @@
   border: 1px solid var(--bm-border);
 
   backdrop-filter: blur(8px);
-
 }
 
 .bm-legend span {
-
   display: flex;
 
   align-items: center;
 
   gap: 8px;
-
 }
 
 .bm-legendPin {
-
   width: 13px;
 
   height: 17px;
@@ -440,11 +374,9 @@
   color: var(--bm-accent);
 
   filter: drop-shadow(0 0 4px rgba(46, 230, 197, 0.6));
-
 }
 
 .bm-legendRing {
-
   width: 16px;
 
   height: 16px;
@@ -452,21 +384,17 @@
   border-radius: 50%;
 
   border: 1.5px dashed var(--bm-accent);
-
 }
 
 .bm-locationWrap {
-
   position: static;
 
   flex: 0 0 auto;
 
   width: min(220px, 42vw);
-
 }
 
 .bm-location {
-
   display: block;
 
   width: 100%;
@@ -507,22 +435,21 @@
 
   backdrop-filter: blur(8px);
 
-  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
-
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
 }
 
 .bm-location option {
-
   background: var(--surface);
 
   color: var(--foreground);
 
   font-size: 14px;
-
 }
 
 .bm-location:hover {
-
   background: color-mix(in srgb, var(--surface) 78%, var(--brand-soft));
 
   border-color: var(--brand-hover);
@@ -530,11 +457,9 @@
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--brand) 16%, transparent),
     0 10px 22px color-mix(in srgb, var(--shadow-color) 78%, transparent);
-
 }
 
 .bm-location:focus-visible {
-
   border-color: var(--brand-hover);
 
   outline: 3px solid color-mix(in srgb, var(--brand) 34%, transparent);
@@ -544,11 +469,9 @@
   box-shadow:
     0 0 0 5px color-mix(in srgb, var(--brand) 16%, transparent),
     0 10px 24px color-mix(in srgb, var(--shadow-color) 80%, transparent);
-
 }
 
 .bm-attribution {
-
   position: absolute;
 
   left: 28px;
@@ -560,27 +483,20 @@
   color: rgba(160, 190, 200, 0.55);
 
   text-decoration: none;
-
 }
 
 .bm-attribution:hover {
-
   color: var(--bm-text);
-
 }
 
 @media (max-width: 640px) {
-
   .bm-attribution {
-
     left: 16px;
 
     bottom: 20px;
-
   }
 
   .bm-header {
-
     display: flex;
 
     flex-wrap: nowrap;
@@ -595,22 +511,23 @@
 
     gap: 0;
 
-    background: color-mix(in srgb, var(--background) 72%, var(--brand-soft) 28%);
+    background: color-mix(
+      in srgb,
+      var(--background) 72%,
+      var(--brand-soft) 28%
+    );
 
     border-bottom: 0;
 
-    box-shadow: 0 8px 18px color-mix(in srgb, var(--shadow-color) 62%, transparent);
-
+    box-shadow: 0 8px 18px
+      color-mix(in srgb, var(--shadow-color) 62%, transparent);
   }
 
   .bm-logo {
-
     display: none;
-
   }
 
   .bm-header h2 {
-
     flex: 0 0 50%;
 
     width: 50%;
@@ -642,21 +559,17 @@
     white-space: nowrap;
 
     text-overflow: clip;
-
   }
 
   .bm-locationWrap {
-
     flex: 0 0 50%;
 
     width: 50%;
 
     min-width: 0;
-
   }
 
   .bm-location {
-
     box-sizing: border-box;
 
     width: 100%;
@@ -686,66 +599,45 @@
     overflow: visible;
 
     text-overflow: clip;
-
   }
 
   .bm-compass,
-
   .bm-controls,
-
   .bm-legend {
-
     right: 16px;
-
   }
 
   .bm-compass {
-
     top: 16px;
-
   }
 
   .bm-legend {
-
     bottom: 16px;
 
     gap: 14px;
 
     padding: 8px 12px;
-
   }
 
   .bm-controls {
-
     bottom: 80px;
-
   }
-
 }
 
+
+
 @media (min-width: 1024px) {
-
   .bm-locationWrap {
-
     margin-inline-start: clamp(52px, 7vw, 124px);
-
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .bm-clusterRing,
-
   .bm-active .bm-pulse {
-
     animation: none;
-
   }
-
 }
-
-/* Professional branch markers and controlled cluster spiderfy. */
 
 .bm-overlay {
   pointer-events: none;
@@ -769,7 +661,9 @@
   padding: 0;
   border: 0;
   background: transparent;
-  transition: filter 180ms ease, transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
+  transition:
+    filter 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
 }
 
 .bm-branchMarker--clusterMember {
@@ -792,30 +686,26 @@
   height: clamp(31px, 3.2vw, 38px);
   color: #2ee6c5;
   filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.38));
-  transition: transform 180ms ease, filter 180ms ease;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
 }
 
 .bm-branchMarker:hover .bm-branchMarkerIcon,
 .bm-branchMarker:focus-visible .bm-branchMarkerIcon {
-
   transform: translateY(-2px) scale(1.12);
 
   filter: drop-shadow(0 7px 10px rgba(0, 0, 0, 0.42));
-
 }
 
 .bm-branchMarker--active .bm-branchMarkerIcon {
-
   color: #ffd166;
 
   transform: translateY(-2px) scale(1.12);
 
-  filter:
-    brightness(1.18)
-    drop-shadow(0 0 10px rgba(255, 215, 118, 0.92))
+  filter: brightness(1.18) drop-shadow(0 0 10px rgba(255, 215, 118, 0.92))
     drop-shadow(0 0 18px rgba(255, 209, 102, 0.58))
     drop-shadow(0 7px 10px rgba(0, 0, 0, 0.42));
-
 }
 
 .bm-clusterMarker {
@@ -830,14 +720,20 @@
   border: 1px solid rgba(143, 235, 221, 0.62);
   border-radius: 50%;
   background:
-    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.18), transparent 36%),
+    radial-gradient(
+      circle at 32% 22%,
+      rgba(255, 255, 255, 0.18),
+      transparent 36%
+    ),
     linear-gradient(145deg, rgba(17, 111, 110, 0.96), rgba(5, 48, 57, 0.98));
   color: #f0fffc;
   box-shadow:
     0 10px 24px rgba(0, 0, 0, 0.32),
     0 0 0 5px rgba(46, 230, 197, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  transition: transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1), box-shadow 180ms ease;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1),
+    box-shadow 180ms ease;
 }
 
 .bm-clusterMarker:hover,
@@ -909,7 +805,10 @@
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, 5px);
-  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 160ms ease;
   pointer-events: none;
 }
 

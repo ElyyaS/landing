@@ -37,6 +37,8 @@ export type BranchMapProps = {
   className?: string;
 
   style?: CSSProperties;
+
+  onReset?: () => void;
 };
 
 type View = { zoom: number; cx: number; cy: number };
@@ -122,10 +124,8 @@ function getResponsiveInitialView(size: Size, branches: Branch[]): View {
   const paddingX = clamp(size.w * 0.12, 28, 64);
   const paddingY = clamp(size.h * 0.12, 48, 86);
   const fitZoom =
-    Math.min(
-      (size.w - paddingX * 2) / spanX,
-      (size.h - paddingY * 2) / spanY,
-    ) / baseScale(size);
+    Math.min((size.w - paddingX * 2) / spanX, (size.h - paddingY * 2) / spanY) /
+    baseScale(size);
   // Keep every branch inside the mobile frame while using the available space
   // more efficiently so nearby branches remain visually distinguishable.
   const compactBoost = size.w <= 430 ? 1.12 : 1.06;
@@ -148,6 +148,8 @@ export default function BranchMap({
   title = "واحدهای آموزشی مدارس بعثت",
 
   onBranchClick,
+
+  onReset,
 
   className,
 
@@ -183,7 +185,11 @@ export default function BranchMap({
     const v = clampView(next, sizeRef.current);
 
     const previous = viewRef.current;
-    if (v.zoom === previous.zoom && v.cx === previous.cx && v.cy === previous.cy) {
+    if (
+      v.zoom === previous.zoom &&
+      v.cx === previous.cx &&
+      v.cy === previous.cy
+    ) {
       return;
     }
 
@@ -217,10 +223,7 @@ export default function BranchMap({
       const step = (now: number) => {
         const t = Math.min(1, (now - start) / duration);
 
-        const e =
-          t < 0.5
-            ? 4 * t * t * t
-            : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
         commit({
           zoom: from.zoom + (to.zoom - from.zoom) * e,
@@ -281,7 +284,10 @@ export default function BranchMap({
         h: entry.contentRect.height,
       };
 
-      if (nextSize.w === sizeRef.current.w && nextSize.h === sizeRef.current.h) {
+      if (
+        nextSize.w === sizeRef.current.w &&
+        nextSize.h === sizeRef.current.h
+      ) {
         return;
       }
 
@@ -401,7 +407,8 @@ export default function BranchMap({
 
     const onWheel = (e: WheelEvent) => {
       if ((e.target as Element).closest("[data-map-ui]")) return;
-      if (!e.ctrlKey && !e.metaKey) return;
+
+      if (!e.cancelable) return;
 
       e.preventDefault();
 
@@ -411,9 +418,7 @@ export default function BranchMap({
 
       zoomAt(
         e.clientX - rect.left,
-
         e.clientY - rect.top,
-
         viewRef.current.zoom * Math.exp(-e.deltaY * 0.0015),
       );
     };
@@ -579,7 +584,11 @@ export default function BranchMap({
   };
 
   const placed = useMemo(
-    () => branches.map((branch) => ({ branch, ...project(branch.lat, branch.lng) })),
+    () =>
+      branches.map((branch) => ({
+        branch,
+        ...project(branch.lat, branch.lng),
+      })),
 
     [branches],
   );
@@ -645,18 +654,23 @@ export default function BranchMap({
 
   const spiderfyRadius = (count: number) => clamp(34 + count * 4, 34, 54);
 
-  const getSpiderfyPosition = (
-    group: BranchGroup,
-    position: number,
-  ) => {
+  const getSpiderfyPosition = (group: BranchGroup, position: number) => {
     const radius = spiderfyRadius(group.points.length);
     const angle = -Math.PI / 2 + (2 * Math.PI * position) / group.points.length;
     const centerX = clamp(group.centerX, 42, Math.max(42, size.w - 42));
     const centerY = clamp(group.centerY, 42, Math.max(42, size.h - 42));
 
     return {
-      x: clamp(centerX + Math.cos(angle) * radius, 28, Math.max(28, size.w - 28)),
-      y: clamp(centerY + Math.sin(angle) * radius, 28, Math.max(28, size.h - 28)),
+      x: clamp(
+        centerX + Math.cos(angle) * radius,
+        28,
+        Math.max(28, size.w - 28),
+      ),
+      y: clamp(
+        centerY + Math.sin(angle) * radius,
+        28,
+        Math.max(28, size.h - 28),
+      ),
     };
   };
 
@@ -674,9 +688,7 @@ export default function BranchMap({
     const p = project(branch.lat, branch.lng);
 
     const focusZoom =
-      sizeRef.current.w <= 640
-        ? MOBILE_BRANCH_FOCUS_ZOOM
-        : BRANCH_FOCUS_ZOOM;
+      sizeRef.current.w <= 640 ? MOBILE_BRANCH_FOCUS_ZOOM : BRANCH_FOCUS_ZOOM;
 
     animateTo({
       zoom: Math.max(viewRef.current.zoom, focusZoom),
@@ -707,8 +719,25 @@ export default function BranchMap({
               value={activeId ?? ""}
               aria-label="انتخاب واحد آموزشی روی نقشه"
               onChange={(event) => {
-                const branch = branches.find((item) => item.id === event.target.value);
-                if (branch) flyToBranch(branch);
+                const value = event.target.value;
+
+                if (!value) {
+                  setActiveId(null);
+                  onReset?.();
+                  setExpandedClusterKey(null);
+                  stopAnimation();
+
+                  animateTo(
+                    getResponsiveInitialView(sizeRef.current, branches),
+                  );
+                  return;
+                }
+
+                const branch = branches.find((item) => item.id === value);
+
+                if (branch) {
+                  flyToBranch(branch);
+                }
               }}
             >
               <option value="">انتخاب واحد آموزشی</option>
@@ -759,10 +788,7 @@ export default function BranchMap({
             aria-hidden="true"
           >
             {branchGroups.map((group) => {
-              if (
-                group.points.length < 2 ||
-                expandedClusterKey !== group.key
-              ) {
+              if (group.points.length < 2 || expandedClusterKey !== group.key) {
                 return null;
               }
 
@@ -929,7 +955,6 @@ export default function BranchMap({
             گروه واحدهای نزدیک
           </span>
         </div>
-
       </div>
     </div>
   );
