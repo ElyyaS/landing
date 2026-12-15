@@ -28,6 +28,15 @@ function getSectionTop(element: HTMLElement) {
   const targetTop = getTargetTop(element);
 
   if (element.id === "systems-introduction") {
+    const isMobile = window.matchMedia("(max-width: 700px)").matches;
+
+    if (isMobile) {
+      const header = document.querySelector<HTMLElement>(".home-site-header");
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+
+      return Math.max(0, targetTop - headerBottom);
+    }
+
     return Math.max(0, targetTop);
   }
 
@@ -117,13 +126,31 @@ export function SectionScrollNavigator() {
 
       if (!anchor || !href || href === "#") return;
 
-      const target = document.getElementById(href.slice(1));
+      const targetId = href.slice(1);
+      const target = document.getElementById(targetId);
 
       if (!target) return;
 
       event.preventDefault();
-      scrollToElement(target);
       window.history.pushState(null, "", href);
+
+      if (targetId.startsWith("system-intro-")) {
+        const section = document.getElementById("systems-introduction");
+
+        window.dispatchEvent(
+          new CustomEvent("systems:intro-select", {
+            detail: { id: targetId },
+          }),
+        );
+
+        if (section) {
+          scrollToElement(section);
+        }
+
+        return;
+      }
+
+      scrollToElement(target);
     };
 
     const handleWheel = (event: WheelEvent) => {
@@ -218,16 +245,51 @@ export function SectionScrollNavigator() {
       }, 1400);
     };
 
+    let scrollFrame = 0;
+
+    const updateSectionHash = () => {
+      if (scrollFrame) return;
+
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+
+        const sections = getSections();
+        if (!sections.length) return;
+
+        const activeIndex = getActiveIndex(sections);
+        const activeSection = sections[activeIndex];
+
+        if (!activeSection?.id) return;
+
+        const nextHash = `#${activeSection.id}`;
+
+        if (window.location.hash === nextHash) return;
+
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${window.location.pathname}${window.location.search}${nextHash}`,
+        );
+      });
+    };
+
     document.addEventListener("click", handleInternalAnchorClick);
     window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("keydown", handleKeyDown);
     document.addEventListener("scrollend", releaseKeyboardLock);
+    window.addEventListener("scroll", updateSectionHash, { passive: true });
 
     return () => {
       document.removeEventListener("click", handleInternalAnchorClick);
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("scrollend", releaseKeyboardLock);
+
+      window.removeEventListener("scroll", updateSectionHash);
+
+      if (scrollFrame) {
+        window.cancelAnimationFrame(scrollFrame);
+      }
 
       if (keyboardUnlockTimerRef.current) {
         window.clearTimeout(keyboardUnlockTimerRef.current);
